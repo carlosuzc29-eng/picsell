@@ -24,15 +24,12 @@
       category: "Gastronomía",
       summary: "Una personalidad rebelde para una dark kitchen que necesitaba diferenciarse en una categoría llena de mensajes similares.",
       services: "Estrategia · Gestión de redes sociales · Producción audiovisual · Publicidad digital",
-      cover: "assets/img/project-burger-house.svg",
+      cover: "assets/img/cover-burger-house.jpg",
       alt: "Fotografía de producto desarrollada para Burger House.",
       tags: ["gastronomia", "estrategia", "social", "contenido", "publicidad"],
       featured: true,
       active: true,
-      order: 1,
-      heroNumber: "01",
-      heroCode: "BH",
-      heroMeta: "Estrategia de redes · Dirección creativa · Producción de contenido · Copywriting"
+      order: 1
     },
     {
       id: "moffyns",
@@ -41,15 +38,12 @@
       category: "Café & gastronomía",
       summary: "Una oferta gastronómica amplia organizada alrededor de productos, momentos y experiencias capaces de llevar personas a sus sedes.",
       services: "Estrategia · Producción de contenido · Diseño e identidad · Redes sociales",
-      cover: "assets/img/project-moffyns.svg",
+      cover: "assets/img/cover-moffyns.jpg",
       alt: "Contenido audiovisual producido para Moffyns.",
       tags: ["gastronomia", "estrategia", "social", "contenido", "diseño"],
       featured: true,
       active: true,
-      order: 2,
-      heroNumber: "02",
-      heroCode: "MF",
-      heroMeta: "Social Media · Producción audiovisual · Dirección visual · Contenido comercial"
+      order: 2
     },
     {
       id: "milkarf",
@@ -58,15 +52,12 @@
       category: "Producto",
       summary: "La construcción de una presencia digital desde cero para presentar una categoría, educar al público y generar confianza en el producto.",
       services: "Estrategia de lanzamiento · Producción de contenido · Redes sociales",
-      cover: "assets/img/project-milkarf.svg",
+      cover: "assets/img/cover-milkarf.jpg",
       alt: "Diseño educativo creado para la estrategia digital de Milkarf.",
       tags: ["salud", "productos", "estrategia", "contenido", "diseño"],
       featured: true,
       active: true,
-      order: 3,
-      heroNumber: "03",
-      heroCode: "MK",
-      heroMeta: "Lanzamiento digital · Estrategia · Contenido educativo · Posicionamiento"
+      order: 3
     },
     {
       id: "impreco",
@@ -75,15 +66,12 @@
       category: "Empaques",
       summary: "Productos, materiales y soluciones de empaque convertidos en un catálogo digital claro, visual y comercial.",
       services: "Diseño y dirección creativa · Comunicación digital · Gestión de redes",
-      cover: "assets/img/project-impreco.svg",
+      cover: "assets/img/cover-impreco.jpg",
       alt: "Catálogo digital y comunicación comercial creada para Impreco.",
       tags: ["servicios", "productos", "estrategia", "social", "diseño", "contenido"],
       featured: true,
       active: true,
-      order: 4,
-      heroNumber: "04",
-      heroCode: "IM",
-      heroMeta: "Comunicación de producto · Diseño gráfico · Social Media · Contenido comercial"
+      order: 4
     },
     {
       id: "paolafisiofit",
@@ -92,15 +80,12 @@
       category: "Salud",
       summary: "Conocimiento profesional traducido en una comunicación educativa, preventiva y cercana para fortalecer una marca personal de fisioterapia.",
       services: "Estrategia de posicionamiento · Diseño visual · Gestión de contenido",
-      cover: "assets/img/project-paolafisiofit.svg",
+      cover: "assets/img/cover-paolafisiofit.jpg",
       alt: "Contenido educativo y preventivo creado para Paolafisiofit.",
       tags: ["salud", "estrategia", "social", "diseño", "contenido"],
       featured: true,
       active: true,
-      order: 5,
-      heroNumber: "05",
-      heroCode: "PF",
-      heroMeta: "Estrategia · Marca personal · Diseño · Contenido educativo"
+      order: 5
     },
     {
       id: "will-auto-service",
@@ -109,15 +94,12 @@
       category: "Automotriz",
       summary: "Una comunicación automotriz basada en diagnóstico, evidencia y transparencia para construir confianza antes de que el cliente llegue al taller.",
       services: "Estrategia digital · Producción de contenido · Publicidad en Meta Ads",
-      cover: "assets/img/project-will-auto-service.svg",
+      cover: "assets/img/cover-will-auto-service.jpg",
       alt: "Estrategia y contenido automotriz desarrollado para Will Auto Service.",
       tags: ["automotriz", "estrategia", "social", "contenido", "publicidad"],
       featured: true,
       active: true,
-      order: 6,
-      heroNumber: "06",
-      heroCode: "WA",
-      heroMeta: "Estrategia · Producción de contenido · Posicionamiento · Publicidad digital"
+      order: 6
     }
   ];
 
@@ -226,32 +208,45 @@
         else target.pause();
       }), { threshold: 0.25 })
     : null;
-  const watchVideos = scope => qsa('[data-lazy-video]', scope).forEach(video => videoObserver?.observe(video));
+  const watchVideos = scope => qsa('[data-lazy-video]', scope).filter(video => !video.closest('[data-client]')).forEach(video => videoObserver?.observe(video));
   watchVideos(document);
 
-  /* Sticky navigation */
+  /* Cabecera: se aparta al bajar y vuelve en cuanto se sube */
   const header = qs('.site-header');
-  const syncHeader = () => header?.classList.toggle('is-scrolled', window.scrollY > 24);
-  onScroll(syncHeader);
+  let lastScroll = window.scrollY;
+  onScroll(() => {
+    const y = Math.max(0, window.scrollY);
+    if (Math.abs(y - lastScroll) < 6) return;
+    header?.classList.toggle('is-hidden', y > lastScroll && y > 160);
+    header?.classList.toggle('is-scrolled', y > 24);
+    lastScroll = y;
+  });
+  header?.addEventListener('focusin', () => header.classList.remove('is-hidden'));
 
   /* Mobile menu */
   const navToggle = qs('.nav-toggle');
   const mobileMenu = qs('.mobile-menu');
+  const mainLandmark = qs('main');
+  const footerLandmark = qs('footer');
   const closeMenu = () => {
     if (!navToggle || !mobileMenu) return;
     navToggle.setAttribute('aria-expanded', 'false');
-    navToggle.textContent = 'Menú ↗';
+    navToggle.textContent = 'Menú';
     mobileMenu.classList.remove('is-open');
     mobileMenu.setAttribute('aria-hidden', 'true');
     document.body.classList.remove('is-locked');
+    mainLandmark?.removeAttribute('inert');
+    footerLandmark?.removeAttribute('inert');
   };
   const openMenu = () => {
     if (!navToggle || !mobileMenu) return;
     navToggle.setAttribute('aria-expanded', 'true');
-    navToggle.textContent = 'Cerrar ×';
+    navToggle.textContent = 'Cerrar';
     mobileMenu.classList.add('is-open');
     mobileMenu.setAttribute('aria-hidden', 'false');
     document.body.classList.add('is-locked');
+    mainLandmark?.setAttribute('inert', '');
+    footerLandmark?.setAttribute('inert', '');
     qs('a', mobileMenu)?.focus();
   };
   navToggle?.addEventListener('click', () => {
@@ -276,68 +271,173 @@
     revealNodes.forEach(node => revealObserver.observe(node));
   }
 
-  /* Brand preview index */
-  const brandButtons = qsa('[data-brand-preview]');
-  const brandImage = qs('#brand-preview-image');
-  const brandTitle = qs('#brand-preview-title');
-  const brandMeta = qs('#brand-preview-meta');
-  const updateBrand = button => {
-    if (!brandImage || !brandTitle || !brandMeta) return;
-    brandButtons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
-    brandImage.style.opacity = '0';
-    window.setTimeout(() => {
-      brandImage.src = button.dataset.image;
-      brandImage.alt = `Visual provisional de ${button.dataset.title}`;
-      brandTitle.textContent = button.dataset.title;
-      brandMeta.textContent = button.dataset.meta;
-      brandImage.style.opacity = '1';
-    }, 170);
-  };
-  brandButtons.forEach(button => {
-    button.addEventListener('mouseenter', () => updateBrand(button));
-    button.addEventListener('focus', () => updateBrand(button));
-    button.addEventListener('click', () => updateBrand(button));
-  });
+  /* Portada: las piezas de cada cliente rotan; el selector muestra cuánto falta */
+  const show = qs('[data-show]');
+  if (show) {
+    const SHOW_TIME = 6000;
+    const sets = qsa('[data-show-set]', show);
+    const tabs = qsa('[data-show-tab]');
+    const bars = tabs.map(tab => qs('i', tab));
+    const pauseButton = qs('[data-show-pause]');
+    const halo = qs('[data-hero-stage]');
+    let current = 0;
+    let elapsed = 0;
+    let previous = 0;
+    let onScreen = true;
+    let hovering = false;
+    let paused = reducedMotion;
 
-  /* Services accordion */
-  qsa('.service-trigger').forEach(trigger => {
-    const panel = document.getElementById(trigger.getAttribute('aria-controls'));
-    trigger.addEventListener('click', () => {
-      const expanded = trigger.getAttribute('aria-expanded') === 'true';
-      trigger.setAttribute('aria-expanded', String(!expanded));
-      if (panel) panel.style.maxHeight = expanded ? '0px' : `${panel.scrollHeight}px`;
+    const syncVideo = () => sets.forEach((set, index) => {
+      const video = qs('video', set);
+      if (index === current && onScreen && !paused) video.play().catch(() => {});
+      else video.pause();
     });
-  });
+    const select = index => {
+      if (index !== current) {
+        const old = sets[current];
+        sets.forEach(set => set.classList.toggle('is-leaving', set === old));
+        current = index;
+        const video = qs('video', sets[current]);
+        if (video.readyState) video.currentTime = 0;
+      }
+      elapsed = 0;
+      sets.forEach((set, i) => { set.classList.toggle('is-active', i === current); set.inert = i !== current; });
+      tabs.forEach((tab, i) => tab.setAttribute('aria-pressed', String(i === current)));
+      bars.forEach((bar, i) => { bar.style.transform = `scaleX(${i === current && paused ? 1 : 0})`; });
+      if (halo) halo.dataset.tint = tabs[current].dataset.tint;
+      syncVideo();
+      // La siguiente entra ya cargada.
+      const next = sets[(current + 1) % sets.length];
+      qsa('img', next).forEach(img => { img.loading = 'eager'; });
+      if (!paused) qs('video', next).preload = 'auto';
+    };
+    const setPaused = value => {
+      paused = value;
+      pauseButton.classList.toggle('is-paused', paused);
+      pauseButton.setAttribute('aria-label', paused ? 'Reanudar la rotación de clientes' : 'Pausar la rotación de clientes');
+      document.documentElement.classList.toggle('is-paused', paused);
+      select(current);
+    };
+    const tick = now => {
+      const step = previous ? Math.min(now - previous, 100) : 0;
+      previous = now;
+      if (!paused && onScreen) {
+        if (!hovering) elapsed += step;
+        bars[current].style.transform = `scaleX(${Math.min(elapsed / SHOW_TIME, 1)})`;
+        if (elapsed >= SHOW_TIME) select((current + 1) % sets.length);
+        window.requestAnimationFrame(tick);
+      } else {
+        previous = 0;
+      }
+    };
+    const wake = () => { if (!previous) window.requestAnimationFrame(tick); };
 
-  /* Featured case scroll state */
-  const caseScenes = qsa('.case-scene');
-  const caseSteps = qsa('.case-step');
-  if (caseScenes.length && 'IntersectionObserver' in window) {
-    const caseObserver = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        const index = Number(entry.target.dataset.caseScene || 0);
-        caseSteps.forEach((step, i) => step.classList.toggle('is-active', i === index));
-      });
-    }, { threshold: 0.45 });
-    caseScenes.forEach(scene => caseObserver.observe(scene));
+    tabs.forEach((tab, index) => tab.addEventListener('click', () => {
+      select(index);
+      const row = tab.parentElement; // en móvil el selector se desliza hasta el elegido
+      row.scrollTo({ left: tab.offsetLeft - row.offsetLeft - 22, behavior: reducedMotion ? 'auto' : 'smooth' });
+    }));
+    pauseButton.addEventListener('click', () => { setPaused(!paused); wake(); });
+    show.addEventListener('pointerenter', event => { hovering = event.pointerType === 'mouse'; });
+    show.addEventListener('pointerleave', () => { hovering = false; });
+    show.addEventListener('focusin', () => { hovering = true; });
+    show.addEventListener('focusout', () => { hovering = false; });
+    new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting;
+      syncVideo();
+      if (onScreen) wake();
+    }, { threshold: 0.15 }).observe(show);
+    setPaused(paused);
   }
 
-  /* Method progress */
-  const method = qs('.method');
-  const methodTrack = qs('.method__track');
-  const methodSteps = qsa('.method-step');
-  const updateMethod = () => {
-    if (!method || !methodTrack) return;
-    const rect = method.getBoundingClientRect();
-    const viewport = window.innerHeight;
-    const progress = Math.max(0, Math.min(1, (viewport - rect.top) / (rect.height + viewport * .15)));
-    const percent = Math.round(progress * 100);
-    methodTrack.style.setProperty('--method-progress', `${percent}%`);
-    const activeIndex = Math.min(methodSteps.length - 1, Math.floor(progress * methodSteps.length));
-    methodSteps.forEach((step, index) => step.classList.toggle('is-active', index <= activeIndex));
-  };
-  if (method) onScroll(updateMethod);
+  /* Clientes: cada panel se apila sobre el anterior, que retrocede.
+     Los valores persiguen al scroll con suavidad, así un golpe de rueda no se nota a saltos. */
+  const clients = qsa('[data-client]').map(item => ({
+    item,
+    panel: qs('.client__panel', item),
+    main: qs('.pieces__main', item),
+    side: qs('.pieces__side', item),
+    video: qs('video', item),
+    enter: null,
+    covered: null
+  }));
+  const stacking = window.matchMedia('(min-width: 861px) and (min-height: 620px)');
+  if (clients.length && !reducedMotion) {
+    clients.forEach(client => {
+      client.shade = document.createElement('span');
+      client.shade.className = 'client__shade';
+      client.panel.append(client.shade);
+    });
+
+    // Solo se reproduce el panel que se está viendo; los tapados descansan.
+    let playing = null;
+    const playOnly = next => {
+      if (next === playing) return;
+      playing?.pause();
+      playing = next;
+      playing?.play().catch(() => {});
+    };
+
+    const clamp01 = value => Math.min(1, Math.max(0, value));
+    let vh = 0;
+    let stick = 0;
+    let step = 1;
+    const measure = () => {
+      vh = window.innerHeight;
+      stick = parseFloat(getComputedStyle(clients[0].item).top) || 0;
+      step = clients[0].item.offsetHeight || 1;
+    };
+    const paint = ({ panel, main, side, shade, enter, covered }) => {
+      panel.style.transform = covered ? `scale(${(1 - covered * 0.06).toFixed(4)})` : '';
+      shade.style.opacity = (covered * 0.55).toFixed(3);
+      main.style.transform = enter ? `translate3d(0, ${(enter * 40).toFixed(1)}px, 0)` : '';
+      side.style.transform = enter ? `translate3d(0, ${(enter * 120).toFixed(1)}px, 0)` : '';
+    };
+
+    let frame = 0;
+    let before = 0;
+    const update = now => {
+      frame = 0;
+      const ease = before ? 1 - Math.exp(-Math.min(now - before, 50) / 85) : 0.18;
+      before = now;
+      const tops = clients.map(({ item }) => item.getBoundingClientRect().top);
+      let moving = false;
+      clients.forEach((client, index) => {
+        const enter = stacking.matches ? clamp01((tops[index] - stick) / (vh - stick)) : 0;
+        const covered = stacking.matches && index < clients.length - 1 ? clamp01(1 - (tops[index + 1] - stick) / step) : 0;
+        if (enter === client.enter && covered === client.covered) return;
+        // Fuera de la vista no hace falta suavizar.
+        const away = client.enter === null || tops[index] > vh * 1.3 || tops[index] < -step;
+        const follow = (from, to) => (away || Math.abs(to - from) < 0.0015 ? to : from + (to - from) * ease);
+        client.enter = follow(client.enter, enter);
+        client.covered = follow(client.covered, covered);
+        if (client.enter !== enter || client.covered !== covered) moving = true;
+        paint(client);
+      });
+
+      const front = tops.filter(top => top < vh * 0.6).length - 1;
+      const inView = front >= 0 && tops[front] + clients[front].item.offsetHeight > vh * 0.2;
+      playOnly(inView ? clients[front].video : null);
+      if (inView && clients[front + 1]) clients[front + 1].video.preload = 'auto';
+
+      if (moving) frame = window.requestAnimationFrame(update);
+      else before = 0;
+    };
+    const wakeClients = () => { if (!frame) frame = window.requestAnimationFrame(update); };
+    window.addEventListener('scroll', wakeClients, { passive: true });
+    window.addEventListener('resize', () => { measure(); wakeClients(); }, { passive: true });
+    measure();
+    wakeClients();
+  }
+
+  /* Archivo: cada reel se reproduce al pasar el cursor */
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches && !reducedMotion) {
+    qsa('[data-hover-video]').forEach(video => {
+      const card = video.closest('a') || video;
+      card.addEventListener('pointerenter', () => video.play().catch(() => {}));
+      card.addEventListener('pointerleave', () => video.pause());
+    });
+  }
 
   /* Showreel modal */
   const modal = qs('#showreel-modal');
@@ -345,8 +445,9 @@
   const modalClose = qs('[data-close-showreel]');
   let lastFocused = null;
   const closeModal = () => {
-    if (!modal) return;
+    if (!modal || modal.hidden) return;
     modal.classList.remove('is-open');
+    modal.hidden = true;
     modal.setAttribute('aria-hidden', 'true');
     document.body.classList.remove('is-locked');
     lastFocused?.focus();
@@ -354,6 +455,7 @@
   const openModal = () => {
     if (!modal) return;
     lastFocused = document.activeElement;
+    modal.hidden = false;
     modal.classList.add('is-open');
     modal.setAttribute('aria-hidden', 'false');
     document.body.classList.add('is-locked');
@@ -377,35 +479,6 @@
     }
   });
 
-  /* Archive drag */
-  const archiveRail = qs('.archive-rail');
-  if (archiveRail && window.matchMedia('(pointer: fine)').matches) {
-    let isDown = false;
-    let startX = 0;
-    let scrollLeft = 0;
-    const wrapper = archiveRail.parentElement;
-    wrapper.style.overflowX = 'auto';
-    wrapper.style.scrollbarWidth = 'none';
-    archiveRail.addEventListener('pointerdown', event => {
-      isDown = true;
-      startX = event.clientX;
-      scrollLeft = wrapper.scrollLeft;
-      archiveRail.classList.add('is-dragging');
-      archiveRail.setPointerCapture(event.pointerId);
-    });
-    archiveRail.addEventListener('pointermove', event => {
-      if (!isDown) return;
-      wrapper.scrollLeft = scrollLeft - (event.clientX - startX) * 1.2;
-    });
-    const release = event => {
-      isDown = false;
-      archiveRail.classList.remove('is-dragging');
-      try { archiveRail.releasePointerCapture(event.pointerId); } catch (_) {}
-    };
-    archiveRail.addEventListener('pointerup', release);
-    archiveRail.addEventListener('pointercancel', release);
-  }
-
   /* Project filters */
   const filterButtons = qsa('[data-filter]');
   const filterCards = qsa('[data-project-tags]');
@@ -425,47 +498,15 @@
         filterEmpty?.classList.toggle('is-visible', visible === 0);
       };
       if (document.startViewTransition && !reducedMotion) {
-        document.startViewTransition(applyFilter);
+        // Cada tarjeta viaja a su nuevo lugar en vez de saltar.
+        filterCards.forEach((card, index) => { card.style.viewTransitionName = `caso-${index}`; });
+        document.startViewTransition(applyFilter).finished.finally(() => {
+          filterCards.forEach(card => { card.style.viewTransitionName = ''; });
+        });
       } else {
         applyFilter();
       }
     });
-  });
-
-  /* Custom cursor */
-  const cursor = qs('.custom-cursor');
-  if (cursor && window.matchMedia('(pointer: fine)').matches && !reducedMotion) {
-    window.addEventListener('pointermove', event => {
-      cursor.style.translate = `${event.clientX}px ${event.clientY}px`;
-    }, { passive: true });
-    qsa('[data-cursor]').forEach(target => {
-      target.addEventListener('pointerenter', () => {
-        cursor.textContent = target.dataset.cursor || 'Ver';
-        cursor.classList.add('is-visible');
-      });
-      target.addEventListener('pointerleave', () => cursor.classList.remove('is-visible'));
-    });
-  }
-
-  /* Magnetic buttons */
-  if (window.matchMedia('(pointer: fine)').matches && !reducedMotion) {
-    qsa('[data-magnetic]').forEach(button => {
-      button.addEventListener('pointermove', event => {
-        const rect = button.getBoundingClientRect();
-        const x = event.clientX - rect.left - rect.width / 2;
-        const y = event.clientY - rect.top - rect.height / 2;
-        button.style.transform = `translate(${x * .09}px, ${y * .09}px)`;
-      });
-      button.addEventListener('pointerleave', () => { button.style.transform = ''; });
-    });
-  }
-
-  /* Pointer glow on final CTA */
-  const finalCta = qs('.final-cta');
-  finalCta?.addEventListener('pointermove', event => {
-    const rect = finalCta.getBoundingClientRect();
-    finalCta.style.setProperty('--glow-x', `${event.clientX - rect.left - rect.width / 2}px`);
-    finalCta.style.setProperty('--glow-y', `${event.clientY - rect.top - rect.height / 2}px`);
   });
 
   /* Multi-step project form with enhanced security & validation */
@@ -552,16 +593,15 @@
       const lines = [
         'Hola Picsell, quiero iniciar un proyecto.',
         '',
-        `Quiero construir: ${getAll('build')}`,
-        `Reto principal: ${getAll('challenge')}`,
-        `Negocio o sector: ${data.get('business') || 'No indicado'}`,
-        `Servicios de interés: ${getAll('services')}`,
+        `Necesidad principal: ${getAll('needs')}`,
+        `Negocio: ${data.get('business_name') || 'No indicado'}`,
+        `Sector: ${data.get('business_sector') || 'No indicado'}`,
+        `Reto: ${data.get('challenge') || 'No indicado'}`,
         `Fecha estimada: ${data.get('date') || 'No indicada'}`,
         '',
         `Nombre: ${data.get('name') || 'No indicado'}`,
         `Correo: ${data.get('email') || 'No indicado'}`,
-        `Teléfono: ${data.get('phone') || 'No indicado'}`,
-        `Información adicional: ${data.get('message') || 'Sin comentarios adicionales'}`
+        `Teléfono: ${data.get('phone') || 'No indicado'}`
       ];
       const whatsappNumber = siteConfig.whatsappE164 || form.dataset.whatsappNumber || '584147035317';
       const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(lines.join('\n'))}`;
@@ -582,130 +622,6 @@
       if (!opened && fallback) fallback.focus();
       form.reset();
     });
-  }
-
-  /* Dynamic Rendering: Hero Showcase Tabs & Switcher */
-  const heroShowcase = qs('.hero-showcase');
-  if (heroShowcase && projects.length) {
-    const heroProjectButtons = qsa('[data-hero-project]');
-    const heroProjectImage = qs('#hero-project-image');
-    const heroProjectTitle = qs('#hero-project-title');
-    const heroProjectMeta = qs('#hero-project-meta');
-    const heroProjectNumber = qs('#hero-project-number');
-    const heroVisualContainer = qs('#hero-visual-container') || qs('.hero-showcase__visual');
-    let heroIndex = 0;
-    let heroTimer = null;
-    let swapTimer = null;
-    let isPaused = false;
-
-    const setHeroProject = (button, userInitiated = false) => {
-      if (!button || !heroVisualContainer) return;
-      heroIndex = heroProjectButtons.indexOf(button);
-      if (heroIndex === -1) heroIndex = 0;
-      heroProjectButtons.forEach(item => {
-        const active = item === button;
-        item.classList.toggle('is-active', active);
-        item.setAttribute('aria-pressed', String(active));
-      });
-      
-      heroVisualContainer.style.opacity = '0';
-      heroVisualContainer.style.transform = 'scale(1.018)';
-      
-      window.clearTimeout(swapTimer);
-      swapTimer = window.setTimeout(() => {
-        qsa('video', heroVisualContainer).forEach(video => videoObserver?.unobserve(video));
-        if (button.dataset.mediaType === 'dynamic') {
-          heroVisualContainer.innerHTML = `
-            <div class="dynamic-media-card" style="--bg-color: ${button.dataset.dynamicBg};">
-              <div class="dynamic-media-card__text">
-                <h3 style="color: #e63946;">${button.dataset.dynamicTitle}</h3>
-                <p>${button.dataset.dynamicDesc}</p>
-              </div>
-              <div class="phone-mockup">
-                <video aria-label="Video promocional" preload="none" data-lazy-video loop muted playsinline poster="${button.dataset.dynamicPoster}">
-                  <source src="${button.dataset.dynamicVideo}" type="video/mp4"/>
-                </video>
-              </div>
-            </div>`;
-        } else {
-          heroVisualContainer.innerHTML = `<img alt="Proyecto ${button.dataset.title}" decoding="async" fetchpriority="high" height="1100" id="hero-project-image" loading="eager" src="${button.dataset.image}" width="1600" style="width:100%;height:100%;object-fit:cover;"/>`;
-        }
-
-        watchVideos(heroVisualContainer);
-        if (heroProjectTitle) heroProjectTitle.textContent = button.dataset.title;
-        if (heroProjectMeta) heroProjectMeta.textContent = button.dataset.meta;
-        if (heroProjectNumber) heroProjectNumber.textContent = button.dataset.number.split(' / ')[0];
-        
-        heroVisualContainer.style.opacity = '1';
-        heroVisualContainer.style.transform = '';
-      }, 180);
-      
-      if (userInitiated && heroTimer) {
-        window.clearInterval(heroTimer);
-        startHeroTimer();
-      }
-    };
-
-    const startHeroTimer = () => {
-      if (heroTimer) window.clearInterval(heroTimer);
-      if (heroProjectButtons.length <= 1 || reducedMotion || isPaused || document.hidden) return;
-      heroTimer = window.setInterval(() => {
-        if (isPaused || document.hidden) return;
-        const next = (heroIndex + 1) % heroProjectButtons.length;
-        setHeroProject(heroProjectButtons[next]);
-      }, 5200);
-    };
-
-    heroProjectButtons.forEach(button => button.addEventListener('click', () => setHeroProject(button, true)));
-    
-    heroShowcase.addEventListener('mouseenter', () => { isPaused = true; });
-    heroShowcase.addEventListener('mouseleave', () => { isPaused = false; });
-    heroShowcase.addEventListener('focusin', () => { isPaused = true; });
-    heroShowcase.addEventListener('focusout', () => { isPaused = false; });
-
-    /* Keyboard arrow navigation inside hero showcase */
-    heroShowcase.addEventListener('keydown', event => {
-      if (heroProjectButtons.length <= 1) return;
-      if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
-        event.preventDefault();
-        const next = (heroIndex + 1) % heroProjectButtons.length;
-        setHeroProject(heroProjectButtons[next], true);
-        heroProjectButtons[next].focus();
-      } else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
-        event.preventDefault();
-        const prev = (heroIndex - 1 + heroProjectButtons.length) % heroProjectButtons.length;
-        setHeroProject(heroProjectButtons[prev], true);
-        heroProjectButtons[prev].focus();
-      }
-    });
-
-    startHeroTimer();
-
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden && heroTimer) {
-        window.clearInterval(heroTimer);
-        heroTimer = null;
-      } else if (!document.hidden) {
-        startHeroTimer();
-      }
-    });
-
-    /* Preload project covers */
-    const preloadAssets = () => {
-      heroProjectButtons.forEach(btn => {
-        if (btn.dataset.image) {
-          const img = new Image();
-          img.src = btn.dataset.image;
-        }
-      });
-      const poster = new Image();
-      poster.src = `${getPrefix()}assets/img/showreel-poster.svg`;
-    };
-    if ('requestIdleCallback' in window) {
-      window.requestIdleCallback(preloadAssets);
-    } else {
-      window.setTimeout(preloadAssets, 400);
-    }
   }
 
   /* Dynamic Rendering: Team (`renderTeam`) */
@@ -736,34 +652,29 @@
       teamContainer.innerHTML = `
         <div class="team-intro-layout">
           <div class="team-intro__text">
-            <h3 class="display-md">Una dirección multidisciplinaria orientada a resultados.</h3>
-            <p class="lead">En Picsell conectamos la estrategia de negocio con la excelencia en diseño, producción audiovisual y pauta publicitaria. No trabajamos como proveedores aislados, sino como un equipo creativo integrado a la realidad comercial de tu marca.</p>
+            <h3 class="display-md">Cinco áreas que trabajan juntas.</h3>
+            <p class="lead">Todas participan en cada proyecto y todas conocen tu negocio.</p>
           </div>
           <div class="team-areas-grid">
-            <div class="team-area-card">
-              <span class="team-area__number">01</span>
-              <h4>Estrategia & Dirección</h4>
-              <p>Investigación de mercado, arquitectura de marca, posicionamiento y consultoría de comunicación.</p>
+            <div class="team-area">
+              <h3>Estrategia y Dirección</h3>
+              <p>Investiga tu mercado y define qué decir, a quién y cómo.</p>
             </div>
-            <div class="team-area-card">
-              <span class="team-area__number">02</span>
-              <h4>Creatividad & Copywriting</h4>
-              <p>Conceptos de campaña, guiones audiovisuales, tono de voz y redacción publicitaria de alto impacto.</p>
+            <div class="team-area">
+              <h3>Creatividad y Copywriting</h3>
+              <p>Escribe ideas de campaña, guiones, textos y anuncios.</p>
             </div>
-            <div class="team-area-card">
-              <span class="team-area__number">03</span>
-              <h4>Producción Audiovisual</h4>
-              <p>Dirección fotográfica, rodaje, edición, motion graphics y formatos nativos para plataformas digitales.</p>
+            <div class="team-area">
+              <h3>Producción Audiovisual</h3>
+              <p>Graba, fotografía, edita y anima el contenido.</p>
             </div>
-            <div class="team-area-card">
-              <span class="team-area__number">04</span>
-              <h4>Diseño e Identidad</h4>
-              <p>Sistemas visuales, empaques, dirección de arte digital e interfaces web enfocadas en conversión.</p>
+            <div class="team-area">
+              <h3>Diseño e Identidad</h3>
+              <p>Diseña publicaciones, carruseles, historias y anuncios.</p>
             </div>
-            <div class="team-area-card">
-              <span class="team-area__number">05</span>
-              <h4>Publicidad Digital</h4>
-              <p>Gestión estratégica de campañas en Meta Ads y Google Ads enfocada en rendimiento y optimización de presupuesto.</p>
+            <div class="team-area">
+              <h3>Publicidad Digital</h3>
+              <p>Configura y sigue las campañas en Instagram y Facebook.</p>
             </div>
           </div>
         </div>
@@ -772,81 +683,6 @@
   };
   renderTeam();
 
-  /* Dynamic Rendering: Home Team Preview (`renderHomeTeam`) */
-  const renderHomeTeam = () => {
-    const homeTeamContainer = qs('[data-render-home-team]');
-    if (!homeTeamContainer) return;
-    const activeMembers = teamMembers.filter(m => m.active && m.name && m.role && m.image);
-
-    if (activeMembers.length > 0) {
-      const protagonist = activeMembers.find(m => m.featured) || activeMembers[0];
-      const secondary = activeMembers.filter(m => m !== protagonist);
-      homeTeamContainer.innerHTML = `
-        <div class="home-team-layout">
-          <div class="home-team__protagonist">
-            <article class="team-card">
-              <figure class="team-card__image">
-                <img src="${getPrefix()}${protagonist.image}" alt="${protagonist.alt || protagonist.name}" loading="lazy" decoding="async">
-              </figure>
-              <div class="team-card__content">
-                <h3 class="team-card__name">${protagonist.name}</h3>
-                <span class="team-card__role">${protagonist.role}</span>
-                ${protagonist.shortBio ? `<p class="team-card__bio">${protagonist.shortBio}</p>` : ''}
-              </div>
-            </article>
-          </div>
-          ${secondary.length > 0 ? `
-            <div class="home-team__secondary">
-              ${secondary.map(m => `
-                <article class="team-card">
-                  <figure class="team-card__image" style="aspect-ratio: 1/1;">
-                    <img src="${getPrefix()}${m.image}" alt="${m.alt || m.name}" loading="lazy" decoding="async">
-                  </figure>
-                  <div class="team-card__content">
-                    <h4 class="team-card__name" style="font-size:1.1rem;">${m.name}</h4>
-                    <span class="team-card__role">${m.role}</span>
-                  </div>
-                </article>
-              `).join('')}
-            </div>
-          ` : ''}
-        </div>
-      `;
-    } else {
-      /* Estructura por disciplinas para el Home cuando no hay fotos individuales activas */
-      homeTeamContainer.innerHTML = `
-        <div class="team-areas-grid" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem;">
-          <div class="team-area-card">
-            <span class="team-area__number">01</span>
-            <h4>Estrategia & Dirección</h4>
-            <p>Consultoría comercial, arquitectura de marca y posicionamiento digital.</p>
-          </div>
-          <div class="team-area-card">
-            <span class="team-area__number">02</span>
-            <h4>Creatividad & Copywriting</h4>
-            <p>Guiones, conceptualización publicitaria y tono de voz memorable.</p>
-          </div>
-          <div class="team-area-card">
-            <span class="team-area__number">03</span>
-            <h4>Producción Audiovisual</h4>
-            <p>Rodaje, edición dinámica y piezas diseñadas para retención web.</p>
-          </div>
-          <div class="team-area-card">
-            <span class="team-area__number">04</span>
-            <h4>Diseño e Identidad</h4>
-            <p>Sistemas visuales institucionales e interfaces orientadas a conversión.</p>
-          </div>
-          <div class="team-area-card">
-            <span class="team-area__number">05</span>
-            <h4>Publicidad Digital</h4>
-            <p>Gestión y analítica en Meta Ads & Google Ads con enfoque ROI.</p>
-          </div>
-        </div>
-      `;
-    }
-  };
-  renderHomeTeam();
-
   /* Perfil real de Instagram (últimas publicaciones) */
   const renderInstagramFeed = () => {
     const handle = siteConfig.instagram.replace(/\/$/, '').split('/').pop();
@@ -854,10 +690,9 @@
       container.innerHTML = `
         <div class="instagram-live">
           <div class="instagram-live__copy">
-            <span class="eyebrow">INSTAGRAM</span>
-            <h3 class="display-md">EN CONEXIÓN DIRECTA CON NUESTRO DÍA A DÍA.</h3>
-            <p class="muted">Ideas, procesos creativos y detrás de escena de las marcas con las que trabajamos.</p>
-            <a href="${siteConfig.instagram}" target="_blank" rel="noopener noreferrer" class="btn btn--green">SEGUIR EN INSTAGRAM</a>
+            <h2 class="display-md">Lo último en nuestro Instagram.</h2>
+            <p class="lead">Trabajos recientes, grabaciones y detrás de cámaras.</p>
+            <a href="${siteConfig.instagram}" target="_blank" rel="noopener noreferrer" class="btn btn--ghost">Seguir en Instagram</a>
           </div>
           <div class="instagram-live__frame">
             <iframe class="instagram-frame" src="https://www.instagram.com/${handle}/embed/" title="Últimas publicaciones de Picsell en Instagram" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
@@ -896,17 +731,15 @@
         navContainer.innerHTML = `
           <nav aria-label="Navegación entre proyectos" class="page-navigation">
             <a href="${prefix}${prevProject.slug}" class="page-nav__link page-nav__link--prev">
-              <span class="page-nav__label">← Proyecto anterior</span>
+              <span class="page-nav__label">Proyecto anterior</span>
               <span class="page-nav__title">
-                <span class="page-nav__arrow page-nav__arrow--left">←</span>
                 ${prevProject.name}
               </span>
             </a>
             <a href="${prefix}${nextProject.slug}" class="page-nav__link page-nav__link--next">
-              <span class="page-nav__label">Siguiente proyecto →</span>
+              <span class="page-nav__label">Siguiente proyecto</span>
               <span class="page-nav__title">
                 ${nextProject.name}
-                <span class="page-nav__arrow page-nav__arrow--right">→</span>
               </span>
             </a>
           </nav>
@@ -937,17 +770,15 @@
         navContainer.innerHTML = `
           <nav aria-label="Navegación del sitio" class="page-navigation">
             <a href="${prevPage.url}" class="page-nav__link page-nav__link--prev">
-              <span class="page-nav__label">← Sección anterior</span>
+              <span class="page-nav__label">Sección anterior</span>
               <span class="page-nav__title">
-                <span class="page-nav__arrow page-nav__arrow--left">←</span>
                 ${prevPage.name}
               </span>
             </a>
             <a href="${nextPage.url}" class="page-nav__link page-nav__link--next">
-              <span class="page-nav__label">Siguiente sección →</span>
+              <span class="page-nav__label">Siguiente sección</span>
               <span class="page-nav__title">
                 ${nextPage.name}
-                <span class="page-nav__arrow page-nav__arrow--right">→</span>
               </span>
             </a>
           </nav>
@@ -986,53 +817,81 @@
   };
   initFloatingWhatsApp();
 
-  /* V2 services accordion */
-  qsa('.service-row__trigger').forEach(trigger => {
-    trigger.addEventListener('click', () => {
-      const row = trigger.closest('.service-row');
-      const shouldOpen = !row.classList.contains('is-open');
-      qsa('.service-row').forEach(item => {
-        item.classList.remove('is-open');
-        const itemTrigger = qs('.service-row__trigger', item);
-        const icon = qs('i', itemTrigger);
-        itemTrigger?.setAttribute('aria-expanded', 'false');
-        if (icon) icon.textContent = '+';
+  /* Servicios: un panel abierto a la vez, con una pieza real al lado */
+  const serviceRows = qsa('.service-row');
+  const serviceShots = qsa('[data-service-shot]');
+  serviceRows.forEach((row, index) => {
+    qs('.service-row__trigger', row).addEventListener('click', () => {
+      const open = !row.classList.contains('is-open');
+      serviceRows.forEach(other => {
+        const active = open && other === row;
+        other.classList.toggle('is-open', active);
+        qs('.service-row__trigger', other).setAttribute('aria-expanded', String(active));
       });
-      if (shouldOpen) {
-        row.classList.add('is-open');
-        trigger.setAttribute('aria-expanded', 'true');
-        const icon = qs('i', trigger);
-        if (icon) icon.textContent = '−';
+      if (open) {
+        serviceShots.forEach((shot, i) => {
+          shot.classList.toggle('is-leaving', shot.classList.contains('is-active') && i !== index);
+          shot.classList.toggle('is-active', i === index);
+        });
       }
     });
   });
 
-  /* V2 archive drag and wheel */
-  const archiveV2Viewport = qs('.archive-v2__viewport');
-  const archiveV2Rail = qs('.archive-v2__rail');
-  if (archiveV2Viewport && archiveV2Rail) {
-    let dragging = false;
+  /* Archivo: arrastre con inercia en escritorio; en táctil manda el scroll nativo */
+  const archive = qs('.archive__viewport');
+  if (archive) {
     let startX = 0;
-    let initialScroll = 0;
-    archiveV2Rail.addEventListener('pointerdown', event => {
-      if (event.pointerType !== 'mouse') return; // en táctil manda el scroll nativo
-      dragging = true;
-      startX = event.clientX;
-      initialScroll = archiveV2Viewport.scrollLeft;
-      archiveV2Rail.setPointerCapture?.(event.pointerId);
-      archiveV2Rail.style.cursor = 'grabbing';
+    let startScroll = 0;
+    let lastX = 0;
+    let lastTime = 0;
+    let speed = 0;
+    let glide = 0;
+    let pressed = false;
+    let moved = false;
+    archive.addEventListener('dragstart', event => event.preventDefault());
+    archive.addEventListener('pointerdown', event => {
+      if (event.pointerType !== 'mouse' || event.button !== 0) return;
+      window.cancelAnimationFrame(glide);
+      pressed = true;
+      moved = false;
+      speed = 0;
+      startX = lastX = event.clientX;
+      lastTime = event.timeStamp;
+      startScroll = archive.scrollLeft;
     });
-    archiveV2Rail.addEventListener('pointermove', event => {
-      if (!dragging) return;
-      archiveV2Viewport.scrollLeft = initialScroll - (event.clientX - startX) * 1.15;
+    window.addEventListener('pointermove', event => {
+      if (!pressed) return;
+      const distance = event.clientX - startX;
+      if (Math.abs(distance) > 5 && !moved) { moved = true; archive.classList.add('is-dragging'); }
+      if (!moved) return;
+      archive.scrollLeft = startScroll - distance;
+      const elapsed = Math.max(event.timeStamp - lastTime, 1);
+      speed = speed * 0.6 + ((lastX - event.clientX) / elapsed) * 0.4;
+      lastX = event.clientX;
+      lastTime = event.timeStamp;
     });
-    const stopArchiveDrag = event => {
-      dragging = false;
-      archiveV2Rail.style.cursor = '';
-      try { archiveV2Rail.releasePointerCapture?.(event.pointerId); } catch (_) {}
+    const release = event => {
+      if (!pressed) return;
+      pressed = false;
+      archive.classList.remove('is-dragging');
+      if (!moved || reducedMotion || event.timeStamp - lastTime > 80) return;
+      let previous = performance.now();
+      const step = now => {
+        const elapsed = Math.min(now - previous, 32);
+        previous = now;
+        archive.scrollLeft += speed * elapsed;
+        speed *= Math.exp(-elapsed / 325);
+        if (Math.abs(speed) > 0.02) glide = window.requestAnimationFrame(step);
+      };
+      glide = window.requestAnimationFrame(step);
     };
-    archiveV2Rail.addEventListener('pointerup', stopArchiveDrag);
-    archiveV2Rail.addEventListener('pointercancel', stopArchiveDrag);
+    window.addEventListener('pointerup', release);
+    window.addEventListener('pointercancel', release);
+    // Soltar tras arrastrar no debe abrir el enlace.
+    archive.addEventListener('click', event => {
+      if (moved) { event.preventDefault(); moved = false; }
+    }, true);
+    archive.addEventListener('wheel', () => window.cancelAnimationFrame(glide), { passive: true });
   }
 
   /* Global keyboard behavior */

@@ -111,9 +111,13 @@ export async function getRemotePublications(slug) {
   }
 }
 
-/** Los campos vacíos de Firestore no pisan los datos locales. */
+/**
+ * Los campos vacíos de Firestore no pisan los datos locales. Tampoco una ficha
+ * que nadie ha editado desde la carga inicial: ahí el texto local es más nuevo.
+ */
 export function mergeClient(local, remote) {
   if (!local || !remote) return remote || local;
+  if (remote.createdAt && remote.createdAt === remote.updatedAt) return local;
   const filled = Object.entries(remote).filter(([, value]) => value !== '' && value != null && !(Array.isArray(value) && !value.length));
   return { ...local, ...Object.fromEntries(filled) };
 }

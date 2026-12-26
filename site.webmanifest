@@ -3,7 +3,7 @@
   "short_name": "Picsell",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#07131D",
-  "theme_color": "#07131D",
+  "background_color": "#000000",
+  "theme_color": "#000000",
   "icons": []
 }

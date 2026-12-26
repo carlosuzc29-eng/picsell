@@ -19,19 +19,15 @@ function setText(id, text) {
 }
 
 function renderClient(client) {
-  const isColor = value => value && CSS.supports('color', value);
-  if (isColor(client.primaryColor)) document.documentElement.style.setProperty('--client-accent', client.primaryColor);
-  if (isColor(client.backgroundColor)) byId('client-hero').style.backgroundColor = client.backgroundColor;
-
   const summary = client.shortDescription || client.summary;
   const sector = client.industry || client.category;
-  document.title = `${client.name} | Caso de estudio Picsell`;
+  document.title = `${client.name} | Caso de estudio | Picsell`;
   document.querySelector('meta[name="description"]').content = summary || document.title;
   byId('canonical-link').href = `${window.location.origin}${window.location.pathname}?slug=${slug}`;
 
   setText('breadcrumb-name', client.name);
   setText('client-title', client.name);
-  setText('client-category-label', ['Caso de estudio', client.category].filter(Boolean).join(' / '));
+  setText('client-category-label', ['Caso de estudio', client.category].filter(Boolean).join(' · '));
   setText('meta-services', client.services?.length ? `Servicios: ${client.services.join(' · ')}` : '');
   setText('meta-sector', sector ? `Sector: ${sector}` : '');
   setText('meta-location', client.location ? `Ubicación: ${client.location}` : '');
