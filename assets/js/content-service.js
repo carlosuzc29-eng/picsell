@@ -17,8 +17,8 @@ const REMOTE_TIMEOUT_MS = 10000;
 /** Convierte rutas del sitio en URL válidas y descarta esquemas no seguros. */
 export function resolveUrl(value) {
   if (!value || typeof value !== 'string') return '';
-  // Los datos antiguos guardan rutas absolutas del repositorio (/NEXO-AC/...).
-  const path = value.trim().replace(/^\/NEXO-AC\//, '').replace(/^\/(?!\/)/, '');
+  // Los datos antiguos pueden guardar rutas absolutas del repositorio (/NEXO-AC/... o /picsell/...).
+  const path = value.trim().replace(/^\/(?:NEXO-AC|picsell)\//i, '').replace(/^\/(?!\/)/, '');
   try {
     const url = new URL(path, SITE_ROOT);
     return ['http:', 'https:'].includes(url.protocol) ? url.href : '';

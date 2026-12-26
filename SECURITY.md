@@ -1,6 +1,6 @@
 # Política y Arquitectura de Seguridad — Picsell
 
-En **Picsell**, priorizamos la seguridad, integridad y privacidad de la información tanto en nuestra infraestructura web como en el manejo de los datos de nuestros clientes. Este documento detalla las medidas de seguridad técnicas implementadas en nuestro sitio web estático (`/NEXO-AC/`) alojado en GitHub Pages.
+En **Picsell**, priorizamos la seguridad, integridad y privacidad de la información tanto en nuestra infraestructura web como en el manejo de los datos de nuestros clientes. Este documento detalla las medidas de seguridad técnicas implementadas en nuestro sitio web estático (`/picsell/`) alojado en GitHub Pages.
 
 ---
 
@@ -30,7 +30,7 @@ El formulario de contacto incorpora un campo trampa invisible (`_honey`) fuera d
 
 ### D. Integridad de Rutas y Navegación Segura
 - **Enlaces Exclusivos con `rel="noopener noreferrer"`**: Todos los enlaces externos salientes (WhatsApp, Instagram, redes sociales) incluyen los atributos `rel="noopener noreferrer" target="_blank"` para evitar vulnerabilidades de tipo *Reverse Tabnabbing* y proteger la privacidad de referencia.
-- **Rutas Absolutas y Relativas Protegidas (`getPrefix()`)**: La arquitectura resuelve dinámicamente el prefijo de GitHub Pages (`/NEXO-AC/`), evitando secuestros de ruta al transicionar entre carpetas raíz y subdirectorios (`proyectos/`).
+- **Rutas Absolutas y Relativas Protegidas (`getPrefix()`)**: La arquitectura resuelve dinámicamente el prefijo de GitHub Pages (`/picsell/`), evitando secuestros de ruta al transicionar entre carpetas raíz y subdirectorios (`proyectos/`).
 
 ---
 
