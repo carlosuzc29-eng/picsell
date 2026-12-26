@@ -1,10 +1,11 @@
 {
-  "name": "nexo-agencia-creativa-web",
+  "name": "picsell-web",
   "version": "1.0.0",
   "private": true,
-  "description": "Portafolio y catálogo de servicios de Nexo Agencia Creativa.",
+  "description": "Portafolio y catálogo de servicios de Picsell.",
   "scripts": {
     "preview": "python3 -m http.server 8000",
+    "media": "python3 scripts/build_media_manifest.py",
     "validate": "python3 scripts/validate_site.py",
     "build": "python3 scripts/prepare_deploy.py"
   },

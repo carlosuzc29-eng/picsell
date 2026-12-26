@@ -7,6 +7,8 @@ import json
 import os
 import shutil
 
+from build_media_manifest import render as render_manifest
+
 ROOT = Path(__file__).resolve().parents[1]
 DEST = ROOT / '_site'
 SITE_URL = os.environ.get('SITE_URL', 'http://localhost:8000').rstrip('/')
@@ -16,8 +18,16 @@ if DEST.exists():
     shutil.rmtree(DEST)
 DEST.mkdir(parents=True)
 
+(ROOT / 'assets/data/media-manifest.json').write_text(render_manifest(), encoding='utf-8')
+
+
+def skip_unpublished(folder: str, names: list[str]) -> set[str]:
+    """Omite archivos del sistema y videos originales que ya tienen versión _opt."""
+    return {n for n in names if n == '.DS_Store' or f'{Path(n).stem}_opt.mp4' in names}
+
+
 for name in ['assets', 'proyectos']:
-    shutil.copytree(ROOT / name, DEST / name)
+    shutil.copytree(ROOT / name, DEST / name, ignore=skip_unpublished)
 for path in ROOT.glob('*.html'):
     shutil.copy2(path, DEST / path.name)
 for name in ['site.webmanifest', '.nojekyll']:
@@ -73,7 +83,7 @@ else:
     manifest = {}
 manifest.update({
     'name': CONFIG['site_name'],
-    'short_name': 'Nexo',
+    'short_name': 'Picsell',
     'description': CONFIG['site_description'],
     'lang': CONFIG['language'],
     'start_url': './',

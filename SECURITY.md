@@ -1,6 +1,6 @@
-# Política y Arquitectura de Seguridad — Nexo Agencia Creativa
+# Política y Arquitectura de Seguridad — Picsell
 
-En **Nexo Agencia Creativa**, priorizamos la seguridad, integridad y privacidad de la información tanto en nuestra infraestructura web como en el manejo de los datos de nuestros clientes. Este documento detalla las medidas de seguridad técnicas implementadas en nuestro sitio web estático (`/NEXO-AC/`) alojado en GitHub Pages.
+En **Picsell**, priorizamos la seguridad, integridad y privacidad de la información tanto en nuestra infraestructura web como en el manejo de los datos de nuestros clientes. Este documento detalla las medidas de seguridad técnicas implementadas en nuestro sitio web estático (`/NEXO-AC/`) alojado en GitHub Pages.
 
 ---
 
@@ -43,4 +43,4 @@ Si descubres una vulnerabilidad o fallo de seguridad en este sitio web, te agrad
 
 ---
 
-*Última actualización: Julio 2026 — Nexo Agencia Creativa.*
+*Última actualización: Julio 2026 — Picsell.*

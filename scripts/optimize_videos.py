@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Script de optimización de videos escrito en Python para Nexo Agencia Creativa.
+Script de optimización de videos escrito en Python para Picsell.
 
 Funcionalidades:
 - Comprime y optimiza videos (MP4 H.264 / WebM VP9) para la web.
@@ -64,8 +64,8 @@ def optimize_video(
     ffmpeg_cmd: str,
     input_path: Path,
     output_dir: Path | None = None,
-    max_height: int = 1080,
-    crf: int = 24,
+    max_height: int = 1280,
+    crf: int = 28,
     generate_poster: bool = True,
     format_out: str = 'mp4'
 ) -> bool:
@@ -98,7 +98,7 @@ def optimize_video(
             '-pix_fmt', 'yuv420p',
             '-movflags', '+faststart',
             '-c:a', 'aac',
-            '-b:a', '128k',
+            '-b:a', '96k',
             str(output_path)
         ]
     elif format_out == 'webm':
@@ -158,8 +158,8 @@ def main():
     parser = argparse.ArgumentParser(description="Script de Python para optimización de videos web (MP4/WebM + FastStart + Posters)")
     parser.add_argument("path", nargs="?", default="assets/media", help="Ruta al video o carpeta a procesar (por defecto: assets/media)")
     parser.add_argument("--out", "-o", help="Carpeta de destino")
-    parser.add_argument("--max-height", type=int, default=1080, help="Altura máxima en px (ej: 1080, 720). Por defecto: 1080")
-    parser.add_argument("--crf", type=int, default=24, help="Compresión CRF (18-28). Por defecto: 24")
+    parser.add_argument("--max-height", type=int, default=1280, help="Altura máxima en px (ej: 1080, 720). Por defecto: 1280")
+    parser.add_argument("--crf", type=int, default=28, help="Compresión CRF (18-28). Por defecto: 28")
     parser.add_argument("--no-poster", action="store_true", help="No generar imagen poster (.jpg)")
     parser.add_argument("--format", choices=['mp4', 'webm'], default='mp4', help="Formato de salida ('mp4' o 'webm')")
 

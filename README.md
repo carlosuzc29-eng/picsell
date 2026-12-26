@@ -1,6 +1,6 @@
-# Nexo Agencia Creativa — Sitio web
+# Picsell — Sitio web
 
-Sitio estático responsive de Nexo Agencia Creativa, preparado como portafolio de proyectos y catálogo de servicios. La interfaz integra la dirección visual del prototipo en HTML, CSS y JavaScript reales; no utiliza una captura de pantalla como fondo.
+Sitio estático responsive de Picsell, preparado como portafolio de proyectos y catálogo de servicios. La interfaz integra la dirección visual del prototipo en HTML, CSS y JavaScript reales; no utiliza una captura de pantalla como fondo.
 
 ![Vista completa de la página de inicio](previews/home-desktop-full.png)
 
@@ -34,6 +34,18 @@ También puedes ejecutar:
 npm run preview
 ```
 
+## Añadir contenido a un cliente
+
+Cada cliente tiene su página en `proyectos/detalle.html?slug=<cliente>`, que reúne tres fuentes:
+
+1. **Archivos propios (lo más sencillo).** Copia imágenes (`.jpg`, `.png`, `.webp`) o videos (`.mp4`) en `assets/media/<cliente>/`. Carpetas válidas: `burger-house`, `moffyns`, `milkarf`, `impreco`, `paolafisiofit`, `will-auto-service`.
+   - Para videos, ejecuta antes `python3 scripts/optimize_videos.py assets/media/<cliente>`: crea la versión ligera y la miniatura.
+   - Ejecuta `npm run media` para verlo en local. Al publicar se hace solo.
+2. **Firestore.** Documentos en `clients/<cliente>/publications` con `status: "published"` y `videoUrl`, `imageUrl` o `instagramUrl` (enlace a un post o reel).
+3. **Instagram.** Las últimas publicaciones de la cuenta indicada en `instagramUrl` se muestran automáticamente.
+
+Los textos de respaldo y las portadas están en `assets/data/default-content.json`.
+
 ## Validar el proyecto
 
 El validador revisa enlaces y recursos internos, IDs duplicados, metadatos esenciales, sintaxis JavaScript y ausencia de precios visibles.
@@ -49,7 +61,7 @@ python3 scripts/validate_site.py
 2. Sube todos los archivos de esta carpeta a la rama `main`, incluyendo `.github` y `.nojekyll`.
 3. En GitHub entra en **Settings → Pages**.
 4. En **Build and deployment → Source**, selecciona **GitHub Actions**.
-5. Abre la pestaña **Actions** y espera a que termine `Deploy Nexo to GitHub Pages`.
+5. Abre la pestaña **Actions** y espera a que termine `Deploy Picsell to GitHub Pages`.
 6. GitHub mostrará la URL pública al finalizar el despliegue.
 
 El workflow:
@@ -67,7 +79,7 @@ Dentro de esta carpeta:
 ```bash
 git init
 git add .
-git commit -m "Publicar web de Nexo"
+git commit -m "Publicar web de Picsell"
 git branch -M main
 git remote add origin https://github.com/TU_USUARIO/TU_REPOSITORIO.git
 git push -u origin main
@@ -120,4 +132,4 @@ Las composiciones actuales permiten publicar y revisar la experiencia completa. 
 
 ## Derechos
 
-Consulta [`LICENSE.md`](LICENSE.md). El proyecto y la identidad visual son de Nexo Agencia Creativa.
+Consulta [`LICENSE.md`](LICENSE.md). El proyecto y la identidad visual son de Picsell.

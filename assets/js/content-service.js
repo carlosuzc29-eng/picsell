@@ -1,121 +1,119 @@
-import { app, db, auth } from './firebase-init.js';
-import { collection, getDocs, doc, getDoc, query, where, orderBy, collectionGroup } from 'https://www.gstatic.com/firebasejs/10.11.0/firebase-firestore.js';
+/**
+ * Fuente única de datos de los clientes.
+ *
+ * 1. Datos locales: assets/data/default-content.json (textos) y
+ *    assets/data/media-manifest.json (archivos de assets/media/<cliente>/).
+ * 2. Firestore por REST. No se carga el SDK de Firebase: la web solo lee
+ *    contenido público y así se ahorran cientos de KB por visita.
+ *
+ * Si Firestore falla o tarda, la página sigue funcionando con lo local.
+ */
+import { firebaseConfig } from './firebase-config.js';
 
-let localDataCache = null;
+const SITE_ROOT = new URL('../../', import.meta.url);
+const FIRESTORE = `https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/(default)/documents`;
+const REMOTE_TIMEOUT_MS = 10000;
 
-async function getLocalData() {
-    if (localDataCache) return localDataCache;
-    try {
-        const response = await fetch('/NEXO-AC/assets/data/default-content.json');
-        if (!response.ok) throw new Error('Failed to fetch local data');
-        localDataCache = await response.json();
-        return localDataCache;
-    } catch (e) {
-        console.error("Error loading local fallback data:", e);
-        return null;
-    }
+/** Convierte rutas del sitio en URL válidas y descarta esquemas no seguros. */
+export function resolveUrl(value) {
+  if (!value || typeof value !== 'string') return '';
+  // Los datos antiguos guardan rutas absolutas del repositorio (/NEXO-AC/...).
+  const path = value.trim().replace(/^\/NEXO-AC\//, '').replace(/^\/(?!\/)/, '');
+  try {
+    const url = new URL(path, SITE_ROOT);
+    return ['http:', 'https:'].includes(url.protocol) ? url.href : '';
+  } catch {
+    return '';
+  }
 }
 
-export async function getSiteSettings() {
-    if (db) {
-        try {
-            const settingsDoc = await getDoc(doc(db, 'siteSettings', 'public'));
-            if (settingsDoc.exists()) {
-                return settingsDoc.data();
-            }
-        } catch (e) {
-            console.warn("Failed to get settings from Firestore, using local fallback", e);
-        }
-    }
-    const local = await getLocalData();
-    return local?.siteSettings?.public || {};
+async function fetchJson(url, options) {
+  const response = await fetch(url, options);
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  return response.json();
 }
 
-export async function getPublishedClients() {
-    if (db) {
-        try {
-            const q = query(collection(db, 'clients'), where('status', '==', 'published'), orderBy('order', 'asc'));
-            const querySnapshot = await getDocs(q);
-            const clients = [];
-            querySnapshot.forEach((doc) => {
-                clients.push({ id: doc.id, ...doc.data() });
-            });
-            if (clients.length > 0) return clients;
-        } catch (e) {
-            console.warn("Failed to get clients from Firestore, using local fallback", e);
-        }
-    }
-    const local = await getLocalData();
-    return (local?.clients || []).filter(c => c.status === 'published').sort((a, b) => (a.order || 0) - (b.order || 0));
+/** Solo Firestore tiene límite de tiempo: lo local es imprescindible. */
+async function fetchRemote(url, options = {}) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), REMOTE_TIMEOUT_MS);
+  try {
+    return await fetchJson(url, { ...options, signal: controller.signal });
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
-export async function getClientBySlug(slug) {
-    if (db) {
-        try {
-            const docRef = doc(db, 'clients', slug);
-            const docSnap = await getDoc(docRef);
-            if (docSnap.exists() && docSnap.data().status === 'published') {
-                return { id: docSnap.id, ...docSnap.data() };
-            }
-        } catch (e) {
-            console.warn("Failed to get client by slug from Firestore, using local fallback", e);
-        }
-    }
-    const local = await getLocalData();
-    const client = (local?.clients || []).find(c => (c.slug === slug || c.id === slug) && c.status === 'published');
-    return client || null;
+const loadLocal = path => fetchJson(new URL(path, SITE_ROOT)).catch(error => {
+  console.warn(`No se pudo leer ${path}`, error);
+  return null;
+});
+
+/* Firestore REST devuelve valores tipados: { stringValue: "..." } */
+function decodeValue(value) {
+  const [type, raw] = Object.entries(value)[0];
+  if (type === 'arrayValue') return (raw.values || []).map(decodeValue);
+  if (type === 'mapValue') return decodeFields(raw.fields);
+  if (type === 'integerValue' || type === 'doubleValue') return Number(raw);
+  if (type === 'nullValue') return null;
+  return raw;
+}
+const decodeFields = (fields = {}) =>
+  Object.fromEntries(Object.entries(fields).map(([key, value]) => [key, decodeValue(value)]));
+const decodeDoc = document => ({ id: document.name.split('/').pop(), ...decodeFields(document.fields) });
+
+const byOrder = (a, b) => (Number(a.order) || 0) - (Number(b.order) || 0);
+
+/** Textos y archivos locales de un cliente. */
+export async function getLocalClient(slug) {
+  const [content, manifest] = await Promise.all([
+    loadLocal('assets/data/default-content.json'),
+    loadLocal('assets/data/media-manifest.json')
+  ]);
+  const client = (content?.clients || []).find(item => item.slug === slug && item.status === 'published') || null;
+  return { client, publications: manifest?.[slug] || [] };
 }
 
-export async function getClientPublications(clientId) {
-    if (db) {
-        try {
-            const q = query(collection(db, `clients/${clientId}/publications`));
-            const querySnapshot = await getDocs(q);
-            const pubs = [];
-            querySnapshot.forEach(doc => {
-                const data = doc.data();
-                if (data.status === 'published') {
-                    pubs.push({ id: doc.id, ...data });
-                }
-            });
-            return pubs.sort((a, b) => (a.order || 0) - (b.order || 0));
-        } catch (e) {
-            console.warn("Failed to get publications from Firestore, using local fallback", e);
-        }
-    }
-    return [];
+/** Ficha publicada en Firestore, o null si no existe o no responde. */
+export async function getRemoteClient(slug) {
+  try {
+    const client = decodeDoc(await fetchRemote(`${FIRESTORE}/clients/${encodeURIComponent(slug)}`));
+    return client.status === 'published' ? client : null;
+  } catch (error) {
+    console.warn('Ficha no disponible en Firestore; se usa la local.', error);
+    return null;
+  }
 }
 
-export async function getHomeHeroPublication() {
-    if (db) {
-        try {
-            const q = query(collectionGroup(db, 'publications'), where('placements', 'array-contains', 'homeHero'));
-            const querySnapshot = await getDocs(q);
-            if (!querySnapshot.empty) {
-                const docs = querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
-                const published = docs.find(d => d.status === 'published');
-                if (published) return published;
-            }
-        } catch (e) {
-            console.warn("Failed to get home hero publication from Firestore", e);
+/**
+ * Publicaciones publicadas en Firestore.
+ * El filtro por status es obligatorio: las reglas de seguridad rechazan
+ * (403) cualquier consulta que pudiera devolver borradores.
+ */
+export async function getRemotePublications(slug) {
+  try {
+    const rows = await fetchRemote(`${FIRESTORE}/clients/${encodeURIComponent(slug)}:runQuery`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        structuredQuery: {
+          from: [{ collectionId: 'publications' }],
+          where: { fieldFilter: { field: { fieldPath: 'status' }, op: 'EQUAL', value: { stringValue: 'published' } } }
         }
-    }
-    // Fallback: buscar en localData
-    const local = await getLocalData();
-    let hero = null;
-    (local?.clients || []).forEach(c => {
-        (c.publications || []).forEach(p => {
-            if (p.placements && p.placements.includes('homeHero') && p.status === 'published') {
-                hero = p;
-            }
-        });
+      })
     });
-    return hero;
+    return rows.filter(row => row.document).map(row => decodeDoc(row.document))
+      .filter(pub => !pub.placements?.length || pub.placements.includes('clientGallery'))
+      .sort(byOrder);
+  } catch (error) {
+    console.warn('Publicaciones no disponibles en Firestore.', error);
+    return [];
+  }
 }
 
-export function sanitizeHTML(str) {
-    if (!str) return '';
-    const temp = document.createElement('div');
-    temp.textContent = str;
-    return temp.innerHTML;
+/** Los campos vacíos de Firestore no pisan los datos locales. */
+export function mergeClient(local, remote) {
+  if (!local || !remote) return remote || local;
+  const filled = Object.entries(remote).filter(([, value]) => value !== '' && value != null && !(Array.isArray(value) && !value.length));
+  return { ...local, ...Object.fromEntries(filled) };
 }

@@ -1,0 +1,44 @@
+{
+  "burger-house": [
+    {
+      "videoUrl": "assets/media/burger-house/bh-reel-01_opt.mp4",
+      "posterUrl": "assets/media/burger-house/bh-reel-01_poster.jpg",
+      "aspectRatio": "608:1080",
+      "title": "Video para Burger House 1"
+    },
+    {
+      "videoUrl": "assets/media/burger-house/bh-reel-02_opt.mp4",
+      "posterUrl": "assets/media/burger-house/bh-reel-02_poster.jpg",
+      "aspectRatio": "608:1080",
+      "title": "Video para Burger House 2"
+    },
+    {
+      "videoUrl": "assets/media/burger-house/bh-reel-03_opt.mp4",
+      "posterUrl": "assets/media/burger-house/bh-reel-03_poster.jpg",
+      "aspectRatio": "608:1080",
+      "title": "Video para Burger House 3"
+    },
+    {
+      "videoUrl": "assets/media/burger-house/bh-reel-04_opt.mp4",
+      "posterUrl": "assets/media/burger-house/bh-reel-04_poster.jpg",
+      "aspectRatio": "608:1080",
+      "title": "Video para Burger House 4"
+    },
+    {
+      "videoUrl": "assets/media/burger-house/bh-reel-05_opt.mp4",
+      "posterUrl": "assets/media/burger-house/bh-reel-05_poster.jpg",
+      "aspectRatio": "1276:718",
+      "title": "Video para Burger House 5"
+    },
+    {
+      "imageUrl": "assets/media/burger-house/bh-poster-01.jpg",
+      "aspectRatio": "1350:1688",
+      "title": "Diseño para Burger House 1"
+    },
+    {
+      "imageUrl": "assets/media/burger-house/bh-poster-02.jpeg",
+      "aspectRatio": "1350:1688",
+      "title": "Diseño para Burger House 2"
+    }
+  ]
+}

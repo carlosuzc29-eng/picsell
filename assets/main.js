@@ -7,7 +7,7 @@
 
   /* Centralized Data Configuration */
   const siteConfig = {
-    agencyName: "Nexo Agencia Creativa",
+    agencyName: "Picsell",
     whatsappDisplay: "+58 414-703-5317",
     whatsappE164: "584147035317",
     whatsappUrl: "https://wa.me/584147035317",
@@ -19,7 +19,7 @@
   const projects = [
     {
       id: "burger-house",
-      slug: "proyectos/burger-house.html",
+      slug: "proyectos/detalle.html?slug=burger-house",
       name: "Burger House",
       category: "Gastronomía",
       summary: "Una personalidad rebelde para una dark kitchen que necesitaba diferenciarse en una categoría llena de mensajes similares.",
@@ -36,7 +36,7 @@
     },
     {
       id: "moffyns",
-      slug: "proyectos/moffyns.html",
+      slug: "proyectos/detalle.html?slug=moffyns",
       name: "Moffyns",
       category: "Café & gastronomía",
       summary: "Una oferta gastronómica amplia organizada alrededor de productos, momentos y experiencias capaces de llevar personas a sus sedes.",
@@ -53,7 +53,7 @@
     },
     {
       id: "milkarf",
-      slug: "proyectos/milkarf.html",
+      slug: "proyectos/detalle.html?slug=milkarf",
       name: "Milkarf",
       category: "Producto",
       summary: "La construcción de una presencia digital desde cero para presentar una categoría, educar al público y generar confianza en el producto.",
@@ -70,7 +70,7 @@
     },
     {
       id: "impreco",
-      slug: "proyectos/impreco.html",
+      slug: "proyectos/detalle.html?slug=impreco",
       name: "Impreco",
       category: "Empaques",
       summary: "Productos, materiales y soluciones de empaque convertidos en un catálogo digital claro, visual y comercial.",
@@ -87,7 +87,7 @@
     },
     {
       id: "paolafisiofit",
-      slug: "proyectos/paolafisiofit.html",
+      slug: "proyectos/detalle.html?slug=paolafisiofit",
       name: "Paolafisiofit",
       category: "Salud",
       summary: "Conocimiento profesional traducido en una comunicación educativa, preventiva y cercana para fortalecer una marca personal de fisioterapia.",
@@ -104,7 +104,7 @@
     },
     {
       id: "will-auto-service",
-      slug: "proyectos/will-auto-service.html",
+      slug: "proyectos/detalle.html?slug=will-auto-service",
       name: "Will Auto Service",
       category: "Automotriz",
       summary: "Una comunicación automotriz basada en diagnóstico, evidencia y transparencia para construir confianza antes de que el cliente llegue al taller.",
@@ -138,11 +138,8 @@
       shortBio: "Liderazgo multidisciplinario enfocado en conectar la creatividad con objetivos comerciales reales.",
       fullBio: "Nuestra dirección general coordina cada etapa del proceso creativo, asegurando que la investigación de mercado, la identidad visual y las campañas digitales trabajen en perfecta sintonía para impulsar el crecimiento comercial de tu marca.",
       image: "assets/img/team/member-placeholder-1.jpg",
-      alt: "Dirección General & Estrategia en Nexo",
+      alt: "Dirección General & Estrategia en Picsell",
       specialty: "Posicionamiento y Arquitectura de Marca",
-      instagram: "https://instagram.com/nexo.ac",
-      linkedin: "https://linkedin.com/company/nexo-ac",
-      email: "info@nexo.com",
       featured: true,
       active: false,
       order: 1
@@ -154,11 +151,8 @@
       shortBio: "Desarrollo conceptual, guiones audiovisuales y redacción publicitaria de alto impacto.",
       fullBio: "Especializados en conceptualización publicitaria y tono de voz, transformamos los valores de tu marca en historias memorables y mensajes persuasivos que capturan la atención en entornos digitales competitivos.",
       image: "assets/img/team/member-placeholder-2.jpg",
-      alt: "Dirección Creativa en Nexo",
+      alt: "Dirección Creativa en Picsell",
       specialty: "Redacción Publicitaria y Guión",
-      instagram: "https://instagram.com/nexo.ac",
-      linkedin: "https://linkedin.com/company/nexo-ac",
-      email: "info@nexo.com",
       featured: true,
       active: false,
       order: 2
@@ -170,11 +164,8 @@
       shortBio: "Creación fotográfica y audiovisual nativa para redes sociales y piezas publicitarias.",
       fullBio: "Desde la dirección de fotografía y rodaje en set hasta la edición dinámica y motion graphics, nuestro equipo audiovisual produce contenido estético, ágil y diseñado específicamente para generar retención y conversión.",
       image: "assets/img/team/member-placeholder-3.jpg",
-      alt: "Producción Audiovisual en Nexo",
+      alt: "Producción Audiovisual en Picsell",
       specialty: "Dirección Fotográfica y Edición",
-      instagram: "https://instagram.com/nexo.ac",
-      linkedin: "https://linkedin.com/company/nexo-ac",
-      email: "info@nexo.com",
       featured: true,
       active: false,
       order: 3
@@ -186,11 +177,8 @@
       shortBio: "Sistemas visuales, empaques, dirección de arte digital e interfaces web eficientes.",
       fullBio: "Diseñamos identidades visuales sólidas y plataformas digitales institucionales. Cada decisión de color, tipografía y composición está pensada para reflejar la jerarquía y el posicionamiento premium de tu empresa.",
       image: "assets/img/team/member-placeholder-4.jpg",
-      alt: "Diseño e Identidad en Nexo",
+      alt: "Diseño e Identidad en Picsell",
       specialty: "Dirección de Arte y UI/UX",
-      instagram: "https://instagram.com/nexo.ac",
-      linkedin: "https://linkedin.com/company/nexo-ac",
-      email: "info@nexo.com",
       featured: true,
       active: false,
       order: 4
@@ -202,94 +190,13 @@
       shortBio: "Planificación de medios digitales, optimización de pauta y analítica orientada al ROI.",
       fullBio: "Gestionamos presupuestos publicitarios con un enfoque analítico riguroso. Segmentamos audiencias estratégicas en Meta Ads y Google Ads para transformar cada pieza creativa en clientes potenciales calificados.",
       image: "assets/img/team/member-placeholder-5.jpg",
-      alt: "Publicidad Digital en Nexo",
+      alt: "Publicidad Digital en Picsell",
       specialty: "Tráfico de Pago y Analítica Digital",
-      instagram: "https://instagram.com/nexo.ac",
-      linkedin: "https://linkedin.com/company/nexo-ac",
-      email: "info@nexo.com",
       featured: true,
       active: false,
       order: 5
     }
   ];
-
-  /* Configurable Instagram Feed Data */
-  const instagramFeed = [
-    {
-      id: "post-1",
-      type: "Carrusel",
-      icon: "🖼️",
-      image: "assets/img/project-burger-house.svg",
-      likes: 342,
-      comments: 28,
-      caption: "Rebranding + Estrategia digital para Burger House. Construimos un sistema visual con carácter para liderar en el sector gastronómico. 🍔🔥",
-      hashtags: "#NexoAC #Branding #DireccionCreativa #Gastronomia #Merida",
-      date: "Hace 2 días",
-      url: "https://www.instagram.com/nexo_ac/"
-    },
-    {
-      id: "post-2",
-      type: "Reel",
-      icon: "🎞️",
-      image: "assets/img/project-moffyns.svg",
-      likes: 518,
-      comments: 45,
-      caption: "Detrás de escena en la producción audiovisual para Moffyns. Cada plano está pensado para conectar y convertir en redes sociales. ☕✨",
-      hashtags: "#Audiovisual #SocialMedia #ContentMarketing #NexoStudio",
-      date: "Hace 5 días",
-      url: "https://www.instagram.com/nexo_ac/"
-    },
-    {
-      id: "post-3",
-      type: "Foto",
-      icon: "📷",
-      image: "assets/img/project-milkarf.svg",
-      likes: 289,
-      comments: 19,
-      caption: "¿Cómo lanzar un producto desde cero y generar confianza inmediata? Así diseñamos la estrategia de posicionamiento para Milkarf. 🥛🚀",
-      hashtags: "#Lanzamiento #Estrategia #IdentidadDeMarca #Publicidad",
-      date: "Hace 1 semana",
-      url: "https://www.instagram.com/nexo_ac/"
-    },
-    {
-      id: "post-4",
-      type: "Carrusel",
-      icon: "🖼️",
-      image: "assets/img/project-impreco.svg",
-      likes: 412,
-      comments: 31,
-      caption: "Comunicación corporativa B2B que no aburre. Rediseñamos el catálogo y la línea argumental de Impreco para el sector industrial. ⚙️💡",
-      hashtags: "#B2B #DiseñoIndustrial #MarketingEstrategico #Nexo",
-      date: "Hace 2 semanas",
-      url: "https://www.instagram.com/nexo_ac/"
-    },
-    {
-      id: "post-5",
-      type: "Reel",
-      icon: "🎞️",
-      image: "assets/img/project-will-auto-service.svg",
-      likes: 624,
-      comments: 52,
-      caption: "De un taller mecánico tradicional a un centro de servicio automotriz de referencia en digital. El caso Will Auto Service. 🚗🔧",
-      hashtags: "#EstrategiaDigital #MetaAds #BrandExperience #Automotriz",
-      date: "Hace 3 semanas",
-      url: "https://www.instagram.com/nexo_ac/"
-    },
-    {
-      id: "post-6",
-      type: "Foto",
-      icon: "📷",
-      image: "assets/img/project-paolafisiofit.svg",
-      likes: 475,
-      comments: 38,
-      caption: "Marca personal en el sector salud con propósito y profesionalismo. Consultoría creativa y dirección para Paola Fisiofit. 💆‍♀️✨",
-      hashtags: "#MarcaPersonal #SaludYBienestar #SocialMediaStrategy",
-      date: "Hace 1 mes",
-      url: "https://www.instagram.com/nexo_ac/"
-    }
-  ];
-
-  window.NexoSystem = { siteConfig, projects, teamMembers, instagramFeed };
 
   const getPrefix = () => {
     const page = document.body.dataset.page || '';
@@ -298,36 +205,34 @@
 
   const formatNum = (num) => String(num).padStart(2, '0');
 
-  /* Preloader */
-  const preloader = qs('.preloader');
-  if (preloader) {
-    if (reducedMotion) {
-      preloader.remove();
-    } else {
-      const startTime = performance.now();
-      const minDuration = 5500; // 5.5 segundos garantizados para rotación completa y carga
-      const dismissPreloader = () => {
-        const elapsed = performance.now() - startTime;
-        const remaining = Math.max(0, minDuration - elapsed);
-        window.setTimeout(() => {
-          preloader.classList.add('is-hidden');
-          try { sessionStorage.setItem('nexo-preloader-seen', 'true'); } catch (_) {}
-          window.setTimeout(() => preloader.remove(), 650);
-        }, remaining);
-      };
-      if (document.readyState === 'complete') {
-        dismissPreloader();
-      } else {
-        window.addEventListener('load', dismissPreloader);
-      }
-    }
-  }
+  /* Agrupa el trabajo de scroll en un solo cálculo por fotograma */
+  const onScroll = callback => {
+    let queued = false;
+    const run = () => { queued = false; callback(); };
+    const request = () => {
+      if (queued) return;
+      queued = true;
+      window.requestAnimationFrame(run);
+    };
+    window.addEventListener('scroll', request, { passive: true });
+    window.addEventListener('resize', request, { passive: true });
+    callback();
+  };
+
+  /* Videos de portada: cargan y se reproducen solo mientras están en pantalla */
+  const videoObserver = 'IntersectionObserver' in window && !reducedMotion
+    ? new IntersectionObserver(entries => entries.forEach(({ target, isIntersecting }) => {
+        if (isIntersecting) target.play().catch(() => {});
+        else target.pause();
+      }), { threshold: 0.25 })
+    : null;
+  const watchVideos = scope => qsa('[data-lazy-video]', scope).forEach(video => videoObserver?.observe(video));
+  watchVideos(document);
 
   /* Sticky navigation */
   const header = qs('.site-header');
   const syncHeader = () => header?.classList.toggle('is-scrolled', window.scrollY > 24);
-  syncHeader();
-  window.addEventListener('scroll', syncHeader, { passive: true });
+  onScroll(syncHeader);
 
   /* Mobile menu */
   const navToggle = qs('.nav-toggle');
@@ -361,12 +266,13 @@
   } else {
     const revealObserver = new IntersectionObserver(entries => {
       entries.forEach(entry => {
-        if (entry.isIntersecting) {
+        // También lo que quedó por encima: con scroll rápido no debe seguir invisible.
+        if (entry.isIntersecting || entry.boundingClientRect.top < 0) {
           entry.target.classList.add('is-visible');
           revealObserver.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.13, rootMargin: '0px 0px -8% 0px' });
+    }, { threshold: 0, rootMargin: '0px 0px -12% 0px' });
     revealNodes.forEach(node => revealObserver.observe(node));
   }
 
@@ -431,8 +337,7 @@
     const activeIndex = Math.min(methodSteps.length - 1, Math.floor(progress * methodSteps.length));
     methodSteps.forEach((step, index) => step.classList.toggle('is-active', index <= activeIndex));
   };
-  updateMethod();
-  window.addEventListener('scroll', updateMethod, { passive: true });
+  if (method) onScroll(updateMethod);
 
   /* Showreel modal */
   const modal = qs('#showreel-modal');
@@ -531,9 +436,8 @@
   const cursor = qs('.custom-cursor');
   if (cursor && window.matchMedia('(pointer: fine)').matches && !reducedMotion) {
     window.addEventListener('pointermove', event => {
-      cursor.style.left = `${event.clientX}px`;
-      cursor.style.top = `${event.clientY}px`;
-    });
+      cursor.style.translate = `${event.clientX}px ${event.clientY}px`;
+    }, { passive: true });
     qsa('[data-cursor]').forEach(target => {
       target.addEventListener('pointerenter', () => {
         cursor.textContent = target.dataset.cursor || 'Ver';
@@ -646,7 +550,7 @@
 
       const getAll = name => data.getAll(name).filter(Boolean).join(', ') || 'No indicado';
       const lines = [
-        'Hola Nexo, quiero iniciar un proyecto.',
+        'Hola Picsell, quiero iniciar un proyecto.',
         '',
         `Quiero construir: ${getAll('build')}`,
         `Reto principal: ${getAll('challenge')}`,
@@ -683,16 +587,6 @@
   /* Dynamic Rendering: Hero Showcase Tabs & Switcher */
   const heroShowcase = qs('.hero-showcase');
   if (heroShowcase && projects.length) {
-    const activeProjects = projects.filter(p => p.active);
-    const counterNode = qs('.hero-showcase__counter span', heroShowcase);
-    const tabsContainer = qs('.hero-showcase__tabs', heroShowcase);
-    
-    if (tabsContainer && activeProjects.length) {
-      tabsContainer.innerHTML = activeProjects.map((p, idx) => `
-        <button type="button" class="hero-tab${idx === 0 ? ' is-active' : ''}" data-hero-project="${p.id}" data-image="${getPrefix()}${p.cover}" data-title="${p.name}" data-meta="${p.heroMeta || p.services}" data-number="${formatNum(idx + 1)} / ${formatNum(activeProjects.length)}" aria-label="Ver vista previa de ${p.name}" aria-pressed="${idx === 0 ? 'true' : 'false'}">${p.heroCode || p.name.substring(0, 2).toUpperCase()}</button>
-      `).join('');
-    }
-
     const heroProjectButtons = qsa('[data-hero-project]');
     const heroProjectImage = qs('#hero-project-image');
     const heroProjectTitle = qs('#hero-project-title');
@@ -701,6 +595,7 @@
     const heroVisualContainer = qs('#hero-visual-container') || qs('.hero-showcase__visual');
     let heroIndex = 0;
     let heroTimer = null;
+    let swapTimer = null;
     let isPaused = false;
 
     const setHeroProject = (button, userInitiated = false) => {
@@ -716,7 +611,9 @@
       heroVisualContainer.style.opacity = '0';
       heroVisualContainer.style.transform = 'scale(1.018)';
       
-      window.setTimeout(() => {
+      window.clearTimeout(swapTimer);
+      swapTimer = window.setTimeout(() => {
+        qsa('video', heroVisualContainer).forEach(video => videoObserver?.unobserve(video));
         if (button.dataset.mediaType === 'dynamic') {
           heroVisualContainer.innerHTML = `
             <div class="dynamic-media-card" style="--bg-color: ${button.dataset.dynamicBg};">
@@ -734,9 +631,10 @@
           heroVisualContainer.innerHTML = `<img alt="Proyecto ${button.dataset.title}" decoding="async" fetchpriority="high" height="1100" id="hero-project-image" loading="eager" src="${button.dataset.image}" width="1600" style="width:100%;height:100%;object-fit:cover;"/>`;
         }
 
+        watchVideos(heroVisualContainer);
         if (heroProjectTitle) heroProjectTitle.textContent = button.dataset.title;
         if (heroProjectMeta) heroProjectMeta.textContent = button.dataset.meta;
-        if (heroProjectNumber) heroProjectNumber.textContent = button.dataset.number;
+        if (heroProjectNumber) heroProjectNumber.textContent = button.dataset.number.split(' / ')[0];
         
         heroVisualContainer.style.opacity = '1';
         heroVisualContainer.style.transform = '';
@@ -810,85 +708,6 @@
     }
   }
 
-  /* Dynamic Rendering: Home Featured Projects (`renderHomeProjects`) */
-  const renderHomeProjects = () => {
-    const homeGrid = qs('[data-render-home-projects]') || qs('#proyectos .project-feature-grid');
-    if (!homeGrid || !projects.length) return;
-    const activeProjects = projects.filter(p => p.active);
-    if (!activeProjects.length) return;
-
-    homeGrid.innerHTML = activeProjects.map((p, idx) => {
-      const isWide = p.order === 1 || idx === 0;
-      const isTall = idx % 2 !== 0 && !isWide;
-      const cardClass = isWide ? 'project-feature project-feature--wide' : (isTall ? 'project-feature project-feature--tall' : 'project-feature');
-      const prefix = getPrefix();
-      
-      return `
-        <article class="${cardClass}" data-reveal="">
-          <a class="project-feature__link" href="${prefix}${p.slug}" data-cursor="Ver caso">
-            <figure class="project-feature__visual">
-              <img src="${prefix}${p.cover}" alt="${p.alt || p.name}" loading="lazy" decoding="async" width="1600" height="1100">
-              <span class="project-feature__badge">Nexo / ${formatNum(idx + 1)}</span>
-            </figure>
-            <div class="project-feature__content">
-              <span class="project-feature__category">${p.category}</span>
-              <h3 class="project-feature__title">${p.name}</h3>
-              <p class="project-feature__summary">${p.summary}</p>
-              <div class="project-feature__meta">
-                <span><strong>Servicios:</strong> ${p.services}</span>
-              </div>
-              <span class="project-feature__cta">Explorar caso de estudio ↗</span>
-            </div>
-          </a>
-        </article>
-      `;
-    }).join('');
-
-    /* Observe new reveal elements if needed */
-    if ('IntersectionObserver' in window && !reducedMotion) {
-      const observer = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.13, rootMargin: '0px 0px -8% 0px' });
-      qsa('[data-reveal]', homeGrid).forEach(node => observer.observe(node));
-    } else {
-      qsa('[data-reveal]', homeGrid).forEach(node => node.classList.add('is-visible'));
-    }
-  };
-  renderHomeProjects();
-
-  /* Dynamic Rendering: Portfolio Grid (`renderPortfolioProjects`) */
-  const renderPortfolioProjects = () => {
-    const portfolioGrid = qs('[data-render-portfolio-grid]') || (document.body.dataset.page === 'proyectos/index.html' ? qs('.portfolio-grid') : null);
-    if (!portfolioGrid || !projects.length) return;
-    const activeProjects = projects.filter(p => p.active);
-    if (!activeProjects.length) return;
-
-    const accents = ['#E64A00', '#F5C535', '#00BFA5', '#5E35B1', '#979797', '#E64A00'];
-    const prefix = getPrefix();
-
-    portfolioGrid.innerHTML = activeProjects.map((p, idx) => {
-      const accent = accents[idx % accents.length];
-      const tagsStr = (p.tags || []).join(' ');
-      return `
-        <a class="project-card" href="${prefix}${p.slug}" data-cursor="Ver caso" data-project-tags="${tagsStr}" style="--accent:${accent}">
-          <img class="project-card__image" src="${prefix}${p.cover}" alt="${p.alt || p.name}" loading="lazy" decoding="async" width="1600" height="1100">
-          <div class="project-card__content">
-            <span class="project-card__number">Nexo / ${formatNum(idx + 1)}</span>
-            <h3 class="project-card__title">${p.name}</h3>
-            <p class="project-card__meta">${p.services}</p>
-          </div>
-          <span class="project-card__cta" aria-hidden="true">Ver<br>caso</span>
-        </a>
-      `;
-    }).join('');
-  };
-  renderPortfolioProjects();
-
   /* Dynamic Rendering: Team (`renderTeam`) */
   const renderTeam = () => {
     const teamContainer = qs('[data-render-team]');
@@ -918,7 +737,7 @@
         <div class="team-intro-layout">
           <div class="team-intro__text">
             <h3 class="display-md">Una dirección multidisciplinaria orientada a resultados.</h3>
-            <p class="lead">En Nexo conectamos la estrategia de negocio con la excelencia en diseño, producción audiovisual y pauta publicitaria. No trabajamos como proveedores aislados, sino como un equipo creativo integrado a la realidad comercial de tu marca.</p>
+            <p class="lead">En Picsell conectamos la estrategia de negocio con la excelencia en diseño, producción audiovisual y pauta publicitaria. No trabajamos como proveedores aislados, sino como un equipo creativo integrado a la realidad comercial de tu marca.</p>
           </div>
           <div class="team-areas-grid">
             <div class="team-area-card">
@@ -1028,89 +847,35 @@
   };
   renderHomeTeam();
 
-  /* Dynamic Rendering: Instagram Feed Showcase Grid (`renderInstagramFeed`) */
+  /* Perfil real de Instagram (últimas publicaciones) */
   const renderInstagramFeed = () => {
-    const feedContainers = qsa('[data-render-instagram-feed]');
-    if (feedContainers.length === 0) return;
-
-    feedContainers.forEach(container => {
+    const handle = siteConfig.instagram.replace(/\/$/, '').split('/').pop();
+    qsa('[data-render-instagram-feed]').forEach(container => {
       container.innerHTML = `
-        <div class="instagram-feed-shell">
-          <div class="instagram-feed__header">
-            <div class="instagram-feed__brand">
-              <div class="instagram-feed__badge">
-                <span class="live-dot"></span>
-                <span>INSTAGRAM FEED</span>
-              </div>
-              <h3 class="display-md">EN CONEXIÓN DIRECTA CON NUESTRO DÍA A DÍA.</h3>
-              <p class="muted" style="margin-top: 0.6rem;">Explora ideas, procesos creativos y el detrás de escena de nuestras marcas en <a href="${siteConfig.instagram}" target="_blank" rel="noopener noreferrer" class="text-link">@nexo_ac ↗</a></p>
-            </div>
-            <div class="instagram-feed__actions">
-              <a href="${siteConfig.instagram}" target="_blank" rel="noopener noreferrer" class="btn btn--green">SEGUIR EN INSTAGRAM ↗</a>
-            </div>
+        <div class="instagram-live">
+          <div class="instagram-live__copy">
+            <span class="eyebrow">INSTAGRAM</span>
+            <h3 class="display-md">EN CONEXIÓN DIRECTA CON NUESTRO DÍA A DÍA.</h3>
+            <p class="muted">Ideas, procesos creativos y detrás de escena de las marcas con las que trabajamos.</p>
+            <a href="${siteConfig.instagram}" target="_blank" rel="noopener noreferrer" class="btn btn--green">SEGUIR EN INSTAGRAM</a>
           </div>
-          <div class="instagram-grid">
-            ${instagramFeed.map(post => `
-              <article class="instagram-card" data-post-id="${post.id}">
-                <div class="instagram-card__top">
-                  <div class="instagram-card__user">
-                    <div class="instagram-card__avatar">
-                      <img src="${getPrefix()}assets/img/favicon-32.png" alt="Nexo Avatar" width="22" height="22">
-                    </div>
-                    <span>@nexo_ac</span>
-                  </div>
-                  <span class="instagram-card__type" title="${post.type}">${post.icon} ${post.type}</span>
-                </div>
-                <figure class="instagram-card__media">
-                  <img src="${getPrefix()}${post.image}" alt="Publicación de Instagram de Nexo: ${post.caption.substring(0, 45)}..." loading="lazy" decoding="async">
-                  <div class="instagram-card__overlay">
-                    <a href="${post.url}" target="_blank" rel="noopener noreferrer" class="instagram-card__view-btn" aria-label="Ver publicación en Instagram">
-                      <span>VER EN INSTAGRAM ↗</span>
-                    </a>
-                    <div class="instagram-card__stats">
-                      <span>♡ ${post.likes}</span>
-                      <span>💬 ${post.comments}</span>
-                    </div>
-                  </div>
-                </figure>
-                <div class="instagram-card__body">
-                  <div class="instagram-card__icons">
-                    <div class="instagram-card__icons-left">
-                      <span title="Me gusta">♡</span>
-                      <span title="Comentarios">💬</span>
-                      <span title="Compartir">✈</span>
-                    </div>
-                    <span class="instagram-card__bookmark" title="Guardar">🔖</span>
-                  </div>
-                  <div class="instagram-card__likes"><strong>${post.likes}</strong> Me gusta</div>
-                  <p class="instagram-card__caption">
-                    <strong>@nexo_ac</strong> ${post.caption} <span class="instagram-card__hashtags">${post.hashtags}</span>
-                  </p>
-                  <div class="instagram-card__date">${post.date}</div>
-                </div>
-              </article>
-            `).join('')}
+          <div class="instagram-live__frame">
+            <iframe class="instagram-frame" src="https://www.instagram.com/${handle}/embed/" title="Últimas publicaciones de Picsell en Instagram" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
           </div>
-        </div>
-      `;
+        </div>`;
     });
   };
   renderInstagramFeed();
 
   /* Page Navigation & Back Button (`initPageNavigation`) */
   const initPageNavigation = () => {
-    qsa('.btn-back, [data-action="back"]').forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        const fallbackHref = btn.getAttribute('href');
-        if (document.referrer && document.referrer.includes(window.location.hostname) && window.history.length > 1) {
-          e.preventDefault();
-          window.history.back();
-          setTimeout(() => {
-            if (fallbackHref && fallbackHref !== '#') window.location.href = fallbackHref;
-          }, 350);
-        }
-      });
-    });
+    qsa('.btn-back').forEach(link => link.addEventListener('click', event => {
+      let sameSite = false;
+      try { sameSite = new URL(document.referrer).origin === window.location.origin; } catch (_) {}
+      if (!sameSite || window.history.length < 2) return; // sigue el enlace normal
+      event.preventDefault();
+      window.history.back();
+    }));
 
     const navContainer = qs('[data-page-navigation]');
     if (!navContainer) return;
@@ -1120,8 +885,8 @@
 
     if (pageType === 'case-study') {
       const activeProjects = projects.filter(p => p.active !== false);
-      const currentPath = window.location.pathname.split('/').pop() || 'burger-house.html';
-      const currentIndex = activeProjects.findIndex(p => (p.url || '').endsWith(currentPath));
+      const currentSlug = new URLSearchParams(window.location.search).get('slug');
+      const currentIndex = activeProjects.findIndex(p => p.id === currentSlug);
       if (currentIndex !== -1 && activeProjects.length > 1) {
         const prevIndex = (currentIndex - 1 + activeProjects.length) % activeProjects.length;
         const nextIndex = (currentIndex + 1) % activeProjects.length;
@@ -1130,14 +895,14 @@
 
         navContainer.innerHTML = `
           <nav aria-label="Navegación entre proyectos" class="page-navigation">
-            <a href="${prevProject.url}" class="page-nav__link page-nav__link--prev">
+            <a href="${prefix}${prevProject.slug}" class="page-nav__link page-nav__link--prev">
               <span class="page-nav__label">← Proyecto anterior</span>
               <span class="page-nav__title">
                 <span class="page-nav__arrow page-nav__arrow--left">←</span>
                 ${prevProject.name}
               </span>
             </a>
-            <a href="${nextProject.url}" class="page-nav__link page-nav__link--next">
+            <a href="${prefix}${nextProject.slug}" class="page-nav__link page-nav__link--next">
               <span class="page-nav__label">Siguiente proyecto →</span>
               <span class="page-nav__title">
                 ${nextProject.name}
@@ -1217,8 +982,7 @@
       floatingBtn.classList.toggle('is-visible', shouldShow);
     };
 
-    updateFloating();
-    window.addEventListener('scroll', updateFloating, { passive: true });
+    onScroll(updateFloating);
   };
   initFloatingWhatsApp();
 
@@ -1251,6 +1015,7 @@
     let startX = 0;
     let initialScroll = 0;
     archiveV2Rail.addEventListener('pointerdown', event => {
+      if (event.pointerType !== 'mouse') return; // en táctil manda el scroll nativo
       dragging = true;
       startX = event.clientX;
       initialScroll = archiveV2Viewport.scrollLeft;
@@ -1268,11 +1033,6 @@
     };
     archiveV2Rail.addEventListener('pointerup', stopArchiveDrag);
     archiveV2Rail.addEventListener('pointercancel', stopArchiveDrag);
-    archiveV2Viewport.addEventListener('wheel', event => {
-      if (Math.abs(event.deltaY) > Math.abs(event.deltaX)) {
-        archiveV2Viewport.scrollLeft += event.deltaY;
-      }
-    }, { passive: true });
   }
 
   /* Global keyboard behavior */
@@ -1286,8 +1046,3 @@
   /* Current year */
   qsa('[data-year]').forEach(node => { node.textContent = new Date().getFullYear(); });
 })();
-
-// Hook for dynamic/legacy client rendering
-if (document.body.dataset.clientSlug) {
-  import("./js/client-override.js").catch(e => console.warn("Failed to load client-override", e));
-}

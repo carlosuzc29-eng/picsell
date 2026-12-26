@@ -1,109 +1,93 @@
 /**
- * Componente MediaFrame
- * Renderiza publicaciones de manera unificada basándose en el tipo de fuente.
+ * Piezas de la galería de cada cliente: imagen, video o publicación de Instagram.
+ * Se crean con nodos del DOM (no con HTML en texto) para que ningún dato
+ * externo pueda inyectar código.
  */
+import { resolveUrl } from './content-service.js';
 
-export function renderMediaFrame(pub, client = {}) {
-    const fallbackColor = client.primaryColor || 'var(--brand-accent)';
-    const objectFit = pub.objectFit || 'cover';
-    const aspectRatio = pub.aspectRatio === 'auto' ? 'auto' : (pub.aspectRatio || '1:1');
-    const focalPosition = pub.focalPosition || 'center';
-    const altText = pub.altText || pub.title || 'Publicación del cliente';
+const el = (tag, className, props = {}) => {
+  const node = Object.assign(document.createElement(tag), props);
+  if (className) node.className = className;
+  return node;
+};
 
-    let contentHtml = '';
-
-    // Lógica principal de renderizado según sourceType
-    switch (pub.sourceType) {
-        case 'direct_video_url':
-        case 'local_video':
-            const videoSrc = pub.videoUrl || '';
-            const posterSrc = pub.posterUrl || '';
-            const autoplayAttr = pub.autoplayAllowed ? 'autoplay loop muted playsinline' : 'playsinline';
-            const preloadAttr = pub.autoplayAllowed ? 'preload="auto"' : 'preload="none"';
-            
-            contentHtml = `
-                <div class="media-frame media-frame--video" style="aspect-ratio: ${aspectRatio}; --client-color: ${fallbackColor};">
-                    <video ${autoplayAttr} ${preloadAttr} poster="${posterSrc}" style="object-fit: ${objectFit}; object-position: ${focalPosition};">
-                        <source src="${videoSrc}" type="video/mp4">
-                        Tu navegador no soporta el formato de video.
-                    </video>
-                    ${!pub.autoplayAllowed ? `<button class="media-frame__play-btn" aria-label="Reproducir video" style="background-color: ${fallbackColor}"><svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" class="css-i6dzq1"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg></button>` : ''}
-                </div>
-            `;
-            break;
-
-        case 'instagram_link':
-            const igUrl = pub.instagramUrl || '#';
-            const igPoster = pub.posterUrl || pub.imageUrl || '';
-            
-            contentHtml = `
-                <a href="${igUrl}" target="_blank" rel="noopener noreferrer" class="media-frame media-frame--instagram" style="aspect-ratio: ${aspectRatio}; --client-color: ${fallbackColor};">
-                    ${igPoster ? `<img src="${igPoster}" alt="${altText}" loading="lazy" style="object-fit: ${objectFit}; object-position: ${focalPosition};">` : `<div class="media-frame__fallback"><span>Ver en Instagram</span></div>`}
-                    <div class="media-frame__overlay">
-                        <span class="media-frame__badge">
-                            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" class="css-i6dzq1"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
-                            Instagram
-                        </span>
-                    </div>
-                </a>
-            `;
-            break;
-
-        case 'image':
-        default:
-            const imgSrc = pub.imageUrl || pub.posterUrl || '';
-            contentHtml = `
-                <div class="media-frame media-frame--image" style="aspect-ratio: ${aspectRatio}; --client-color: ${fallbackColor};">
-                    <img src="${imgSrc}" alt="${altText}" loading="lazy" style="object-fit: ${objectFit}; object-position: ${focalPosition};">
-                </div>
-            `;
-            break;
-    }
-
-    return contentHtml;
+/** "9:16", "9/16" o 0.56 -> 0.5625. */
+export function parseRatio(value, fallback = 0.8) {
+  const match = String(value ?? '').match(/^\s*([\d.]+)\s*(?:[:/x]\s*([\d.]+))?\s*$/);
+  const ratio = match ? Number(match[1]) / Number(match[2] || 1) : 0;
+  return ratio > 0 && Number.isFinite(ratio) ? ratio : fallback;
 }
 
-export function bindVideoControls() {
-    // Controlador centralizado de reproducción (Solo un video a la vez)
-    const videos = document.querySelectorAll('.media-frame video');
-    
-    videos.forEach(video => {
-        // Pausar si sale del viewport
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (!entry.isIntersecting && !video.paused && !video.hasAttribute('autoplay')) {
-                    video.pause();
-                }
-            });
-        }, { threshold: 0.1 });
-        
-        observer.observe(video);
+/** URL de inserción de una publicación o reel, o '' si el enlace no lo es. */
+export function instagramEmbedUrl(value) {
+  const match = String(value || '').match(/^https?:\/\/(?:www\.)?instagram\.com\/(?:[\w.]+\/)?(p|reel|reels|tv)\/([\w-]+)/i);
+  return match ? `https://www.instagram.com/${match[1].toLowerCase() === 'reels' ? 'reel' : match[1].toLowerCase()}/${match[2]}/embed/` : '';
+}
 
-        // Click handler para reproducir/pausar
-        const container = video.closest('.media-frame');
-        const playBtn = container?.querySelector('.media-frame__play-btn');
-        
-        if (playBtn) {
-            playBtn.addEventListener('click', (e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                if (video.paused) {
-                    // Pausar otros videos primero
-                    videos.forEach(v => {
-                        if (v !== video && !v.paused) v.pause();
-                    });
-                    video.play();
-                    playBtn.style.opacity = '0';
-                    video.setAttribute('controls', 'true');
-                } else {
-                    video.pause();
-                }
-            });
+/** URL de inserción del perfil (muestra sus últimas publicaciones). */
+export function instagramProfileEmbedUrl(value) {
+  const match = String(value || '').match(/^https?:\/\/(?:www\.)?instagram\.com\/([\w.]+)\/?(?:[?#]|$)/i);
+  return match ? `https://www.instagram.com/${match[1]}/embed/` : '';
+}
 
-            video.addEventListener('pause', () => {
-                playBtn.style.opacity = '1';
-                video.removeAttribute('controls');
-            });
-        }
-    });
+export function createInstagramFrame(src, title) {
+  return el('iframe', 'instagram-frame', { src, title, loading: 'lazy', allowFullscreen: true, referrerPolicy: 'strict-origin-when-cross-origin' });
+}
+
+function createVideo(pub, src, label) {
+  const frame = el('div', 'media-frame media-frame--video');
+  const video = el('video', '', { src, preload: 'none', playsInline: true, loop: true });
+  video.setAttribute('aria-label', label);
+  const poster = resolveUrl(pub.posterUrl || pub.thumbnailUrl);
+  if (poster) video.poster = poster;
+  else video.preload = 'metadata';
+
+  const button = el('button', 'media-frame__play-btn', { type: 'button' });
+  button.setAttribute('aria-label', `Reproducir: ${label}`);
+  button.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>';
+  button.addEventListener('click', () => {
+    video.play().catch(error => console.warn('No se pudo reproducir el video', error));
+    video.focus();
+  });
+
+  video.addEventListener('play', () => {
+    document.querySelectorAll('.media-frame video').forEach(other => { if (other !== video) other.pause(); });
+    video.controls = true;
+    frame.classList.add('is-playing');
+  });
+  // Al salir de pantalla se pausa; los controles nativos permiten continuar.
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => { if (!entry.isIntersecting) video.pause(); }).observe(video);
+  }
+  frame.append(video, button);
+  return frame;
+}
+
+/** Devuelve un <figure> listo para insertar, o null si la pieza no tiene medio. */
+export function createGalleryItem(pub, client) {
+  const label = pub.altText || pub.title || `Pieza para ${client.name}`;
+  const videoSrc = resolveUrl(pub.videoUrl);
+  const imageSrc = resolveUrl(pub.imageUrl || pub.posterUrl || pub.thumbnailUrl);
+  const embed = instagramEmbedUrl(pub.instagramUrl);
+  const figure = el('figure', 'gallery-item');
+  let ratio = parseRatio(pub.aspectRatio);
+
+  if (videoSrc) {
+    figure.append(createVideo(pub, videoSrc, label));
+  } else if (imageSrc) {
+    const frame = el(embed ? 'a' : 'div', 'media-frame');
+    if (embed) Object.assign(frame, { href: pub.instagramUrl, target: '_blank', rel: 'noopener noreferrer' });
+    const image = el('img', '', { src: imageSrc, alt: label, loading: 'lazy', decoding: 'async' });
+    image.addEventListener('error', () => figure.remove());
+    frame.append(image);
+    figure.append(frame);
+  } else if (embed) {
+    figure.classList.add('gallery-item--instagram');
+    ratio = 0.66;
+    figure.append(createInstagramFrame(embed, `Publicación de ${client.name} en Instagram`));
+  } else {
+    return null;
+  }
+  figure.style.setProperty('--ratio', ratio.toFixed(4));
+  return figure;
 }

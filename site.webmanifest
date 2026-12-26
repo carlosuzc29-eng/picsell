@@ -1,6 +1,6 @@
 {
-  "name": "Nexo Agencia Creativa",
-  "short_name": "Nexo",
+  "name": "Picsell",
+  "short_name": "Picsell",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#07131D",

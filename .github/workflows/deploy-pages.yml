@@ -1,4 +1,4 @@
-name: Deploy Nexo to GitHub Pages
+name: Deploy Picsell to GitHub Pages
 
 on:
   push:

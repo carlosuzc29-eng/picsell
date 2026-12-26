@@ -4,6 +4,7 @@ from __future__ import annotations
 from bs4 import BeautifulSoup
 from pathlib import Path
 from urllib.parse import urlsplit, unquote
+import json
 import re
 import subprocess
 import sys
@@ -106,13 +107,26 @@ for css_path in ROOT.rglob('*.css'):
             errors.append(f'{css_path.relative_to(ROOT)}: recurso CSS inexistente: {value}.')
 
 # JS syntax.
-js_file = ROOT / 'assets' / 'main.js'
 try:
-    result = subprocess.run(['node', '--check', str(js_file)], capture_output=True, text=True, check=False)
-    if result.returncode:
-        errors.append(f'assets/main.js: error de sintaxis:\n{result.stderr.strip()}')
+    for js_file in [ROOT / 'assets/main.js', *sorted((ROOT / 'assets/js').glob('*.js'))]:
+        # Los archivos de assets/js son módulos ES.
+        kind = 'commonjs' if js_file.name == 'main.js' else 'module'
+        result = subprocess.run(['node', f'--input-type={kind}', '--check'], input=js_file.read_text(encoding='utf-8'),
+                                capture_output=True, text=True, check=False)
+        if result.returncode:
+            errors.append(f'{js_file.relative_to(ROOT)}: error de sintaxis:\n{result.stderr.strip()}')
 except FileNotFoundError:
     warnings.append('Node no está disponible; no se validó la sintaxis JavaScript.')
+
+# Client content: covers and media must exist.
+for client in json.loads((ROOT / 'assets/data/default-content.json').read_text(encoding='utf-8'))['clients']:
+    if not (ROOT / client['coverImage']).exists():
+        errors.append(f"{client['slug']}: no existe la portada {client['coverImage']}.")
+for slug, items in json.loads((ROOT / 'assets/data/media-manifest.json').read_text(encoding='utf-8')).items():
+    for item in items:
+        for key in ('videoUrl', 'posterUrl', 'imageUrl'):
+            if item.get(key) and not (ROOT / item[key]).exists():
+                errors.append(f'{slug}: no existe {item[key]}. Ejecuta: npm run media')
 
 print(f'HTML revisados: {len(HTML_FILES)}')
 for warning in warnings:

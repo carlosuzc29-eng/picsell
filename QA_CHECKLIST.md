@@ -6,7 +6,7 @@
 - [x] No se muestran montos ni condiciones económicas.
 - [x] No se inventan métricas.
 - [x] Los visuales provisionales están identificados.
-- [ ] Revisar textos definitivos con Nexo.
+- [ ] Revisar textos definitivos con Picsell.
 - [ ] Sustituir imágenes provisionales.
 
 ## Navegación

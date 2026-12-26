@@ -11,7 +11,7 @@
 <rect width="1600" height="1100" fill="#efe5d7"/>
 <circle cx="1450" cy="160" r="360" fill="#f2c84b" opacity=".20" filter="url(#blur)"/>
 <circle cx="180" cy="1000" r="320" fill="#8b5a3c" opacity=".15" filter="url(#blur)"/>
-<text x="90" y="118" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#9b6a41" letter-spacing="8">NEXO / 02</text>
+<text x="90" y="118" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#9b6a41" letter-spacing="8">PICSELL / 02</text>
 <text x="90" y="225" font-family="Georgia, serif" font-size="118" font-weight="700" fill="#3c2619">MOFFYNS</text>
 <text x="92" y="278" font-family="Arial, sans-serif" font-size="24" fill="#6e4b35" letter-spacing="4">CONTENIDO · PRODUCCIÓN · EXPERIENCIA DE MARCA</text>
 <path d="M92 342H600l118 118h360" fill="none" stroke="#c89f68" stroke-width="8"/>
