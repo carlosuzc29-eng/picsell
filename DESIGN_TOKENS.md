@@ -2,14 +2,19 @@
 
 Los valores viven en `:root`, al inicio de `assets/styles.css`.
 
+Paleta **provisional**, a la espera de la definitiva de la marca. Para cambiarla basta con ese bloque
+(y el `theme-color` de los HTML y `site.webmanifest`): la constelación lee de ahí sus colores.
+
 | Uso | Token | Valor |
 | --- | --- | --- |
-| Fondo (siempre) | `--color-void` | `#000000` |
-| Texto y titulares | `--color-bone-white` | `#ffffff` |
-| Texto secundario | `--color-silver-mist` / `--color-ash-gray` | `#bdbdbd` / `#9a9a9a` |
-| Acción principal | `--color-electric-iris` | `#8052ff` |
-| Etiquetas y énfasis | `--color-saffron-spark` | `#ffb829` |
-| Degradado del símbolo | `--color-deep-verdant` | `#15846e` |
+| Fondo | `--color-bg` | `#f3f1fa` |
+| Bloques y etiquetas claras | `--color-surface` | `#ffffff` |
+| Texto y titulares | `--color-text` | `#1b1430` |
+| Texto secundario | `--color-text-soft` / `--color-text-muted` | `#4a4360` / `#655e7a` |
+| Líneas de progreso | `--color-line` | `#d8d2e8` |
+| Acción | `--color-accent` | `#6a3df0` |
+| Etiquetas, énfasis y hover | `--color-accent-strong` | `#5427d6` |
+| Partículas | `--particle-1` … `--particle-4` | violeta, lila, tinta, ámbar |
 
 ## Reglas
 - Titulares en peso 400 con tracking de -0.04em: la jerarquía la da el tamaño, no la negrita.
@@ -32,8 +37,10 @@ añade su clase, su portada `assets/img/cover-<cliente>.jpg` y sus piezas (`npm 
 ## Movimiento
 - Entradas de 500–650 ms. Lo que depende del scroll lo persigue con suavidad, no va pegado a él.
 - Portada: rota un cliente cada 6 s, con botón de pausa.
+- Los cambios de pieza solo mueven `transform`, con la curva `--ease-glide`: nada de `clip-path` en rotaciones.
+- La rueda del ratón avanza con inercia (`assets/main.js`); trackpad y táctil conservan su scroll nativo.
 - Clientes: los paneles se apilan con el scroll y solo se reproduce el video del que está delante.
-- Piezas de cada cliente: rotan una a una cada 2,4 s (`assets/js/rotator.js`), con pausa y siguiente; el cursor encima las detiene.
+- Piezas de cada cliente: rotan una a una cada 2,8 s (`assets/js/rotator.js`), con pausa y siguiente; el cursor encima las detiene.
 - Con «reducir movimiento» activado no hay rotación, desplazamientos ni reproducción automática.
 - Radio de 24 px en imágenes y videos.
 

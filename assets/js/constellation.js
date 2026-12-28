@@ -379,6 +379,11 @@
       gl_FragColor = vec4(vColor.rgb * a, a);
     }`;
 
+  const parseTint = value => {
+    const hex = /^#([0-9a-f]{6})$/i.exec(value || '');
+    return hex ? [16, 8, 0].map(shift => ((parseInt(hex[1], 16) >> shift) & 255) / 255) : null;
+  };
+
   const compile = (type, source) => {
     const shader = gl.createShader(type);
     gl.shaderSource(shader, source);
@@ -393,10 +398,13 @@
   let colorBuffer;
   let ambientBuffer;
 
-  // Violeta y lila mandan; el blanco da brillo y el ámbar aparece de vez en cuando.
-  const VIOLET = [0.502, 0.322, 1];
-  const LILAC = [0.7, 0.6, 1];
-  const PALETTE = [VIOLET, VIOLET, VIOLET, VIOLET, VIOLET, LILAC, LILAC, LILAC, [0.95, 0.94, 1], [1, 0.722, 0.161]];
+  // Los colores salen de :root en styles.css, para cambiarlos en un solo sitio.
+  const css = getComputedStyle(root);
+  const token = (name, fallback) => parseTint(css.getPropertyValue(name).trim()) || parseTint(fallback);
+  const BACKGROUND = token('--color-bg', '#f3f1fa');
+  const [MAIN, SOFT, DEEP, SPARK] = [['--particle-1', '#6a3df0'], ['--particle-2', '#a08be8'], ['--particle-3', '#1b1430'], ['--particle-4', '#f0a11a']]
+    .map(([name, fallback]) => token(name, fallback));
+  const PALETTE = [MAIN, MAIN, MAIN, MAIN, MAIN, SOFT, SOFT, SOFT, DEEP, SPARK];
 
   const setup = () => {
     program = gl.createProgram();
@@ -414,7 +422,7 @@
       .forEach(name => { locate[name] = gl.getUniformLocation(program, name); });
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-    gl.clearColor(0, 0, 0, 1);
+    gl.clearColor(...BACKGROUND, 1);
 
     const upload = data => {
       const buffer = gl.createBuffer();
@@ -450,11 +458,6 @@
     canvas.width = Math.round(width * dpr);
     canvas.height = Math.round(height * dpr);
     gl.viewport(0, 0, canvas.width, canvas.height);
-  };
-
-  const parseTint = value => {
-    const hex = /^#([0-9a-f]{6})$/i.exec(value || '');
-    return hex ? [16, 8, 0].map(shift => ((parseInt(hex[1], 16) >> shift) & 255) / 255) : null;
   };
 
   const measure = stage => {

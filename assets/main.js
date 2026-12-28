@@ -226,6 +226,60 @@
   const watchVideos = scope => qsa('[data-lazy-video]', scope).filter(video => !video.closest('[data-client]')).forEach(video => videoObserver?.observe(video));
   watchVideos(document);
 
+  /* Rueda de ratón: cada muesca se convierte en un avance continuo con inercia.
+     El trackpad y el dedo ya son fluidos de por sí y se dejan como están. */
+  if (!reducedMotion) {
+    let goal = 0;
+    let place = 0;
+    let gliding = 0;
+    let before = 0;
+    const halt = () => { window.cancelAnimationFrame(gliding); gliding = 0; };
+    const glide = now => {
+      const elapsed = Math.min(now - before, 50);
+      before = now;
+      place += (goal - place) * (1 - Math.exp(-elapsed / 110));
+      const done = Math.abs(goal - place) < 0.4;
+      if (done) place = goal;
+      window.scrollTo({ top: place, behavior: 'instant' });
+      gliding = done ? 0 : window.requestAnimationFrame(glide);
+    };
+    const isNotch = ({ deltaMode, deltaX, deltaY, wheelDeltaY }) => deltaMode === 0 && !deltaX && deltaY
+      && wheelDeltaY % 120 === 0 && Math.abs(wheelDeltaY + deltaY * 3) > 1;
+    const scrollsInside = node => {
+      for (let el = node; el && el !== document.body && el.nodeType === 1; el = el.parentElement) {
+        if (el.scrollHeight > el.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(el).overflowY)) return el !== document.documentElement;
+      }
+      return false;
+    };
+    window.addEventListener('wheel', event => {
+      if (event.defaultPrevented || event.ctrlKey || event.shiftKey) return;
+      if (!isNotch(event)) { halt(); return; }
+      if (document.body.classList.contains('is-locked') || scrollsInside(event.target)) return;
+      event.preventDefault();
+      if (!gliding) { place = goal = window.scrollY; before = performance.now(); }
+      const limit = document.documentElement.scrollHeight - window.innerHeight;
+      goal = Math.min(limit, Math.max(0, goal + event.deltaY));
+      if (!gliding) gliding = window.requestAnimationFrame(glide);
+    }, { passive: false });
+    ['pointerdown', 'keydown', 'touchstart'].forEach(type => window.addEventListener(type, halt, { passive: true }));
+  }
+
+  /* Al apuntar a un enlace interno, su página se va pidiendo: el cambio es casi inmediato */
+  const fetched = new Set([window.location.href.split('#')[0]]);
+  const warmPage = event => {
+    const link = event.target.closest?.('a[href]');
+    if (!link || link.origin !== window.location.origin) return;
+    const href = link.href.split('#')[0];
+    if (fetched.has(href)) return;
+    fetched.add(href);
+    const hint = document.createElement('link');
+    hint.rel = 'prefetch';
+    hint.href = href;
+    document.head.append(hint);
+  };
+  document.addEventListener('pointerover', warmPage, { passive: true });
+  document.addEventListener('focusin', warmPage);
+
   /* Cabecera: se aparta al bajar y vuelve en cuanto se sube */
   const header = qs('.site-header');
   let lastScroll = window.scrollY;
@@ -406,7 +460,7 @@
     };
     const paint = ({ panel, main, side, shade, enter, covered }) => {
       panel.style.transform = covered ? `scale(${(1 - covered * 0.06).toFixed(4)})` : '';
-      shade.style.opacity = (covered * 0.55).toFixed(3);
+      shade.style.opacity = (covered * 0.32).toFixed(3);
       main.style.transform = enter ? `translate3d(0, ${(enter * 40).toFixed(1)}px, 0)` : '';
       side.style.transform = enter ? `translate3d(0, ${(enter * 120).toFixed(1)}px, 0)` : '';
     };
@@ -448,6 +502,9 @@
     window.addEventListener('resize', () => { measure(); wakeClients(); }, { passive: true });
     measure();
     wakeClients();
+
+    const stack = clients[0].item.parentElement;
+    new IntersectionObserver(([entry]) => stack.classList.toggle('is-near', entry.isIntersecting), { rootMargin: '50% 0px' }).observe(stack);
 
     // Las piezas de cada panel rotan mientras está delante. Se prepara al acercarse.
     new IntersectionObserver(async ([entry], observer) => {

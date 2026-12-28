@@ -3,15 +3,15 @@
  *
  * Un hueco vertical muestra reels y varios 4:5 muestran diseños y fotogramas. Cambia un
  * solo hueco cada vez, por turnos, así siempre hay algo quieto que mirar. La pieza nueva
- * sube cubriendo a la anterior cuando ya está cargada: nunca se ve un hueco vacío.
+ * sube empujando a la anterior cuando ya está cargada: nunca se ve un hueco vacío.
  *
  * Las piezas salen de assets/data/showcase.json (python3 scripts/build_showcase.py).
  */
 const base = new URL('../../', import.meta.url);
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-const EASE = 'cubic-bezier(0.77, 0, 0.175, 1)';
-const BEAT = 2400;
-const DURATION = 760;
+const EASE = 'cubic-bezier(0.62, 0.05, 0.12, 1)';
+const BEAT = 2800;
+const DURATION = 1000;
 
 let index;
 export function loadShowcase() {
@@ -85,8 +85,8 @@ export function createRotator({ main, sides, data }) {
     if (slot === mainSlot) syncVideo();
     if (!reduced.matches && active) {
       const timing = { duration: DURATION, easing: EASE };
-      old.animate([{ transform: 'none' }, { transform: 'translateY(-9%)' }], timing);
-      await node.animate([{ clipPath: 'inset(100% 0 0)' }, { clipPath: 'inset(0)' }], timing).finished.catch(() => {});
+      old.animate([{ transform: 'none' }, { transform: 'translate3d(0, -28%, 0)' }], timing);
+      await node.animate([{ transform: 'translate3d(0, 101%, 0)' }, { transform: 'none' }], timing).finished.catch(() => {});
     }
     old.remove();
     if (old.tagName === 'VIDEO') { old.pause(); old.removeAttribute('src'); old.replaceChildren(); old.load(); }
