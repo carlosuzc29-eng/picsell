@@ -22,7 +22,7 @@ Los valores viven en `:root`, al inicio de `assets/styles.css`.
 ## Color por cliente
 Cada cliente aporta su color con una clase `.brand--<cliente>`, que define `--brand` (fondo),
 `--on-brand` (texto) y `--bar` (progreso del selector de portada). Para un cliente nuevo:
-añade su clase, su portada `assets/img/cover-<cliente>.jpg` y sus piezas `assets/showcase/<cliente>*`.
+añade su clase, su portada `assets/img/cover-<cliente>.jpg` y sus piezas (`npm run showcase -- <cliente>`).
 
 ## Tamaños
 - Titular de portada 40–76 px, de sección 35–62 px, texto 18 px (17 en móvil), mínimo 14 px.
@@ -33,6 +33,7 @@ añade su clase, su portada `assets/img/cover-<cliente>.jpg` y sus piezas `asset
 - Entradas de 500–650 ms. Lo que depende del scroll lo persigue con suavidad, no va pegado a él.
 - Portada: rota un cliente cada 6 s, con botón de pausa.
 - Clientes: los paneles se apilan con el scroll y solo se reproduce el video del que está delante.
+- Piezas de cada cliente: rotan una a una cada 2,4 s (`assets/js/rotator.js`), con pausa y siguiente; el cursor encima las detiene.
 - Con «reducir movimiento» activado no hay rotación, desplazamientos ni reproducción automática.
 - Radio de 24 px en imágenes y videos.
 

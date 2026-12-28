@@ -3,6 +3,7 @@
 
   const qs = (selector, scope = document) => scope.querySelector(selector);
   const qsa = (selector, scope = document) => [...scope.querySelectorAll(selector)];
+  const siteRoot = new URL('../', document.currentScript.src);
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* Centralized Data Configuration */
@@ -32,6 +33,20 @@
       order: 1
     },
     {
+      id: "la-guajira-food",
+      slug: "proyectos/detalle.html?slug=la-guajira-food",
+      name: "La Guajira Food",
+      category: "Gastronomía",
+      summary: "Cachapas y tequeños por delivery en Mérida, contados desde el maíz, la plancha y el queso.",
+      services: "Gestión de redes · Producción de contenido · Diseño · Meta Ads",
+      cover: "assets/img/cover-la-guajira-food.jpg",
+      alt: "Piezas creadas para La Guajira Food.",
+      tags: ["gastronomia", "social", "contenido", "diseño", "publicidad"],
+      featured: true,
+      active: true,
+      order: 2
+    },
+    {
       id: "moffyns",
       slug: "proyectos/detalle.html?slug=moffyns",
       name: "Moffyns",
@@ -43,7 +58,7 @@
       tags: ["gastronomia", "estrategia", "social", "contenido", "diseño"],
       featured: true,
       active: true,
-      order: 2
+      order: 3
     },
     {
       id: "milkarf",
@@ -57,7 +72,7 @@
       tags: ["salud", "productos", "estrategia", "contenido", "diseño"],
       featured: true,
       active: true,
-      order: 3
+      order: 4
     },
     {
       id: "impreco",
@@ -71,7 +86,7 @@
       tags: ["servicios", "productos", "estrategia", "social", "diseño", "contenido"],
       featured: true,
       active: true,
-      order: 4
+      order: 5
     },
     {
       id: "paolafisiofit",
@@ -85,21 +100,21 @@
       tags: ["salud", "estrategia", "social", "diseño", "contenido"],
       featured: true,
       active: true,
-      order: 5
+      order: 6
     },
     {
       id: "will-auto-service",
       slug: "proyectos/detalle.html?slug=will-auto-service",
-      name: "Will Auto Service",
+      name: "Will Autoservice",
       category: "Automotriz",
       summary: "Una comunicación automotriz basada en diagnóstico, evidencia y transparencia para construir confianza antes de que el cliente llegue al taller.",
       services: "Estrategia digital · Producción de contenido · Publicidad en Meta Ads",
       cover: "assets/img/cover-will-auto-service.jpg",
-      alt: "Estrategia y contenido automotriz desarrollado para Will Auto Service.",
+      alt: "Estrategia y contenido automotriz desarrollado para Will Autoservice.",
       tags: ["automotriz", "estrategia", "social", "contenido", "publicidad"],
       featured: true,
       active: true,
-      order: 6
+      order: 7
     }
   ];
 
@@ -371,11 +386,13 @@
 
     // Solo se reproduce el panel que se está viendo; los tapados descansan.
     let playing = null;
+    const start = client => (client.rotator ? client.rotator.start() : client.video.play().catch(() => {}));
+    const stop = client => (client.rotator ? client.rotator.stop() : client.video.pause());
     const playOnly = next => {
       if (next === playing) return;
-      playing?.pause();
+      if (playing) stop(playing);
       playing = next;
-      playing?.play().catch(() => {});
+      if (playing) start(playing);
     };
 
     const clamp01 = value => Math.min(1, Math.max(0, value));
@@ -417,8 +434,11 @@
 
       const front = tops.filter(top => top < vh * 0.6).length - 1;
       const inView = front >= 0 && tops[front] + clients[front].item.offsetHeight > vh * 0.2;
-      playOnly(inView ? clients[front].video : null);
-      if (inView && clients[front + 1]) clients[front + 1].video.preload = 'auto';
+      playOnly(inView ? clients[front] : null);
+      if (inView && clients[front + 1] && !clients[front + 1].warm) {
+        clients[front + 1].warm = true;
+        clients[front + 1].video.preload = 'auto';
+      }
 
       if (moving) frame = window.requestAnimationFrame(update);
       else before = 0;
@@ -428,6 +448,26 @@
     window.addEventListener('resize', () => { measure(); wakeClients(); }, { passive: true });
     measure();
     wakeClients();
+
+    // Las piezas de cada panel rotan mientras está delante. Se prepara al acercarse.
+    new IntersectionObserver(async ([entry], observer) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      const { loadShowcase, createRotator, createControls } = await import(new URL('assets/js/rotator.js', siteRoot).href);
+      const showcase = await loadShowcase();
+      const setAllPaused = value => clients.forEach(({ rotator, controls }) => { rotator?.setPaused(value); controls?.setPaused(value); });
+      clients.forEach(client => {
+        const data = showcase[client.item.dataset.client];
+        if (!data?.videos?.length) return;
+        client.rotator = createRotator({ main: client.main, sides: [...client.side.children], data });
+        client.controls = createControls({ name: qs('.client__name', client.item).textContent, onPause: setAllPaused, onNext: client.rotator.next });
+        qs('.client__actions', client.item).append(client.controls.box);
+        const pieces = client.main.parentElement;
+        pieces.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') client.rotator.hold(true); });
+        pieces.addEventListener('pointerleave', () => client.rotator.hold(false));
+      });
+      if (playing) start(playing);
+    }, { rootMargin: '100% 0px' }).observe(clients[0].item.parentElement);
   }
 
   /* Archivo: cada reel se reproduce al pasar el cursor */

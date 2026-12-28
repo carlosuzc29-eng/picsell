@@ -7,7 +7,7 @@ Sitio estático responsive de Picsell, preparado como portafolio de proyectos y 
 ## Contenido
 
 - Inicio editorial e interactivo.
-- Portafolio de Burger House, Moffyns, Milkarf, Impreco, Paolafisiofit y Will Auto Service.
+- Portafolio de Burger House, Moffyns, Milkarf, Impreco, Paolafisiofit y Will Autoservice.
 - Casos individuales para las seis marcas.
 - Catálogo de estrategia, gestión de redes, producción, diseño, publicidad y análisis.
 - Página de estudio.
@@ -38,9 +38,10 @@ npm run preview
 
 Cada cliente tiene su página en `proyectos/detalle.html?slug=<cliente>`, que reúne tres fuentes:
 
-1. **Archivos propios (lo más sencillo).** Copia imágenes (`.jpg`, `.png`, `.webp`) o videos (`.mp4`) en `assets/media/<cliente>/`. Carpetas válidas: `burger-house`, `moffyns`, `milkarf`, `impreco`, `paolafisiofit`, `will-auto-service`.
+1. **Archivos propios (lo más sencillo).** Copia imágenes (`.jpg`, `.png`, `.webp`) o videos (`.mp4`) en `assets/media/<cliente>/`. Carpetas válidas: `burger-house`, `la-guajira-food`, `moffyns`, `milkarf`, `impreco`, `paolafisiofit`, `will-auto-service`.
    - Para videos, ejecuta antes `python3 scripts/optimize_videos.py assets/media/<cliente>`: crea la versión ligera y la miniatura.
    - Ejecuta `npm run media` para verlo en local. Al publicar se hace solo.
+   - Para que las piezas nuevas entren también en la rotación (portada y cabecera de su página), ejecuta `npm run showcase -- <cliente>`. En `scripts/build_showcase.py` se elige el momento de cada reel y cuáles no deben rotar.
 2. **Firestore.** Documentos en `clients/<cliente>/publications` con `status: "published"` y `videoUrl`, `imageUrl` o `instagramUrl` (enlace a un post o reel).
 3. **Instagram.** Las últimas publicaciones de la cuenta indicada en `instagramUrl` se muestran automáticamente.
 

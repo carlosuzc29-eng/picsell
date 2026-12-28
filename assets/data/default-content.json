@@ -41,6 +41,28 @@
       "status": "published"
     },
     {
+      "id": "la-guajira-food",
+      "name": "La Guajira Food",
+      "slug": "la-guajira-food",
+      "category": "Gastronomía",
+      "summary": "Cachapas y tequeños por delivery en Mérida. Muelen el maíz a diario y reciben los pedidos en su menú en línea.",
+      "location": "Mérida, Venezuela",
+      "services": [
+        "Gestión de redes",
+        "Producción de contenido",
+        "Diseño",
+        "Meta Ads"
+      ],
+      "coverImage": "assets/img/cover-la-guajira-food.jpg",
+      "instagramHandle": "@laguajirafood",
+      "instagramProfileUrl": "https://www.instagram.com/laguajirafood/",
+      "workDeveloped": "Mostramos el maíz, la plancha y el queso de cerca, y lo llevamos a piezas con humor que terminan en un pedido. Cada publicación apunta a lo mismo: abrir el menú y pedir.",
+      "featured": true,
+      "showOnHome": true,
+      "order": 2,
+      "status": "published"
+    },
+    {
       "id": "milkarf",
       "name": "Milkarf",
       "slug": "milkarf",
@@ -59,7 +81,7 @@
       "workDeveloped": "Presentamos la marca desde cero. Creamos personajes propios, piezas educativas y contenido de humor para explicar un producto que mucha gente aún no conoce.",
       "featured": true,
       "showOnHome": true,
-      "order": 2,
+      "order": 3,
       "status": "published"
     },
     {
@@ -81,7 +103,7 @@
       "workDeveloped": "Convertimos su conocimiento en videos cortos y cercanos, con un estilo visual propio, para que cualquier persona entienda su cuerpo y sepa cuándo pedir ayuda.",
       "featured": true,
       "showOnHome": true,
-      "order": 3,
+      "order": 4,
       "status": "published"
     },
     {
@@ -104,7 +126,7 @@
       "workDeveloped": "Ordenamos su catálogo y su comunicación, y pusimos los empaques al frente: qué fabrican, para quién y cómo cambia un producto cuando está bien presentado.",
       "featured": true,
       "showOnHome": true,
-      "order": 4,
+      "order": 5,
       "status": "published"
     },
     {
@@ -127,12 +149,12 @@
       "workDeveloped": "Mostramos su cocina, su café y sus temporadas con reels, diseños y la gente que trabaja en cada sede.",
       "featured": true,
       "showOnHome": true,
-      "order": 5,
+      "order": 6,
       "status": "published"
     },
     {
       "id": "will-auto-service",
-      "name": "Will Auto Service",
+      "name": "Will Autoservice",
       "slug": "will-auto-service",
       "category": "Automotriz",
       "summary": "Taller en la zona industrial Los Curos, Mérida. Mantenimiento, motores, cajas, tren delantero, electricidad y más.",
@@ -149,7 +171,7 @@
       "workDeveloped": "Construimos su comunicación sobre una idea: \"No adivinamos, diagnosticamos\". Mostramos la falla, la pieza y la reparación para que el cliente sepa qué está pagando.",
       "featured": true,
       "showOnHome": true,
-      "order": 6,
+      "order": 7,
       "status": "published"
     }
   ],

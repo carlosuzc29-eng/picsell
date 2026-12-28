@@ -6,6 +6,7 @@
   "scripts": {
     "preview": "python3 -m http.server 8000",
     "media": "python3 scripts/build_media_manifest.py",
+    "showcase": "python3 scripts/build_showcase.py",
     "validate": "python3 scripts/validate_site.py",
     "build": "python3 scripts/prepare_deploy.py"
   },

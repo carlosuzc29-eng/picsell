@@ -1,0 +1,439 @@
+{
+ "burger-house": {
+  "videos": [
+   {
+    "src": "assets/showcase/burger-house/video-01.mp4",
+    "poster": "assets/showcase/burger-house/video-01.jpg",
+    "alt": "Reel para Burger House"
+   },
+   {
+    "src": "assets/showcase/burger-house/video-02.mp4",
+    "poster": "assets/showcase/burger-house/video-02.jpg",
+    "alt": "Reel para Burger House"
+   },
+   {
+    "src": "assets/showcase/burger-house/video-03.mp4",
+    "poster": "assets/showcase/burger-house/video-03.jpg",
+    "alt": "Reel para Burger House"
+   },
+   {
+    "src": "assets/showcase/burger-house/video-04.mp4",
+    "poster": "assets/showcase/burger-house/video-04.jpg",
+    "alt": "Reel para Burger House"
+   }
+  ],
+  "pieces": [
+   {
+    "src": "assets/showcase/burger-house/pieza-01.jpg",
+    "alt": "Pieza para Burger House"
+   },
+   {
+    "src": "assets/showcase/burger-house/pieza-02.jpg",
+    "alt": "Pieza para Burger House",
+    "video": 0
+   },
+   {
+    "src": "assets/showcase/burger-house/pieza-03.jpg",
+    "alt": "Pieza para Burger House"
+   },
+   {
+    "src": "assets/showcase/burger-house/pieza-04.jpg",
+    "alt": "Pieza para Burger House",
+    "video": 1
+   },
+   {
+    "src": "assets/showcase/burger-house/pieza-05.jpg",
+    "alt": "Pieza para Burger House",
+    "video": 2
+   },
+   {
+    "src": "assets/showcase/burger-house/pieza-06.jpg",
+    "alt": "Pieza para Burger House",
+    "video": 3
+   },
+   {
+    "src": "assets/showcase/burger-house/pieza-07.jpg",
+    "alt": "Pieza para Burger House",
+    "video": 0
+   }
+  ]
+ },
+ "la-guajira-food": {
+  "videos": [
+   {
+    "src": "assets/showcase/la-guajira-food/video-01.mp4",
+    "poster": "assets/showcase/la-guajira-food/video-01.jpg",
+    "alt": "Reel para La Guajira Food"
+   },
+   {
+    "src": "assets/showcase/la-guajira-food/video-02.mp4",
+    "poster": "assets/showcase/la-guajira-food/video-02.jpg",
+    "alt": "Reel para La Guajira Food"
+   },
+   {
+    "src": "assets/showcase/la-guajira-food/video-03.mp4",
+    "poster": "assets/showcase/la-guajira-food/video-03.jpg",
+    "alt": "Reel para La Guajira Food"
+   },
+   {
+    "src": "assets/showcase/la-guajira-food/video-04.mp4",
+    "poster": "assets/showcase/la-guajira-food/video-04.jpg",
+    "alt": "Reel para La Guajira Food"
+   },
+   {
+    "src": "assets/showcase/la-guajira-food/video-05.mp4",
+    "poster": "assets/showcase/la-guajira-food/video-05.jpg",
+    "alt": "Reel para La Guajira Food"
+   }
+  ],
+  "pieces": [
+   {
+    "src": "assets/showcase/la-guajira-food/pieza-01.jpg",
+    "alt": "Pieza para La Guajira Food"
+   },
+   {
+    "src": "assets/showcase/la-guajira-food/pieza-02.jpg",
+    "alt": "Pieza para La Guajira Food",
+    "video": 0
+   },
+   {
+    "src": "assets/showcase/la-guajira-food/pieza-03.jpg",
+    "alt": "Pieza para La Guajira Food"
+   },
+   {
+    "src": "assets/showcase/la-guajira-food/pieza-04.jpg",
+    "alt": "Pieza para La Guajira Food",
+    "video": 1
+   },
+   {
+    "src": "assets/showcase/la-guajira-food/pieza-05.jpg",
+    "alt": "Pieza para La Guajira Food"
+   },
+   {
+    "src": "assets/showcase/la-guajira-food/pieza-06.jpg",
+    "alt": "Pieza para La Guajira Food",
+    "video": 2
+   },
+   {
+    "src": "assets/showcase/la-guajira-food/pieza-07.jpg",
+    "alt": "Pieza para La Guajira Food"
+   },
+   {
+    "src": "assets/showcase/la-guajira-food/pieza-08.jpg",
+    "alt": "Pieza para La Guajira Food",
+    "video": 3
+   },
+   {
+    "src": "assets/showcase/la-guajira-food/pieza-09.jpg",
+    "alt": "Pieza para La Guajira Food"
+   },
+   {
+    "src": "assets/showcase/la-guajira-food/pieza-10.jpg",
+    "alt": "Pieza para La Guajira Food",
+    "video": 4
+   },
+   {
+    "src": "assets/showcase/la-guajira-food/pieza-11.jpg",
+    "alt": "Pieza para La Guajira Food"
+   }
+  ]
+ },
+ "milkarf": {
+  "videos": [
+   {
+    "src": "assets/showcase/milkarf/video-01.mp4",
+    "poster": "assets/showcase/milkarf/video-01.jpg",
+    "alt": "Reel para Milkarf"
+   },
+   {
+    "src": "assets/showcase/milkarf/video-02.mp4",
+    "poster": "assets/showcase/milkarf/video-02.jpg",
+    "alt": "Reel para Milkarf"
+   },
+   {
+    "src": "assets/showcase/milkarf/video-03.mp4",
+    "poster": "assets/showcase/milkarf/video-03.jpg",
+    "alt": "Reel para Milkarf"
+   }
+  ],
+  "pieces": [
+   {
+    "src": "assets/showcase/milkarf/pieza-01.jpg",
+    "alt": "Pieza para Milkarf"
+   },
+   {
+    "src": "assets/showcase/milkarf/pieza-02.jpg",
+    "alt": "Pieza para Milkarf",
+    "video": 0
+   },
+   {
+    "src": "assets/showcase/milkarf/pieza-03.jpg",
+    "alt": "Pieza para Milkarf"
+   },
+   {
+    "src": "assets/showcase/milkarf/pieza-04.jpg",
+    "alt": "Pieza para Milkarf",
+    "video": 1
+   },
+   {
+    "src": "assets/showcase/milkarf/pieza-05.jpg",
+    "alt": "Pieza para Milkarf"
+   },
+   {
+    "src": "assets/showcase/milkarf/pieza-06.jpg",
+    "alt": "Pieza para Milkarf",
+    "video": 2
+   },
+   {
+    "src": "assets/showcase/milkarf/pieza-07.jpg",
+    "alt": "Pieza para Milkarf"
+   },
+   {
+    "src": "assets/showcase/milkarf/pieza-08.jpg",
+    "alt": "Pieza para Milkarf"
+   },
+   {
+    "src": "assets/showcase/milkarf/pieza-09.jpg",
+    "alt": "Pieza para Milkarf"
+   }
+  ]
+ },
+ "paolafisiofit": {
+  "videos": [
+   {
+    "src": "assets/showcase/paolafisiofit/video-01.mp4",
+    "poster": "assets/showcase/paolafisiofit/video-01.jpg",
+    "alt": "Reel para Paola Fisiofit"
+   },
+   {
+    "src": "assets/showcase/paolafisiofit/video-02.mp4",
+    "poster": "assets/showcase/paolafisiofit/video-02.jpg",
+    "alt": "Reel para Paola Fisiofit"
+   },
+   {
+    "src": "assets/showcase/paolafisiofit/video-03.mp4",
+    "poster": "assets/showcase/paolafisiofit/video-03.jpg",
+    "alt": "Reel para Paola Fisiofit"
+   },
+   {
+    "src": "assets/showcase/paolafisiofit/video-04.mp4",
+    "poster": "assets/showcase/paolafisiofit/video-04.jpg",
+    "alt": "Reel para Paola Fisiofit"
+   }
+  ],
+  "pieces": [
+   {
+    "src": "assets/showcase/paolafisiofit/pieza-01.jpg",
+    "alt": "Pieza para Paola Fisiofit",
+    "video": 0
+   },
+   {
+    "src": "assets/showcase/paolafisiofit/pieza-02.jpg",
+    "alt": "Pieza para Paola Fisiofit",
+    "video": 1
+   },
+   {
+    "src": "assets/showcase/paolafisiofit/pieza-03.jpg",
+    "alt": "Pieza para Paola Fisiofit",
+    "video": 2
+   },
+   {
+    "src": "assets/showcase/paolafisiofit/pieza-04.jpg",
+    "alt": "Pieza para Paola Fisiofit",
+    "video": 3
+   },
+   {
+    "src": "assets/showcase/paolafisiofit/pieza-05.jpg",
+    "alt": "Pieza para Paola Fisiofit",
+    "video": 0
+   },
+   {
+    "src": "assets/showcase/paolafisiofit/pieza-06.jpg",
+    "alt": "Pieza para Paola Fisiofit",
+    "video": 1
+   },
+   {
+    "src": "assets/showcase/paolafisiofit/pieza-07.jpg",
+    "alt": "Pieza para Paola Fisiofit",
+    "video": 2
+   }
+  ]
+ },
+ "impreco": {
+  "videos": [
+   {
+    "src": "assets/showcase/impreco/video-01.mp4",
+    "poster": "assets/showcase/impreco/video-01.jpg",
+    "alt": "Reel para Impreco"
+   },
+   {
+    "src": "assets/showcase/impreco/video-02.mp4",
+    "poster": "assets/showcase/impreco/video-02.jpg",
+    "alt": "Reel para Impreco"
+   },
+   {
+    "src": "assets/showcase/impreco/video-03.mp4",
+    "poster": "assets/showcase/impreco/video-03.jpg",
+    "alt": "Reel para Impreco"
+   },
+   {
+    "src": "assets/showcase/impreco/video-04.mp4",
+    "poster": "assets/showcase/impreco/video-04.jpg",
+    "alt": "Reel para Impreco"
+   }
+  ],
+  "pieces": [
+   {
+    "src": "assets/showcase/impreco/pieza-01.jpg",
+    "alt": "Pieza para Impreco"
+   },
+   {
+    "src": "assets/showcase/impreco/pieza-02.jpg",
+    "alt": "Pieza para Impreco",
+    "video": 0
+   },
+   {
+    "src": "assets/showcase/impreco/pieza-03.jpg",
+    "alt": "Pieza para Impreco"
+   },
+   {
+    "src": "assets/showcase/impreco/pieza-04.jpg",
+    "alt": "Pieza para Impreco",
+    "video": 1
+   },
+   {
+    "src": "assets/showcase/impreco/pieza-05.jpg",
+    "alt": "Pieza para Impreco",
+    "video": 2
+   },
+   {
+    "src": "assets/showcase/impreco/pieza-06.jpg",
+    "alt": "Pieza para Impreco",
+    "video": 3
+   },
+   {
+    "src": "assets/showcase/impreco/pieza-07.jpg",
+    "alt": "Pieza para Impreco",
+    "video": 0
+   }
+  ]
+ },
+ "moffyns": {
+  "videos": [
+   {
+    "src": "assets/showcase/moffyns/video-01.mp4",
+    "poster": "assets/showcase/moffyns/video-01.jpg",
+    "alt": "Reel para Moffyns"
+   },
+   {
+    "src": "assets/showcase/moffyns/video-02.mp4",
+    "poster": "assets/showcase/moffyns/video-02.jpg",
+    "alt": "Reel para Moffyns"
+   },
+   {
+    "src": "assets/showcase/moffyns/video-03.mp4",
+    "poster": "assets/showcase/moffyns/video-03.jpg",
+    "alt": "Reel para Moffyns"
+   }
+  ],
+  "pieces": [
+   {
+    "src": "assets/showcase/moffyns/pieza-01.jpg",
+    "alt": "Pieza para Moffyns"
+   },
+   {
+    "src": "assets/showcase/moffyns/pieza-02.jpg",
+    "alt": "Pieza para Moffyns",
+    "video": 0
+   },
+   {
+    "src": "assets/showcase/moffyns/pieza-03.jpg",
+    "alt": "Pieza para Moffyns"
+   },
+   {
+    "src": "assets/showcase/moffyns/pieza-04.jpg",
+    "alt": "Pieza para Moffyns",
+    "video": 1
+   },
+   {
+    "src": "assets/showcase/moffyns/pieza-05.jpg",
+    "alt": "Pieza para Moffyns"
+   },
+   {
+    "src": "assets/showcase/moffyns/pieza-06.jpg",
+    "alt": "Pieza para Moffyns",
+    "video": 2
+   },
+   {
+    "src": "assets/showcase/moffyns/pieza-07.jpg",
+    "alt": "Pieza para Moffyns"
+   }
+  ]
+ },
+ "will-auto-service": {
+  "videos": [
+   {
+    "src": "assets/showcase/will-auto-service/video-01.mp4",
+    "poster": "assets/showcase/will-auto-service/video-01.jpg",
+    "alt": "Reel para Will Autoservice"
+   },
+   {
+    "src": "assets/showcase/will-auto-service/video-02.mp4",
+    "poster": "assets/showcase/will-auto-service/video-02.jpg",
+    "alt": "Reel para Will Autoservice"
+   },
+   {
+    "src": "assets/showcase/will-auto-service/video-03.mp4",
+    "poster": "assets/showcase/will-auto-service/video-03.jpg",
+    "alt": "Reel para Will Autoservice"
+   },
+   {
+    "src": "assets/showcase/will-auto-service/video-04.mp4",
+    "poster": "assets/showcase/will-auto-service/video-04.jpg",
+    "alt": "Reel para Will Autoservice"
+   }
+  ],
+  "pieces": [
+   {
+    "src": "assets/showcase/will-auto-service/pieza-01.jpg",
+    "alt": "Pieza para Will Autoservice"
+   },
+   {
+    "src": "assets/showcase/will-auto-service/pieza-02.jpg",
+    "alt": "Pieza para Will Autoservice",
+    "video": 0
+   },
+   {
+    "src": "assets/showcase/will-auto-service/pieza-03.jpg",
+    "alt": "Pieza para Will Autoservice"
+   },
+   {
+    "src": "assets/showcase/will-auto-service/pieza-04.jpg",
+    "alt": "Pieza para Will Autoservice",
+    "video": 1
+   },
+   {
+    "src": "assets/showcase/will-auto-service/pieza-05.jpg",
+    "alt": "Pieza para Will Autoservice"
+   },
+   {
+    "src": "assets/showcase/will-auto-service/pieza-06.jpg",
+    "alt": "Pieza para Will Autoservice",
+    "video": 2
+   },
+   {
+    "src": "assets/showcase/will-auto-service/pieza-07.jpg",
+    "alt": "Pieza para Will Autoservice"
+   },
+   {
+    "src": "assets/showcase/will-auto-service/pieza-08.jpg",
+    "alt": "Pieza para Will Autoservice",
+    "video": 3
+   },
+   {
+    "src": "assets/showcase/will-auto-service/pieza-09.jpg",
+    "alt": "Pieza para Will Autoservice"
+   }
+  ]
+ }
+}

@@ -76,7 +76,7 @@ Definir qué detalles operativos se mostrarán y cuáles quedarán solo para pro
 - Piezas seleccionadas.
 - Métricas verificables.
 
-## Caso: Will Auto Service
+## Caso: Will Autoservice
 
 - Periodo de trabajo.
 - Contexto del negocio.

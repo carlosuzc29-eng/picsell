@@ -77,6 +77,74 @@
       "title": "Diseño para Impreco 2"
     }
   ],
+  "la-guajira-food": [
+    {
+      "videoUrl": "assets/media/la-guajira-food/la-guajira-food-reel-01_opt.mp4",
+      "posterUrl": "assets/media/la-guajira-food/la-guajira-food-reel-01_poster.jpg",
+      "aspectRatio": "720:1280",
+      "title": "Video para La Guajira Food 1"
+    },
+    {
+      "videoUrl": "assets/media/la-guajira-food/la-guajira-food-reel-02_opt.mp4",
+      "posterUrl": "assets/media/la-guajira-food/la-guajira-food-reel-02_poster.jpg",
+      "aspectRatio": "720:1280",
+      "title": "Video para La Guajira Food 2"
+    },
+    {
+      "videoUrl": "assets/media/la-guajira-food/la-guajira-food-reel-03_opt.mp4",
+      "posterUrl": "assets/media/la-guajira-food/la-guajira-food-reel-03_poster.jpg",
+      "aspectRatio": "720:1280",
+      "title": "Video para La Guajira Food 3"
+    },
+    {
+      "videoUrl": "assets/media/la-guajira-food/la-guajira-food-reel-04_opt.mp4",
+      "posterUrl": "assets/media/la-guajira-food/la-guajira-food-reel-04_poster.jpg",
+      "aspectRatio": "720:1280",
+      "title": "Video para La Guajira Food 4"
+    },
+    {
+      "videoUrl": "assets/media/la-guajira-food/la-guajira-food-reel-05_opt.mp4",
+      "posterUrl": "assets/media/la-guajira-food/la-guajira-food-reel-05_poster.jpg",
+      "aspectRatio": "720:1280",
+      "title": "Video para La Guajira Food 5"
+    },
+    {
+      "videoUrl": "assets/media/la-guajira-food/la-guajira-food-reel-06_opt.mp4",
+      "posterUrl": "assets/media/la-guajira-food/la-guajira-food-reel-06_poster.jpg",
+      "aspectRatio": "720:1280",
+      "title": "Video para La Guajira Food 6"
+    },
+    {
+      "imageUrl": "assets/media/la-guajira-food/la-guajira-food-diseno-01.jpg",
+      "aspectRatio": "1024:1280",
+      "title": "Diseño para La Guajira Food 1"
+    },
+    {
+      "imageUrl": "assets/media/la-guajira-food/la-guajira-food-diseno-02.jpg",
+      "aspectRatio": "1080:1350",
+      "title": "Diseño para La Guajira Food 2"
+    },
+    {
+      "imageUrl": "assets/media/la-guajira-food/la-guajira-food-diseno-03.jpg",
+      "aspectRatio": "1080:1344",
+      "title": "Diseño para La Guajira Food 3"
+    },
+    {
+      "imageUrl": "assets/media/la-guajira-food/la-guajira-food-diseno-04.jpg",
+      "aspectRatio": "1080:1350",
+      "title": "Diseño para La Guajira Food 4"
+    },
+    {
+      "imageUrl": "assets/media/la-guajira-food/la-guajira-food-diseno-05.jpg",
+      "aspectRatio": "1080:1350",
+      "title": "Diseño para La Guajira Food 5"
+    },
+    {
+      "imageUrl": "assets/media/la-guajira-food/la-guajira-food-diseno-06.jpg",
+      "aspectRatio": "1080:1344",
+      "title": "Diseño para La Guajira Food 6"
+    }
+  ],
   "milkarf": [
     {
       "videoUrl": "assets/media/milkarf/milkarf-reel-01_opt.mp4",
@@ -204,50 +272,50 @@
       "videoUrl": "assets/media/will-auto-service/will-auto-service-reel-01_opt.mp4",
       "posterUrl": "assets/media/will-auto-service/will-auto-service-reel-01_poster.jpg",
       "aspectRatio": "720:1280",
-      "title": "Video para Will Auto Service 1"
+      "title": "Video para Will Autoservice 1"
     },
     {
       "videoUrl": "assets/media/will-auto-service/will-auto-service-reel-02_opt.mp4",
       "posterUrl": "assets/media/will-auto-service/will-auto-service-reel-02_poster.jpg",
       "aspectRatio": "720:1280",
-      "title": "Video para Will Auto Service 2"
+      "title": "Video para Will Autoservice 2"
     },
     {
       "videoUrl": "assets/media/will-auto-service/will-auto-service-reel-03_opt.mp4",
       "posterUrl": "assets/media/will-auto-service/will-auto-service-reel-03_poster.jpg",
       "aspectRatio": "720:1280",
-      "title": "Video para Will Auto Service 3"
+      "title": "Video para Will Autoservice 3"
     },
     {
       "videoUrl": "assets/media/will-auto-service/will-auto-service-reel-04_opt.mp4",
       "posterUrl": "assets/media/will-auto-service/will-auto-service-reel-04_poster.jpg",
       "aspectRatio": "720:1280",
-      "title": "Video para Will Auto Service 4"
+      "title": "Video para Will Autoservice 4"
     },
     {
       "imageUrl": "assets/media/will-auto-service/will-auto-service-diseno-01.jpg",
       "aspectRatio": "1080:1350",
-      "title": "Diseño para Will Auto Service 1"
+      "title": "Diseño para Will Autoservice 1"
     },
     {
       "imageUrl": "assets/media/will-auto-service/will-auto-service-diseno-02.jpg",
       "aspectRatio": "1080:1350",
-      "title": "Diseño para Will Auto Service 2"
+      "title": "Diseño para Will Autoservice 2"
     },
     {
       "imageUrl": "assets/media/will-auto-service/will-auto-service-diseno-03.jpg",
       "aspectRatio": "1080:1334",
-      "title": "Diseño para Will Auto Service 3"
+      "title": "Diseño para Will Autoservice 3"
     },
     {
       "imageUrl": "assets/media/will-auto-service/will-auto-service-diseno-04.jpg",
       "aspectRatio": "1080:1352",
-      "title": "Diseño para Will Auto Service 4"
+      "title": "Diseño para Will Autoservice 4"
     },
     {
       "imageUrl": "assets/media/will-auto-service/will-auto-service-diseno-05.jpg",
       "aspectRatio": "1080:1350",
-      "title": "Diseño para Will Auto Service 5"
+      "title": "Diseño para Will Autoservice 5"
     }
   ]
 }

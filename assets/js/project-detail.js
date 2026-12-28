@@ -1,5 +1,6 @@
 /** Página de cada cliente: proyectos/detalle.html?slug=<cliente> */
 import { getLocalClient, getRemoteClient, getRemotePublications, mergeClient, resolveUrl } from './content-service.js';
+import { createControls, createImage, createRotator, createVideo, loadShowcase } from './rotator.js';
 import { createGalleryItem, createInstagramFrame, instagramEmbedUrl, instagramProfileEmbedUrl } from './media-frame.js';
 
 const byId = id => document.getElementById(id);
@@ -49,6 +50,39 @@ function renderCover(source, client) {
   image.src = url;
 }
 
+/** Las piezas del cliente rotando sobre su color. Devuelve false si no tiene piezas preparadas. */
+async function renderRotator(client) {
+  const data = (await loadShowcase())[slug];
+  if (!data?.videos?.length || data.pieces.length < 5) return false;
+  const holder = document.querySelector('.case-hero__cover');
+  const span = (className, ...children) => {
+    const node = document.createElement('span');
+    node.className = className;
+    node.append(...children);
+    return node;
+  };
+  // Al empezar, ninguna pieza repite el reel del centro.
+  const first = data.pieces.filter(piece => piece.video !== 0).slice(0, 4);
+  const slots = first.map(piece => span('slot', createImage(piece)));
+  const main = span('pieces__main', createVideo(data.videos[0]));
+  const extra = span('pieces__side pieces__side--extra', ...slots.slice(2));
+  const pieces = span('pieces', extra, main, span('pieces__side', ...slots.slice(0, 2)));
+  // La columna extra no se ve en móvil: allí no participa en la rotación.
+  const wide = !window.matchMedia('(max-width: 860px)').matches;
+  const rotator = createRotator({ main, sides: wide ? [slots[0], slots[2], slots[1], slots[3]] : slots.slice(0, 2), data });
+  const controls = createControls({
+    name: client.name,
+    onPause: value => { rotator.setPaused(value); controls.setPaused(value); },
+    onNext: rotator.next
+  });
+  pieces.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') rotator.hold(true); });
+  pieces.addEventListener('pointerleave', () => rotator.hold(false));
+  holder.classList.add('case-hero__cover--rotator', `brand--${slug}`);
+  holder.replaceChildren(pieces, controls.box);
+  new IntersectionObserver(([entry]) => (entry.isIntersecting ? rotator.start() : rotator.stop()), { threshold: 0.2 }).observe(holder);
+  return true;
+}
+
 function addPublications(publications, client) {
   const container = byId('publications-container');
   publications.forEach(pub => {
@@ -84,18 +118,19 @@ async function init() {
   const local = await getLocalClient(slug);
   if (local.client) {
     renderClient(local.client);
-    renderCover(local.client.coverImage, local.client);
     addPublications(local.publications, local.client);
     renderInstagram(local.client);
     showState('ready');
   }
+  const rotating = local.client ? await renderRotator(local.client) : false;
+  if (local.client && !rotating) renderCover(local.client.coverImage, local.client);
 
   const remote = await remoteClientRequest;
   const client = mergeClient(local.client, remote);
   if (!client) return showState('error');
   renderClient(client);
   // La carga inicial de Firestore apunta a assets/img/projects/, carpeta que nunca existió.
-  if (remote && !/\/assets\/img\/projects\//.test(remote.coverImageUrl)) renderCover(remote.coverImageUrl, client);
+  if (remote && !rotating && !/\/assets\/img\/projects\//.test(remote.coverImageUrl)) renderCover(remote.coverImageUrl, client);
   if (!local.client) addPublications(local.publications, client);
   renderInstagram(client);
   showState('ready');
