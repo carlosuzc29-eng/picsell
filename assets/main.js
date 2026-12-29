@@ -226,44 +226,6 @@
   const watchVideos = scope => qsa('[data-lazy-video]', scope).filter(video => !video.closest('[data-client]')).forEach(video => videoObserver?.observe(video));
   watchVideos(document);
 
-  /* Rueda de ratón: cada muesca se convierte en un avance continuo con inercia.
-     El trackpad y el dedo ya son fluidos de por sí y se dejan como están. */
-  if (!reducedMotion) {
-    let goal = 0;
-    let place = 0;
-    let gliding = 0;
-    let before = 0;
-    const halt = () => { window.cancelAnimationFrame(gliding); gliding = 0; };
-    const glide = now => {
-      const elapsed = Math.min(now - before, 50);
-      before = now;
-      place += (goal - place) * (1 - Math.exp(-elapsed / 110));
-      const done = Math.abs(goal - place) < 0.4;
-      if (done) place = goal;
-      window.scrollTo({ top: place, behavior: 'instant' });
-      gliding = done ? 0 : window.requestAnimationFrame(glide);
-    };
-    const isNotch = ({ deltaMode, deltaX, deltaY, wheelDeltaY }) => deltaMode === 0 && !deltaX && deltaY
-      && wheelDeltaY % 120 === 0 && Math.abs(wheelDeltaY + deltaY * 3) > 1;
-    const scrollsInside = node => {
-      for (let el = node; el && el !== document.body && el.nodeType === 1; el = el.parentElement) {
-        if (el.scrollHeight > el.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(el).overflowY)) return el !== document.documentElement;
-      }
-      return false;
-    };
-    window.addEventListener('wheel', event => {
-      if (event.defaultPrevented || event.ctrlKey || event.shiftKey) return;
-      if (!isNotch(event)) { halt(); return; }
-      if (document.body.classList.contains('is-locked') || scrollsInside(event.target)) return;
-      event.preventDefault();
-      if (!gliding) { place = goal = window.scrollY; before = performance.now(); }
-      const limit = document.documentElement.scrollHeight - window.innerHeight;
-      goal = Math.min(limit, Math.max(0, goal + event.deltaY));
-      if (!gliding) gliding = window.requestAnimationFrame(glide);
-    }, { passive: false });
-    ['pointerdown', 'keydown', 'touchstart'].forEach(type => window.addEventListener(type, halt, { passive: true }));
-  }
-
   /* Al apuntar a un enlace interno, su página se va pidiendo: el cambio es casi inmediato */
   const fetched = new Set([window.location.href.split('#')[0]]);
   const warmPage = event => {
@@ -336,7 +298,7 @@
           revealObserver.unobserve(entry.target);
         }
       });
-    }, { threshold: 0, rootMargin: '0px 0px -12% 0px' });
+    }, { threshold: 0, rootMargin: '0px 0px -4% 0px' });
     revealNodes.forEach(node => revealObserver.observe(node));
   }
 
@@ -444,92 +406,38 @@
     }
   }
 
-  /* Clientes: cada panel se apila sobre el anterior, que retrocede.
-     Los valores persiguen al scroll con suavidad, así un golpe de rueda no se nota a saltos. */
+  /* Clientes: la lista se desplaza sin nada que la retenga. Solo se reproduce el panel
+     que cruza el centro de la pantalla. */
   const clients = qsa('[data-client]').map(item => ({
     item,
-    panel: qs('.client__panel', item),
     main: qs('.pieces__main', item),
     side: qs('.pieces__side', item),
-    video: qs('video', item),
-    enter: null,
-    covered: null
+    video: qs('video', item)
   }));
-  const stacking = window.matchMedia('(min-width: 861px) and (min-height: 620px)');
   if (clients.length && !reducedMotion) {
-    clients.forEach(client => {
-      client.shade = document.createElement('span');
-      client.shade.className = 'client__shade';
-      client.panel.append(client.shade);
-    });
-
-    // Solo se reproduce el panel que se está viendo; los tapados descansan.
     let playing = null;
     const start = client => (client.rotator ? client.rotator.start() : client.video.play().catch(() => {}));
     const stop = client => (client.rotator ? client.rotator.stop() : client.video.pause());
-    const playOnly = next => {
-      if (next === playing) return;
-      if (playing) stop(playing);
-      playing = next;
-      if (playing) start(playing);
-    };
-
-    const clamp01 = value => Math.min(1, Math.max(0, value));
-    let vh = 0;
-    let stick = 0;
-    let step = 1;
-    const measure = () => {
-      vh = window.innerHeight;
-      stick = parseFloat(getComputedStyle(clients[0].item).top) || 0;
-      step = clients[0].item.offsetHeight || 1;
-    };
-    const paint = ({ panel, main, side, shade, enter, covered }) => {
-      panel.style.transform = covered ? `scale(${(1 - covered * 0.06).toFixed(4)})` : '';
-      shade.style.opacity = (covered * 0.32).toFixed(3);
-      main.style.transform = enter ? `translate3d(0, ${(enter * 40).toFixed(1)}px, 0)` : '';
-      side.style.transform = enter ? `translate3d(0, ${(enter * 120).toFixed(1)}px, 0)` : '';
-    };
-
-    let frame = 0;
-    let before = 0;
-    const update = now => {
-      frame = 0;
-      const ease = before ? 1 - Math.exp(-Math.min(now - before, 50) / 85) : 0.18;
-      before = now;
-      const tops = clients.map(({ item }) => item.getBoundingClientRect().top);
-      let moving = false;
-      clients.forEach((client, index) => {
-        const enter = stacking.matches ? clamp01((tops[index] - stick) / (vh - stick)) : 0;
-        const covered = stacking.matches && index < clients.length - 1 ? clamp01(1 - (tops[index + 1] - stick) / step) : 0;
-        if (enter === client.enter && covered === client.covered) return;
-        // Fuera de la vista no hace falta suavizar.
-        const away = client.enter === null || tops[index] > vh * 1.3 || tops[index] < -step;
-        const follow = (from, to) => (away || Math.abs(to - from) < 0.0015 ? to : from + (to - from) * ease);
-        client.enter = follow(client.enter, enter);
-        client.covered = follow(client.covered, covered);
-        if (client.enter !== enter || client.covered !== covered) moving = true;
-        paint(client);
-      });
-
-      const front = tops.filter(top => top < vh * 0.6).length - 1;
-      const inView = front >= 0 && tops[front] + clients[front].item.offsetHeight > vh * 0.2;
-      playOnly(inView ? clients[front] : null);
-      if (inView && clients[front + 1] && !clients[front + 1].warm) {
-        clients[front + 1].warm = true;
-        clients[front + 1].video.preload = 'auto';
+    const middle = new IntersectionObserver(entries => entries.forEach(({ target, isIntersecting }) => {
+      const index = clients.findIndex(client => client.item === target);
+      const client = clients[index];
+      if (!isIntersecting) {
+        stop(client);
+        if (playing === client) playing = null;
+        return;
       }
-
-      if (moving) frame = window.requestAnimationFrame(update);
-      else before = 0;
-    };
-    const wakeClients = () => { if (!frame) frame = window.requestAnimationFrame(update); };
-    window.addEventListener('scroll', wakeClients, { passive: true });
-    window.addEventListener('resize', () => { measure(); wakeClients(); }, { passive: true });
-    measure();
-    wakeClients();
-
-    const stack = clients[0].item.parentElement;
-    new IntersectionObserver(([entry]) => stack.classList.toggle('is-near', entry.isIntersecting), { rootMargin: '50% 0px' }).observe(stack);
+      if (playing && playing !== client) stop(playing);
+      playing = client;
+      start(client);
+      const following = clients[index + 1];
+      if (following && following.video.preload !== 'auto') following.video.preload = 'auto';
+    }), { rootMargin: '-50% 0px -50% 0px' });
+    const arrive = new IntersectionObserver(entries => entries.forEach(({ target, isIntersecting }) => {
+      if (!isIntersecting) return;
+      target.classList.add('is-seen');
+      arrive.unobserve(target);
+    }), { rootMargin: '0px 0px -8% 0px' });
+    clients.forEach(({ item }) => { middle.observe(item); arrive.observe(item); });
 
     // Las piezas de cada panel rotan mientras está delante. Se prepara al acercarse.
     new IntersectionObserver(async ([entry], observer) => {
@@ -637,121 +545,6 @@
     });
   });
 
-  /* Multi-step project form with enhanced security & validation */
-  const form = qs('#project-form');
-  if (form) {
-    const formInitTime = performance.now();
-    const steps = qsa('.form-step', form);
-    const progressBars = qsa('.form-progress__bar');
-    const success = qs('.form-success', form);
-    let current = 0;
-
-    const setStep = index => {
-      current = Math.max(0, Math.min(steps.length - 1, index));
-      steps.forEach((step, i) => step.classList.toggle('is-active', i === current));
-      progressBars.forEach((bar, i) => bar.classList.toggle('is-active', i <= current));
-      const heading = qs('h2', steps[current]);
-      const liveRegion = qs('#form-progress-live');
-      if (liveRegion && heading) {
-        liveRegion.textContent = `Paso ${current + 1} de ${steps.length}: ${heading.textContent}`;
-      }
-      heading?.focus?.();
-      window.scrollTo({ top: Math.max(0, form.offsetTop - 110), behavior: reducedMotion ? 'auto' : 'smooth' });
-    };
-
-    const validateStep = () => {
-      const step = steps[current];
-      let valid = true;
-      const groups = qsa('[data-required-group]', step);
-      groups.forEach(group => {
-        const checked = qs('input:checked', group);
-        const error = qs('.field-error', group);
-        if (!checked) {
-          valid = false;
-          if (error) error.textContent = 'Selecciona al menos una opción.';
-        } else if (error) error.textContent = '';
-      });
-      qsa('[required]', step).forEach(field => {
-        const error = field.closest('.field')?.querySelector('.field-error');
-        if (!field.checkValidity()) {
-          valid = false;
-          field.setAttribute('aria-invalid', 'true');
-          if (error) error.textContent = field.validationMessage || 'Completa este campo.';
-        } else {
-          field.removeAttribute('aria-invalid');
-          if (error) error.textContent = '';
-        }
-      });
-      return valid;
-    };
-
-    const populateSummary = () => {
-      const data = new FormData(form);
-      const getAll = name => data.getAll(name).filter(Boolean).join(', ') || 'No indicado';
-      const set = (id, value) => { const node = qs(id); if (node) node.textContent = value || 'No indicado'; };
-      set('#summary-build', getAll('build'));
-      set('#summary-challenge', getAll('challenge'));
-      set('#summary-business', data.get('business'));
-      set('#summary-services', getAll('services'));
-      set('#summary-date', data.get('date'));
-      set('#summary-contact', `${data.get('name') || ''} · ${data.get('email') || ''}`);
-    };
-
-    qsa('[data-next]', form).forEach(button => button.addEventListener('click', () => {
-      if (!validateStep()) return;
-      if (current === steps.length - 2) populateSummary();
-      setStep(current + 1);
-    }));
-    qsa('[data-prev]', form).forEach(button => button.addEventListener('click', () => setStep(current - 1)));
-
-    form.addEventListener('submit', event => {
-      event.preventDefault();
-      if (!validateStep()) return;
-
-      const data = new FormData(form);
-      /* Honeypot check for spam bots */
-      if (data.get('_honey')) return;
-      /* Minimum timestamp check (prevents automated instant submission) */
-      if (performance.now() - formInitTime < 2800) {
-        alert('Por favor tómate un momento para verificar tu información antes de enviar.');
-        return;
-      }
-
-      const getAll = name => data.getAll(name).filter(Boolean).join(', ') || 'No indicado';
-      const lines = [
-        'Hola Picsell, quiero iniciar un proyecto.',
-        '',
-        `Necesidad principal: ${getAll('needs')}`,
-        `Negocio: ${data.get('business_name') || 'No indicado'}`,
-        `Sector: ${data.get('business_sector') || 'No indicado'}`,
-        `Reto: ${data.get('challenge') || 'No indicado'}`,
-        `Fecha estimada: ${data.get('date') || 'No indicada'}`,
-        '',
-        `Nombre: ${data.get('name') || 'No indicado'}`,
-        `Correo: ${data.get('email') || 'No indicado'}`,
-        `Teléfono: ${data.get('phone') || 'No indicado'}`
-      ];
-      const whatsappNumber = siteConfig.whatsappE164 || form.dataset.whatsappNumber || '584147035317';
-      const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(lines.join('\n'))}`;
-      const fallback = qs('#whatsapp-fallback');
-      if (fallback) fallback.href = whatsappUrl;
-
-      const submitBtn = qs('button[type="submit"]', form);
-      if (submitBtn) {
-        submitBtn.disabled = true;
-        window.setTimeout(() => { submitBtn.disabled = false; }, 6000);
-      }
-
-      steps[current].classList.remove('is-active');
-      success?.classList.add('is-visible');
-      progressBars.forEach(bar => bar.classList.add('is-active'));
-
-      const opened = window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
-      if (!opened && fallback) fallback.focus();
-      form.reset();
-    });
-  }
-
   /* Dynamic Rendering: Team (`renderTeam`) */
   const renderTeam = () => {
     const teamContainer = qs('[data-render-team]');
@@ -824,6 +617,7 @@
           </div>
           <div class="instagram-live__frame">
             <iframe class="instagram-frame" src="https://www.instagram.com/${handle}/embed/" title="Últimas publicaciones de Picsell en Instagram" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            <a class="instagram-live__link" href="${siteConfig.instagram}" target="_blank" rel="noopener noreferrer" aria-label="Abrir Instagram"></a>
           </div>
         </div>`;
     });

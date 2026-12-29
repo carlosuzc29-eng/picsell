@@ -105,7 +105,10 @@ function renderInstagram(client) {
   byId('instagram-link').href = profile.split('?')[0];
   const holder = byId('instagram-profile');
   if (holder.firstElementChild?.src === embed) return;
-  holder.replaceChildren(createInstagramFrame(embed, `Últimas publicaciones de ${client.name} en Instagram`));
+  // El enlace cubre el marco: sin él, Instagram se queda con el scroll al pasar por encima.
+  const link = Object.assign(document.createElement('a'), { className: 'instagram-live__link', href: profile.split('?')[0], target: '_blank', rel: 'noopener noreferrer' });
+  link.setAttribute('aria-label', `Abrir ${client.name} en Instagram`);
+  holder.replaceChildren(createInstagramFrame(embed, `Últimas publicaciones de ${client.name} en Instagram`), link);
 }
 
 async function init() {

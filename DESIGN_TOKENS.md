@@ -37,15 +37,15 @@ flotan en el fondo y el primero se forma con partículas en «Qué hicimos».
 
 ## Tamaños
 - Titular de portada 40–76 px, de sección 35–62 px, texto 18 px (17 en móvil), mínimo 14 px.
-- Un panel de cliente cabe siempre entero en pantalla (`--panel-h`) y deja asomar el siguiente.
+- Un panel de cliente cabe siempre entero en pantalla (`--panel-h`).
 - El aire entre secciones sale de `--section`; no añadir márgenes sueltos encima.
 
 ## Movimiento
-- Entradas de 500–650 ms. Lo que depende del scroll lo persigue con suavidad, no va pegado a él.
+- Entradas de 500–650 ms.
 - Portada: rota un cliente cada 6 s, con botón de pausa.
 - Los cambios de pieza solo mueven `transform`, con la curva `--ease-glide`: nada de `clip-path` en rotaciones.
-- La rueda del ratón avanza con inercia (`assets/main.js`); trackpad y táctil conservan su scroll nativo.
-- Clientes: los paneles se apilan con el scroll y solo se reproduce el video del que está delante.
+- El scroll es siempre el del navegador: nada lo intercepta y ningún bloque se queda fijo a mitad de camino.
+- Clientes: solo se reproduce el video del panel que cruza el centro de la pantalla.
 - Piezas de cada cliente: los diseños rotan cada 2,8 s y el reel cambia al terminar (`assets/js/rotator.js`), con pausa y siguiente; el cursor encima las detiene.
 - Sonido (`assets/js/sound.js`): empieza apagado; un botón vale para toda la página y solo suena un video a la vez.
 - Clips: 30 fps, 600 px, hasta 10 s, con audio (`npm run showcase -- --solo-videos` los rehace).

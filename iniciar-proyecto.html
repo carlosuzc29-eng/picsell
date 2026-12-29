@@ -57,124 +57,95 @@
 <nav aria-label="Migas de pan" class="breadcrumbs"><ol><li><a href="index.html">Inicio</a></li><li aria-current="page">Iniciar proyecto</li></ol></nav>
 <a class="btn-back" href="index.html">Volver</a>
 </div>
-<div class="project-form-shell">
-<aside class="form-aside">
+<div class="form-intro">
 <h1 class="display-xl">Cuéntanos de tu proyecto.</h1>
-<p class="lead">Son cuatro preguntas. Al terminar se abre WhatsApp con tus respuestas listas para enviar.</p>
-<div aria-label="Progreso del formulario" class="form-progress">
-<span class="form-progress__bar is-active"></span>
-<span class="form-progress__bar"></span>
-<span class="form-progress__bar"></span>
-<span class="form-progress__bar"></span>
+<p class="lead">Marca lo que necesitas y nosotros escribimos el mensaje por ti. Son tres pasos cortos, sin compromiso.</p>
 </div>
-<div aria-live="polite" class="sr-only" id="form-progress-live"></div>
-<div aria-hidden="true" class="stage form-aside__stage" data-shape="play"></div>
-</aside>
+<div class="project-form-shell">
 <form class="multi-form" data-whatsapp-number="584147035317" id="project-form" novalidate="">
 <div aria-hidden="true" class="sr-only">
 <label for="_honey">No completar si eres humano</label>
 <input autocomplete="off" id="_honey" name="_honey" tabindex="-1" type="text"/>
 </div>
+<div class="form-progress"><span data-form-count="">Paso 1 de 3</span><span class="form-progress__track"><i data-form-bar=""></i></span></div>
+<div aria-live="polite" class="sr-only" id="form-progress-live"></div>
 <section class="form-step is-active">
-<span class="eyebrow">01 / 04</span>
-<h2 tabindex="-1">¿Qué necesita tu marca?</h2>
-<div class="option-grid" data-required-group="">
-<div class="option-card"><input id="req-strategy" name="needs" type="radio" value="Estrategia"/><label for="req-strategy">Estrategia</label></div>
-<div class="option-card"><input id="req-social" name="needs" type="radio" value="Gestión de redes"/><label for="req-social">Gestión de redes</label></div>
-<div class="option-card"><input id="req-content" name="needs" type="radio" value="Producción de contenido"/><label for="req-content">Producción de contenido</label></div>
-<div class="option-card"><input id="req-design" name="needs" type="radio" value="Diseño"/><label for="req-design">Diseño</label></div>
-<div class="option-card"><input id="req-ads" name="needs" type="radio" value="Publicidad"/><label for="req-ads">Publicidad</label></div>
-<div class="option-card"><input id="req-unsure" name="needs" type="radio" value="Todavía no estoy segura"/><label for="req-unsure">Todavía no lo sé</label></div>
+<h2 tabindex="-1">¿En qué te ayudamos?</h2>
+<p class="form-step__hint">Puedes marcar varias opciones.</p>
+<fieldset class="form-group" data-required-group="">
+<legend class="sr-only">Servicios que te interesan</legend>
+<div class="option-grid">
+<div class="option-card"><input id="req-estrategia" name="needs" type="checkbox" value="Estrategia"/><label for="req-estrategia"><strong>Estrategia</strong><span>Definir qué decir, a quién y con qué objetivo.</span></label></div>
+<div class="option-card"><input id="req-redes" name="needs" type="checkbox" value="Gestión de redes"/><label for="req-redes"><strong>Gestión de redes</strong><span>Que alguien planifique, escriba y publique por ti.</span></label></div>
+<div class="option-card"><input id="req-contenido" name="needs" type="checkbox" value="Fotos y videos"/><label for="req-contenido"><strong>Fotos y videos</strong><span>Grabar, fotografiar y editar lo que haces.</span></label></div>
+<div class="option-card"><input id="req-diseno" name="needs" type="checkbox" value="Diseño"/><label for="req-diseno"><strong>Diseño</strong><span>Publicaciones y anuncios con un estilo propio.</span></label></div>
+<div class="option-card"><input id="req-anuncios" name="needs" type="checkbox" value="Anuncios"/><label for="req-anuncios"><strong>Anuncios</strong><span>Campañas en Instagram y Facebook.</span></label></div>
+<div class="option-card"><input id="req-orientacion" name="needs" type="checkbox" value="Orientación"/><label for="req-orientacion"><strong>No lo sé todavía</strong><span>Te orientamos según tu negocio.</span></label></div>
+</div>
 <p aria-live="polite" class="field-error"></p>
-</div>
-<div class="form-actions">
-<a class="text-link" href="https://wa.me/584147035317" rel="noopener noreferrer" target="_blank">Escribir por WhatsApp</a>
-<div class="form-actions__buttons">
-<button class="btn btn--primary" data-next="" type="button">Continuar</button>
-</div>
-</div>
+</fieldset>
+<div class="form-actions"><button class="btn btn--primary" data-next="" type="button">Continuar</button></div>
 </section>
 <section class="form-step">
-<span class="eyebrow">02 / 04</span>
-<h2 tabindex="-1">Sobre tu marca</h2>
+<h2 tabindex="-1">¿Qué te gustaría resolver?</h2>
+<p class="form-step__hint">Marca lo que te suene conocido. Si nada encaja, continúa.</p>
+<fieldset class="form-group">
+<legend class="sr-only">Tu situación</legend>
+<div class="chips" data-goals=""></div>
+</fieldset>
 <div class="field">
-<label for="business_name">Nombre del negocio</label>
-<input autocomplete="organization" id="business_name" name="business_name" required=""/>
-<span aria-live="polite" class="field-error"></span>
+<label for="detail">¿Quieres contarnos algo más? <small>(opcional)</small></label>
+<textarea id="detail" name="detail" placeholder="Por ejemplo: abrimos una segunda sede en marzo."></textarea>
 </div>
-<div class="field">
-<label for="business_sector">Sector</label>
-<input id="business_sector" name="business_sector" required=""/>
-<span aria-live="polite" class="field-error"></span>
-</div>
-<div class="field">
-<label for="challenge">Descripción del reto</label>
-<textarea id="challenge" name="challenge" required=""></textarea>
-<span aria-live="polite" class="field-error"></span>
-</div>
-<div class="form-actions">
-<a class="text-link" href="https://wa.me/584147035317" rel="noopener noreferrer" target="_blank">Escribir por WhatsApp</a>
-<div class="form-actions__buttons">
-<button class="btn" data-prev="" type="button">Volver</button>
-<button class="btn btn--primary" data-next="" type="button">Continuar</button>
-</div>
-</div>
+<div class="form-actions"><button class="btn btn--primary" data-next="" type="button">Continuar</button><button class="btn" data-prev="" type="button">Volver</button></div>
 </section>
 <section class="form-step">
-<span class="eyebrow">03 / 04</span>
-<h2 tabindex="-1">¿Cuándo te gustaría comenzar?</h2>
-<div class="option-grid" data-required-group="">
-<div class="option-card"><input id="time-asap" name="date" type="radio" value="Lo antes posible"/><label for="time-asap">Lo antes posible</label></div>
-<div class="option-card"><input id="time-month" name="date" type="radio" value="Durante el próximo mes"/><label for="time-month">Durante el próximo mes</label></div>
-<div class="option-card"><input id="time-months" name="date" type="radio" value="En dos o tres meses"/><label for="time-months">En dos o tres meses</label></div>
-<div class="option-card"><input id="time-explore" name="date" type="radio" value="Estoy explorando opciones"/><label for="time-explore">Estoy explorando opciones</label></div>
-<p aria-live="polite" class="field-error"></p>
-</div>
-<div class="form-actions">
-<a class="text-link" href="https://wa.me/584147035317" rel="noopener noreferrer" target="_blank">Escribir por WhatsApp</a>
-<div class="form-actions__buttons">
-<button class="btn" data-prev="" type="button">Volver</button>
-<button class="btn btn--primary" data-next="" type="button">Continuar</button>
-</div>
-</div>
-</section>
-<section class="form-step">
-<span class="eyebrow">04 / 04</span>
-<h2 tabindex="-1">Datos de contacto</h2>
+<h2 tabindex="-1">¿Con quién hablamos?</h2>
+<div class="field-row">
 <div class="field">
-<label for="name">Nombre</label>
-<input autocomplete="name" id="name" name="name" required=""/>
+<label for="name">Tu nombre</label>
+<input autocomplete="name" enterkeyhint="done" id="name" name="name" required="" type="text"/>
 <span aria-live="polite" class="field-error"></span>
 </div>
 <div class="field">
-<label for="email">Correo (opcional)</label>
-<input autocomplete="email" id="email" inputmode="email" name="email" type="email"/>
-<span aria-live="polite" class="field-error"></span>
-</div>
-<div class="field">
-<label for="phone">Teléfono (opcional)</label>
-<input autocomplete="tel" id="phone" inputmode="tel" name="phone" type="tel"/>
-<span aria-live="polite" class="field-error"></span>
-</div>
-<div class="field field--checkbox">
-<label for="privacy-consent"><input id="privacy-consent" name="privacy" required="" type="checkbox"/><span>Acepto compartir estos datos mediante WhatsApp para recibir respuesta de Picsell.</span></label>
-<span aria-live="polite" class="field-error"></span>
-</div>
-<div class="form-actions">
-<a class="text-link" href="https://wa.me/584147035317" rel="noopener noreferrer" target="_blank">Escribir por WhatsApp</a>
-<div class="form-actions__buttons">
-<button class="btn" data-prev="" type="button">Editar</button>
-<button class="btn btn--primary" type="submit">Enviar solicitud</button>
+<label for="business_name">Tu negocio <small>(opcional)</small></label>
+<input autocomplete="organization" enterkeyhint="done" id="business_name" name="business_name" type="text"/>
 </div>
 </div>
+<fieldset class="form-group">
+<legend>¿A qué se dedica? <small>(opcional)</small></legend>
+<div class="chips">
+<div class="chip"><input id="sector-0" name="sector" type="radio" value="Comida y bebida"/><label for="sector-0">Comida y bebida</label></div>
+<div class="chip"><input id="sector-1" name="sector" type="radio" value="Salud y bienestar"/><label for="sector-1">Salud y bienestar</label></div>
+<div class="chip"><input id="sector-2" name="sector" type="radio" value="Tienda o productos"/><label for="sector-2">Tienda o productos</label></div>
+<div class="chip"><input id="sector-3" name="sector" type="radio" value="Servicios"/><label for="sector-3">Servicios</label></div>
+<div class="chip"><input id="sector-4" name="sector" type="radio" value="Automotriz"/><label for="sector-4">Automotriz</label></div>
+<div class="chip"><input id="sector-5" name="sector" type="radio" value="Otro"/><label for="sector-5">Otro</label></div>
+</div>
+</fieldset>
+<fieldset class="form-group">
+<legend>¿Cuándo quieres empezar? <small>(opcional)</small></legend>
+<div class="chips">
+<div class="chip"><input id="date-0" name="date" type="radio" value="Lo antes posible"/><label for="date-0">Lo antes posible</label></div>
+<div class="chip"><input id="date-1" name="date" type="radio" value="En las próximas semanas"/><label for="date-1">En las próximas semanas</label></div>
+<div class="chip"><input id="date-2" name="date" type="radio" value="Más adelante"/><label for="date-2">Más adelante</label></div>
+<div class="chip"><input id="date-3" name="date" type="radio" value="Solo quiero información"/><label for="date-3">Solo quiero información</label></div>
+</div>
+</fieldset>
+<div class="form-actions"><button class="btn btn--primary" type="submit">Abrir en WhatsApp</button><button class="btn" data-prev="" type="button">Volver</button></div>
+<p class="form-note">Tú revisas el mensaje y lo envías desde tu WhatsApp. Esta página no guarda tus datos. <a href="legal.html">Privacidad</a></p>
 </section>
 <div class="form-success" role="status">
-<span class="eyebrow">Solicitud preparada</span>
-<h2>Tu mensaje está listo.</h2>
-<p>Abrimos WhatsApp con el resumen del proyecto. Esta página no guarda la información que completaste.</p>
-<a class="btn btn--primary" href="https://wa.me/584147035317" id="whatsapp-fallback" rel="noopener noreferrer" target="_blank">Abrir WhatsApp</a>
+<h2 tabindex="-1">Tu mensaje está listo.</h2>
+<p>Se abrió WhatsApp con el texto ya escrito. Solo falta que pulses enviar y seguimos la conversación por ahí.</p>
+<div class="form-actions"><a class="btn btn--primary" href="https://wa.me/584147035317" id="whatsapp-fallback" rel="noopener noreferrer" target="_blank">Abrir WhatsApp</a><button class="btn" data-edit="" type="button">Cambiar algo</button></div>
 </div>
 </form>
+<aside class="form-preview">
+<h2>Tu mensaje para Picsell</h2>
+<p class="form-preview__bubble" data-form-preview="">Hola, Picsell.</p>
+<p>Se escribe solo mientras eliges. ¿Prefieres ir directo? <a href="https://wa.me/584147035317" rel="noopener noreferrer" style="text-decoration:underline" target="_blank">Escríbenos por WhatsApp</a></p>
+</aside>
 </div>
 <div data-page-navigation="internal"></div>
 </div>
@@ -203,5 +174,6 @@
 </footer>
 <script defer="" src="assets/js/constellation.js"></script>
 <script defer="" src="assets/main.js"></script>
+<script defer="" src="assets/js/project-form.js"></script>
 </body>
 </html>

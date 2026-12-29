@@ -618,6 +618,7 @@
     width = canvas.clientWidth;
     height = canvas.clientHeight;
     dpr = Math.min(window.devicePixelRatio || 1, small ? 2 : 1.75) * (quality < 0.6 ? 0.75 : 1);
+    dpr = Math.min(dpr, sqrt(3.2e6 / Math.max(width * height, 1))); // tope en monitores grandes
     canvas.width = Math.round(width * dpr);
     canvas.height = Math.round(height * dpr);
     gl.viewport(0, 0, canvas.width, canvas.height);
@@ -701,10 +702,15 @@
   let frame = 0;
   let slow = 0;
   let measured = 0;
+  let active = 0;
+  let rest = false;
 
   const draw = (now = performance.now()) => {
     frame = 0;
     const still = reduced.matches;
+    // Sin nadie moviendo nada basta con dibujar uno de cada dos cuadros: deja sitio a los videos.
+    const idle = !still && intro === 1 && now - active > 1200;
+    if (idle && (rest = !rest)) { request(); return; }
     const dt = last ? Math.min((now - last) / 1000, 0.05) : 0.016;
     const raw = last ? now - last : 16;
     last = now;
@@ -773,7 +779,7 @@
     if (drifters) drawDrifters();
 
     // Si durante un segundo largo no se llega a ~45 fps, se aligera la escena.
-    if (!still && quality > 0.4) {
+    if (!still && !idle && quality > 0.4) {
       measured += 1;
       if (raw > 22 && raw < 200) slow += 1;
       if (measured >= 90) {
@@ -802,12 +808,13 @@
     resize();
 
     window.addEventListener('resize', () => { resize(); request(); }, { passive: true });
-    window.addEventListener('scroll', request, { passive: true });
+    window.addEventListener('scroll', () => { active = performance.now(); request(); }, { passive: true });
     document.addEventListener('visibilitychange', () => { last = 0; request(); });
     reduced.addEventListener('change', () => { last = 0; request(); });
     if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
       window.addEventListener('pointermove', event => {
         if (!pointer.target) { pointer.x = event.clientX; pointer.y = event.clientY; }
+        active = performance.now();
         pointer.tx = event.clientX;
         pointer.ty = event.clientY;
         pointer.target = reduced.matches ? 0 : 1;
