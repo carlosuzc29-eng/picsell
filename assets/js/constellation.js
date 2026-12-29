@@ -73,10 +73,14 @@
   // Cada figura devuelve [x, y, z, grupo] en un cubo de -1 a 1; y hacia arriba.
 
   let inked = null;
-  const trace = (pen, [body, strokes], width, fill) => {
+  const trace = (pen, [body, strokes, shades = []], width, fill) => {
     const shape = new Path2D(body);
     pen.fillStyle = `rgba(255, 255, 255, ${fill})`;
     pen.fill(shape);
+    shades.forEach(([area, strength]) => {
+      pen.fillStyle = `rgba(255, 255, 255, ${strength})`;
+      pen.fill(new Path2D(area));
+    });
     pen.strokeStyle = '#fff';
     pen.lineWidth = width;
     pen.lineJoin = pen.lineCap = 'round';
@@ -272,12 +276,13 @@
         const pen = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
         pen.canvas.width = pen.canvas.height = side;
         pen.scale(side / 64, side / 64);
-        trace(pen, drawings[0], 1.5, 0.16);
+        trace(pen, drawings[0], drawings[0][2] ? 1 : 1.5, 0.16); // con sombras basta una línea fina
         const { data } = pen.getImageData(0, 0, side, side);
         inked = [];
         for (let i = 0; i < side * side; i += 1) {
-          // El relleno queda como un polvo suelto dentro del contorno.
-          if (data[i * 4 + 3] > 128 || (data[i * 4 + 3] > 8 && rnd() < 0.05)) inked.push(i);
+          // El relleno queda como un polvo suelto dentro del contorno; las sombras, más densas.
+          const ink = data[i * 4 + 3] / 255;
+          if (ink > 0.8 || (ink > 0.03 && rnd() < Math.max(0.05, ink * ink * 1.3))) inked.push(i);
         }
         inked.side = side;
       }

@@ -463,8 +463,30 @@ main, .site-footer { position: relative; z-index: 1; }
   .client.is-seen :is(.pieces__main, .pieces__side) { transform: none; }
 }
 .client__copy { display: flex; flex-direction: column; align-items: flex-start; align-self: stretch; }
-.client__sector { font-size: var(--text-heading-xs); font-weight: 400; letter-spacing: -0.02em; }
-.client__name { margin-block: auto clamp(16px, 2.6vh, 28px); padding-top: 24px; font-size: clamp(44px, 5vw, 80px); line-height: 0.98; letter-spacing: -0.05em; }
+/* Logo de cada cliente (assets/img/clientes). Los de un solo color son una máscara y toman
+   el color del texto; Burger House y Milkarf conservan los suyos. */
+.client-logo { display: block; background: currentColor; -webkit-mask: var(--logo) 0 0 / contain no-repeat; mask: var(--logo) 0 0 / contain no-repeat; }
+.client-logo[hidden] { display: none; }
+.client-logo--la-guajira-food { --logo: url("img/clientes/la-guajira-food.webp"); --logo-w: 240px; --logo-ratio: 800 / 770; }
+.client-logo--moffyns { --logo: url("img/clientes/moffyns.webp"); --logo-w: 240px; --logo-ratio: 640 / 451; }
+.client-logo--impreco { --logo: url("img/clientes/impreco.webp"); --logo-w: 270px; --logo-ratio: 640 / 194; }
+.client-logo--paolafisiofit { --logo: url("img/clientes/paolafisiofit.webp"); --logo-w: 290px; --logo-ratio: 900 / 324; }
+.client-logo--will-auto-service { --logo: url("img/clientes/will-auto-service.webp"); --logo-w: 250px; --logo-ratio: 800 / 562; }
+.client-logo--burger-house { --logo: url("img/clientes/burger-house.webp"); --logo-w: 170px; --logo-ratio: 480 / 480; }
+.client-logo--milkarf { --logo: url("img/clientes/milkarf.webp"); --logo-w: 160px; --logo-ratio: 480 / 566; }
+:is(.client-logo--burger-house, .client-logo--milkarf) { background: var(--logo) 0 0 / contain no-repeat; -webkit-mask: none; mask: none; }
+/* El verde del logo se perdería sobre el panel verde: va sobre una placa blanca */
+.client-logo--milkarf { background: var(--logo) 50% 50% / auto calc(100% - 24px) no-repeat #ffffff; border-radius: 20px; }
+/* Tiene trazos finos: necesita más alto que los demás */
+.client-logo--la-guajira-food { --logo-extra: clamp(0px, 20svh - 130px, 60px); }
+/* Sobre el fondo claro de su página, estos dos van con sus colores originales */
+.case-hero .client-logo--paolafisiofit { --logo: url("img/clientes/paolafisiofit-color.webp"); }
+.case-hero .client-logo--will-auto-service { --logo: url("img/clientes/will-auto-service-color.webp"); }
+.case-hero :is(.client-logo--paolafisiofit, .client-logo--will-auto-service) { background: var(--logo) 0 0 / contain no-repeat; -webkit-mask: none; mask: none; }
+/* En el panel ocupa el espacio libre de arriba y se encoge si la pantalla es baja */
+.client__copy .client-logo { flex: none; width: min(var(--logo-w), 100%, max(64px, 28svh - 98px + var(--logo-extra, 0px)) * var(--logo-ratio)); aspect-ratio: var(--logo-ratio); }
+.client__sector { margin-top: auto; padding-top: 20px; font-size: var(--text-heading-xs); font-weight: 400; letter-spacing: -0.02em; }
+.client__name { margin-block: 8px clamp(16px, 2.6vh, 28px); font-size: clamp(44px, 5vw, 80px); line-height: 0.98; letter-spacing: -0.05em; }
 .client__summary { max-width: 27em; font-size: 18px; font-weight: 400; line-height: 1.42; }
 .client__work { display: flex; flex-wrap: wrap; gap: 8px; margin-block: clamp(18px, 3vh, 30px); }
 .client__work li { padding: 7px 14px; border-radius: 100px; background: color-mix(in srgb, var(--on-brand) 13%, transparent); font-size: 15px; font-weight: 400; line-height: 1.3; }
@@ -673,6 +695,7 @@ main, .site-footer { position: relative; z-index: 1; }
 .case-hero__layout { display: grid; gap: clamp(40px, 6vw, 72px); }
 .case-hero__layout > div:first-child { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); column-gap: var(--gap); align-items: end; }
 .case-hero .eyebrow { grid-column: 1 / -1; }
+.case-hero .client-logo { grid-column: 1 / -1; width: min(var(--logo-w), 70vw); aspect-ratio: var(--logo-ratio); margin-bottom: 36px; color: var(--color-accent); }
 .case-hero .display-xl { font-size: var(--text-display); line-height: 1; overflow-wrap: anywhere; }
 .case-hero__cover { aspect-ratio: 16 / 11; border-radius: var(--radius); overflow: hidden; }
 /* Fondo de la marca con sus piezas rotando: dos columnas de 4:5 y el reel en medio */
@@ -907,7 +930,9 @@ main, .site-footer { position: relative; z-index: 1; }
   .clients { padding-inline: 8px; }
   .client { padding-bottom: 8px; }
   .client__panel { --h: min(100vw - 72px, 500px); grid-template-columns: minmax(0, 1fr); gap: 30px; height: auto; min-height: 0; max-height: none; padding: 24px 22px 28px; border-radius: var(--radius); }
-  .client__name { margin-block: 6px 16px; padding-top: 0; font-size: clamp(38px, 11.4vw, 64px); }
+  .client__sector { margin-top: 0; }
+  .client__copy .client-logo { width: min(var(--logo-w) * 0.8, 100%); }
+  .client__name { margin-block: 6px 16px; font-size: clamp(38px, 11.4vw, 64px); }
   .client__summary { font-size: 17px; }
   .client__work { margin-block: 18px 22px; }
   .client__pieces { order: -1; justify-content: center; }

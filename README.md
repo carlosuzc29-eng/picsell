@@ -7,7 +7,7 @@ Sitio estático responsive de Picsell, preparado como portafolio de proyectos y 
 ## Contenido
 
 - Inicio editorial e interactivo.
-- Portafolio de Burger House, Moffyns, Milkarf, Impreco, Paolafisiofit y Will Autoservice.
+- Portafolio de Burger House, Moffyns, Milkarf, Impreco, Paola FisioFit y Will Autoservice.
 - Casos individuales para las seis marcas.
 - Catálogo de estrategia, gestión de redes, producción, diseño, publicidad y análisis.
 - Página de estudio.

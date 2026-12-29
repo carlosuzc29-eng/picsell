@@ -67,7 +67,7 @@ Definir qué detalles operativos se mostrarán y cuáles quedarán solo para pro
 - Piezas seleccionadas.
 - Métricas verificables.
 
-## Caso: Paolafisiofit
+## Caso: Paola FisioFit
 
 - Periodo de trabajo.
 - Contexto de marca personal.

@@ -203,58 +203,58 @@
    {
     "src": "assets/showcase/paolafisiofit/video-01.mp4",
     "poster": "assets/showcase/paolafisiofit/video-01.jpg",
-    "alt": "Reel para Paola Fisiofit"
+    "alt": "Reel para Paola FisioFit"
    },
    {
     "src": "assets/showcase/paolafisiofit/video-02.mp4",
     "poster": "assets/showcase/paolafisiofit/video-02.jpg",
-    "alt": "Reel para Paola Fisiofit"
+    "alt": "Reel para Paola FisioFit"
    },
    {
     "src": "assets/showcase/paolafisiofit/video-03.mp4",
     "poster": "assets/showcase/paolafisiofit/video-03.jpg",
-    "alt": "Reel para Paola Fisiofit"
+    "alt": "Reel para Paola FisioFit"
    },
    {
     "src": "assets/showcase/paolafisiofit/video-04.mp4",
     "poster": "assets/showcase/paolafisiofit/video-04.jpg",
-    "alt": "Reel para Paola Fisiofit"
+    "alt": "Reel para Paola FisioFit"
    }
   ],
   "pieces": [
    {
     "src": "assets/showcase/paolafisiofit/pieza-01.jpg",
-    "alt": "Pieza para Paola Fisiofit",
+    "alt": "Pieza para Paola FisioFit",
     "video": 0
    },
    {
     "src": "assets/showcase/paolafisiofit/pieza-02.jpg",
-    "alt": "Pieza para Paola Fisiofit",
+    "alt": "Pieza para Paola FisioFit",
     "video": 1
    },
    {
     "src": "assets/showcase/paolafisiofit/pieza-03.jpg",
-    "alt": "Pieza para Paola Fisiofit",
+    "alt": "Pieza para Paola FisioFit",
     "video": 2
    },
    {
     "src": "assets/showcase/paolafisiofit/pieza-04.jpg",
-    "alt": "Pieza para Paola Fisiofit",
+    "alt": "Pieza para Paola FisioFit",
     "video": 3
    },
    {
     "src": "assets/showcase/paolafisiofit/pieza-05.jpg",
-    "alt": "Pieza para Paola Fisiofit",
+    "alt": "Pieza para Paola FisioFit",
     "video": 0
    },
    {
     "src": "assets/showcase/paolafisiofit/pieza-06.jpg",
-    "alt": "Pieza para Paola Fisiofit",
+    "alt": "Pieza para Paola FisioFit",
     "video": 1
    },
    {
     "src": "assets/showcase/paolafisiofit/pieza-07.jpg",
-    "alt": "Pieza para Paola Fisiofit",
+    "alt": "Pieza para Paola FisioFit",
     "video": 2
    }
   ]

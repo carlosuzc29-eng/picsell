@@ -26,6 +26,11 @@ function renderClient(client) {
   document.querySelector('meta[name="description"]').content = summary || document.title;
   byId('canonical-link').href = `${window.location.origin}${window.location.pathname}?slug=${slug}`;
 
+  // Solo las marcas con logo en styles.css (--logo) muestran el espacio.
+  const logo = byId('client-logo');
+  logo.classList.add(`client-logo--${slug}`);
+  logo.hidden = !getComputedStyle(logo).getPropertyValue('--logo').trim();
+
   setText('breadcrumb-name', client.name);
   setText('client-title', client.name);
   setText('client-category-label', ['Caso de estudio', client.category].filter(Boolean).join(' · '));
