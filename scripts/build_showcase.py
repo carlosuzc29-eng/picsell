@@ -2,11 +2,12 @@
 """Prepara las piezas que rotan en el espacio principal de cada cliente.
 
 Lee assets/media/<cliente>/ y genera en assets/showcase/<cliente>/:
-  - video-NN.mp4 + video-NN.jpg  -> clip mudo y ligero de cada reel (hasta 5)
+  - video-NN.mp4 + video-NN.jpg  -> clip ligero de cada reel, con su audio (hasta 5)
   - pieza-NN.jpg                 -> diseños y fotogramas recortados a 4:5
 y el índice assets/data/showcase.json, que leen la portada y la página del cliente.
 
 Uso:  python3 scripts/build_showcase.py [cliente ...]    (sin argumentos: todos)
+      python3 scripts/build_showcase.py --solo-videos [cliente ...]   rehace clips, no toca piezas ni índice
 Requiere Pillow y ffmpeg (el del sistema o `pip install imageio-ffmpeg`).
 """
 from __future__ import annotations
@@ -25,7 +26,7 @@ ROOT = Path(__file__).resolve().parents[1]
 MEDIA = ROOT / 'assets/media'
 OUT = ROOT / 'assets/showcase'
 INDEX = ROOT / 'assets/data/showcase.json'
-SECONDS = 7
+SECONDS = 10
 MAX_VIDEOS = 5
 MIN_PIECES = 7
 
@@ -77,6 +78,25 @@ def crop(source: Path, target: Path) -> None:
     image.resize((640, 800), Image.LANCZOS).save(target, quality=82, optimize=True, progressive=True)
 
 
+def make_clip(reel: Path, clip: Path, start: float) -> None:
+    """30 fps como el original (a otra cadencia el movimiento tiembla) y un punto de entrada por segundo."""
+    run('-ss', start, '-t', SECONDS, '-i', reel, '-map', '0:v:0', '-map', '0:a:0?',
+        '-vf', "scale='min(600,iw)':-2,fps=30", '-c:v', 'libx264', '-preset', 'medium', '-crf', '29',
+        '-maxrate', '900k', '-bufsize', '1800k', '-g', '30', '-pix_fmt', 'yuv420p',
+        '-af', 'afade=t=in:d=0.3', '-c:a', 'aac', '-b:a', '80k', '-ac', '2', '-ar', '44100',
+        '-movflags', '+faststart', clip)
+    run('-i', clip, '-frames:v', '1', '-q:v', '4', clip.with_suffix('.jpg'))
+
+
+def reels_of(slug: str) -> list[Path]:
+    return [p for p in sorted((MEDIA / slug).glob('*_opt.mp4')) if p.name not in EXCLUDE][:MAX_VIDEOS]
+
+
+def only_videos(slug: str) -> None:
+    for number, reel in enumerate(reels_of(slug), 1):
+        make_clip(reel, OUT / slug / f'video-{number:02d}.mp4', START.get(slug, {}).get(number, 1))
+
+
 def build(slug: str, name: str) -> dict:
     source, target = MEDIA / slug, OUT / slug
     target.mkdir(parents=True, exist_ok=True)
@@ -84,14 +104,12 @@ def build(slug: str, name: str) -> dict:
         if re.fullmatch(r'(video|pieza)-\d\d\.(mp4|jpg)', old.name):
             old.unlink()
 
-    reels = [p for p in sorted(source.glob('*_opt.mp4')) if p.name not in EXCLUDE][:MAX_VIDEOS]
+    reels = reels_of(slug)
     videos, frames = [], []
     for number, reel in enumerate(reels, 1):
         clip = target / f'video-{number:02d}.mp4'
         start = START.get(slug, {}).get(number, 1)
-        run('-ss', start, '-t', SECONDS, '-i', reel, '-an', '-vf', 'scale=540:-2,fps=25', '-c:v', 'libx264',
-            '-preset', 'slow', '-crf', '29', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', clip)
-        run('-i', clip, '-frames:v', '1', '-q:v', '4', clip.with_suffix('.jpg'))
+        make_clip(reel, clip, start)
         videos.append({'src': clip, 'poster': clip.with_suffix('.jpg'), 'alt': f'Reel para {name}'})
         poster = reel.with_name(reel.name.replace('_opt.mp4', '_poster.jpg'))
         if poster.exists():
@@ -130,10 +148,15 @@ def build(slug: str, name: str) -> dict:
 def main() -> None:
     clients = {c['slug']: c['name'] for c in json.loads(
         (ROOT / 'assets/data/default-content.json').read_text(encoding='utf-8'))['clients']}
-    wanted = sys.argv[1:] or [s for s in clients if (MEDIA / s).is_dir()]
+    videos_only = '--solo-videos' in sys.argv
+    wanted = [a for a in sys.argv[1:] if a != '--solo-videos'] or [s for s in clients if (MEDIA / s).is_dir()]
     unknown = [s for s in wanted if s not in clients]
     if unknown:
         sys.exit(f'Cliente desconocido: {", ".join(unknown)}')
+    if videos_only:
+        with ThreadPoolExecutor(4) as pool:
+            list(pool.map(only_videos, wanted))
+        return
     index = json.loads(INDEX.read_text(encoding='utf-8')) if INDEX.exists() else {}
     with ThreadPoolExecutor(4) as pool:
         index.update(zip(wanted, pool.map(lambda s: build(s, clients[s]), wanted)))

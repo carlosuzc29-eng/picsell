@@ -41,7 +41,9 @@ añade su clase, su portada `assets/img/cover-<cliente>.jpg` y sus piezas (`npm 
 - Los cambios de pieza solo mueven `transform`, con la curva `--ease-glide`: nada de `clip-path` en rotaciones.
 - La rueda del ratón avanza con inercia (`assets/main.js`); trackpad y táctil conservan su scroll nativo.
 - Clientes: los paneles se apilan con el scroll y solo se reproduce el video del que está delante.
-- Piezas de cada cliente: rotan una a una cada 2,8 s (`assets/js/rotator.js`), con pausa y siguiente; el cursor encima las detiene.
+- Piezas de cada cliente: los diseños rotan cada 2,8 s y el reel cambia al terminar (`assets/js/rotator.js`), con pausa y siguiente; el cursor encima las detiene.
+- Sonido (`assets/js/sound.js`): empieza apagado; un botón vale para toda la página y solo suena un video a la vez.
+- Clips: 30 fps, 600 px, hasta 10 s, con audio (`npm run showcase -- --solo-videos` los rehace).
 - Con «reducir movimiento» activado no hay rotación, desplazamientos ni reproducción automática.
 - Radio de 24 px en imágenes y videos.
 

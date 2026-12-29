@@ -1,12 +1,15 @@
 /**
  * Rotación de piezas en el espacio principal de cada cliente (portada y página del caso).
  *
- * Un hueco vertical muestra reels y varios 4:5 muestran diseños y fotogramas. Cambia un
+ * Un hueco vertical muestra reels, cada uno hasta que termina, y varios 4:5 muestran
+ * diseños y fotogramas. Cambia un
  * solo hueco cada vez, por turnos, así siempre hay algo quieto que mirar. La pieza nueva
  * sube empujando a la anterior cuando ya está cargada: nunca se ve un hueco vacío.
  *
  * Las piezas salen de assets/data/showcase.json (python3 scripts/build_showcase.py).
  */
+import { createSoundButton, quiet, speak } from './sound.js';
+
 const base = new URL('../../', import.meta.url);
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 const EASE = 'cubic-bezier(0.62, 0.05, 0.12, 1)';
@@ -39,15 +42,21 @@ export function createVideo(item) {
   return video;
 }
 
+/** Empieza a descargar el video sin reproducirlo. */
+const warm = video => {
+  if (video.preload === 'auto') return;
+  video.preload = 'auto';
+  video.load();
+};
+
 const ready = node => (node.decode
   ? node.decode().catch(() => {})
   : new Promise(resolve => {
-      if (node.readyState >= 2) return resolve();
-      node.addEventListener('loadeddata', resolve, { once: true });
+      if (node.readyState >= 3) return resolve();
+      node.addEventListener('canplay', resolve, { once: true });
       node.addEventListener('error', resolve, { once: true });
       window.setTimeout(resolve, 4000);
-      node.preload = 'auto';
-      node.load();
+      warm(node);
     }));
 
 /** @param {{main: Element, sides: Element[], data: {videos: object[], pieces: object[]}}} options */
@@ -60,7 +69,7 @@ export function createRotator({ main, sides, data }) {
   const sideSlots = sides.map(box => ({ box, node: box.firstElementChild, item: find(data.pieces, box.firstElementChild, 'src'), busy: false }));
   const seen = new Map(); // cuándo se vio cada pieza por última vez
   let clock = 0;
-  let turn = 0;
+  let upcoming = null; // el próximo reel, ya descargándose
   let sideTurn = 0;
   let timer = 0;
   let active = false;
@@ -70,9 +79,28 @@ export function createRotator({ main, sides, data }) {
 
   const running = () => active && !paused;
   const syncVideo = () => {
-    if (running()) mainSlot.node.play().catch(() => {});
-    else mainSlot.node.pause();
+    if (running()) {
+      mainSlot.node.play().catch(() => {});
+      speak(main, mainSlot.node);
+      prepare();
+    } else {
+      mainSlot.node.pause();
+      quiet(main);
+    }
   };
+  const prepare = () => {
+    if (upcoming || data.videos.length < 2 || mainSlot.node.readyState < 3) return;
+    const item = (mainSlot.item + 1) % data.videos.length;
+    upcoming = { item, node: createVideo(data.videos[item]) };
+    warm(upcoming.node);
+  };
+  // El reel cambia cuando está por terminar: ni se corta a la mitad ni vuelve a empezar.
+  main.addEventListener('timeupdate', event => {
+    const video = event.target;
+    if (video !== mainSlot.node || !running()) return;
+    prepare();
+    if (!held && video.duration - video.currentTime < 1.2) nextMain();
+  }, true);
 
   async function change(slot, item, node) {
     if (slot.busy) return false;
@@ -80,10 +108,17 @@ export function createRotator({ main, sides, data }) {
     slot.item = item; // reservada desde ya: otro hueco no puede elegirla mientras carga
     await ready(node);
     const old = slot.node;
+    const moving = !reduced.matches && active;
+    if (moving) node.style.transform = 'translate3d(0, 101%, 0)';
     slot.node = node;
     slot.box.append(node);
-    if (slot === mainSlot) syncVideo();
-    if (!reduced.matches && active) {
+    if (slot === mainSlot) {
+      // Ya va en marcha cuando asoma: el arranque no se nota.
+      if (running()) await Promise.race([node.play().catch(() => {}), new Promise(resolve => window.setTimeout(resolve, 400))]);
+      syncVideo();
+    }
+    if (moving) {
+      node.style.transform = '';
       const timing = { duration: DURATION, easing: EASE };
       old.animate([{ transform: 'none' }, { transform: 'translate3d(0, -28%, 0)' }], timing);
       await node.animate([{ transform: 'translate3d(0, 101%, 0)' }, { transform: 'none' }], timing).finished.catch(() => {});
@@ -96,8 +131,9 @@ export function createRotator({ main, sides, data }) {
 
   const nextMain = () => {
     if (data.videos.length < 2 || mainSlot.busy) return;
-    const item = (mainSlot.item + 1) % data.videos.length;
-    change(mainSlot, item, createVideo(data.videos[item]));
+    const { item, node } = upcoming || { item: (mainSlot.item + 1) % data.videos.length };
+    upcoming = null;
+    change(mainSlot, item, node || createVideo(data.videos[item]));
   };
 
   /** La pieza que lleva más tiempo sin verse y no repite el reel que está al lado. */
@@ -117,10 +153,7 @@ export function createRotator({ main, sides, data }) {
   };
 
   const beat = () => {
-    // Dos cambios pequeños por cada cambio de reel.
-    if (turn % 3 === 2) nextMain();
-    else nextSide(sideSlots[sideTurn++ % sideSlots.length]);
-    turn += 1;
+    if (!mainSlot.busy) nextSide(sideSlots[sideTurn++ % sideSlots.length]);
   };
   const schedule = () => {
     window.clearTimeout(timer);
@@ -147,7 +180,7 @@ const ICONS = {
   next: '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M2.500 8h10.200M8.500 3.700 12.800 8l-4.300 4.300" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 };
 
-/** Botones de pausa y siguiente. `onPause` recibe el nuevo estado. */
+/** Botones de sonido, pausa y siguiente. `onPause` recibe el nuevo estado. */
 export function createControls({ name, onPause, onNext }) {
   const box = document.createElement('div');
   box.className = 'rotator-controls';
@@ -162,6 +195,7 @@ export function createControls({ name, onPause, onNext }) {
     return node;
   };
   let paused = reduced.matches;
+  if (!reduced.matches) box.append(createSoundButton('rotator-btn', () => { if (paused) onPause(false); }));
   const toggle = button('pause', '', () => onPause(!paused));
   button('next', `Ver otras piezas de ${name}`, onNext);
   const setPaused = value => {

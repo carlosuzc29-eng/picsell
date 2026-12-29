@@ -381,7 +381,8 @@ main, .site-footer { position: relative; z-index: 1; }
 .show__set .slot:nth-child(1) img { transition-delay: 70ms; }
 .show__set .slot:nth-child(2) img { transition-delay: 140ms; }
 
-.show-tabs { position: relative; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)) auto; gap: clamp(12px, 1.6vw, 24px); align-items: start; }
+.show-bar { position: relative; display: flex; align-items: flex-start; gap: clamp(12px, 1.6vw, 24px); }
+.show-tabs { flex: 1; min-width: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 24px); align-items: start; }
 .show-tab { display: grid; gap: 4px; padding: 0 0 6px; border: 0; background: none; color: var(--color-text-muted); text-align: left; transition: color 220ms ease; }
 .show-tab__line { position: relative; height: 3px; margin-bottom: 10px; border-radius: 2px; background: var(--color-line); overflow: hidden; }
 .show-tab__line i { position: absolute; inset: 0; background: var(--bar); transform: scaleX(0); transform-origin: 0 50%; }
@@ -393,6 +394,14 @@ main, .site-footer { position: relative; z-index: 1; }
 .show-pause svg { fill: currentColor; }
 .show-pause__play, .is-paused .show-pause__bars { display: none; }
 .is-paused .show-pause__play { display: block; }
+
+/* Sonido: apagado muestra la equis; encendido, las ondas y el color de acción */
+.show-controls { flex: none; display: flex; gap: 8px; }
+.sound-btn__waves, .sound-btn.is-on .sound-btn__off { display: none; }
+.sound-btn.is-on .sound-btn__waves { display: block; }
+.show-pause.sound-btn.is-on { background: var(--color-accent); color: var(--color-on-accent); }
+.rotator-btn.sound-btn.is-on { background: var(--on-brand); color: var(--brand); }
+.case-hero__cover--rotator .rotator-btn.sound-btn.is-on { background: var(--color-accent); color: var(--color-on-accent); }
 
 /* 09. Inicio ------------------------------------------------------------- */
 /* Lo que hacemos, en una sola línea */
@@ -447,13 +456,14 @@ main, .site-footer { position: relative; z-index: 1; }
 .services-section .text-link { margin-top: 16px; color: inherit; }
 .services { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: var(--gap); align-items: start; }
 .services__shots { position: sticky; top: max(24px, calc(50vh - 280px)); display: grid; max-width: 400px; }
-.shot { grid-area: 1 / 1; visibility: hidden; transition: visibility 0s 700ms; }
-.shot img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius); clip-path: inset(100% 0 0 round var(--radius)); }
+.shot { grid-area: 1 / 1; visibility: hidden; }
+.shot img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; transform: translate3d(0, 101%, 0); }
 .shot figcaption { margin-top: 14px; font-size: 15px; font-weight: 400; opacity: 0; transition: opacity 180ms ease; }
-.shot.is-active { z-index: 1; visibility: visible; transition: none; }
-.shot.is-active img { clip-path: inset(0 0 0 round var(--radius)); transition: clip-path 650ms var(--ease-in-out); }
-.shot.is-active figcaption { opacity: 1; transition: opacity 260ms ease 260ms; }
-.shot.is-leaving img { clip-path: inset(0 0 0 round var(--radius)); transition: clip-path 0s 700ms; }
+.shot.is-active { z-index: 1; visibility: visible; }
+.shot.is-active img { transform: none; transition: transform 850ms var(--ease-glide); }
+.shot.is-active figcaption { opacity: 1; transition: opacity 260ms ease 320ms; }
+.shot.is-leaving { visibility: hidden; transition: visibility 0s 850ms; }
+.shot.is-leaving img { transform: translate3d(0, -28%, 0); transition: transform 850ms var(--ease-glide); }
 .service-row__trigger {
   display: flex;
   align-items: center;
@@ -472,19 +482,47 @@ main, .site-footer { position: relative; z-index: 1; }
   transition: color 240ms ease;
 }
 .is-open .service-row__trigger { color: var(--color-text); }
-.service-row__trigger i { position: relative; flex: none; width: 20px; height: 20px; }
+/* El triángulo de la marca entra y el nombre le hace sitio */
+.service-row { --shift: 30px; }
+.service-row__name { position: relative; transition: transform 460ms var(--ease-out); }
+.service-row__name::before {
+  content: "";
+  position: absolute;
+  top: calc(50% - 8px);
+  left: calc(var(--shift) * -1);
+  width: 14px;
+  height: 16px;
+  background: var(--color-accent);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  opacity: 0;
+  transform: translateX(-12px) scale(0.6);
+  transition: opacity 200ms ease, transform 460ms var(--ease-out);
+}
+.is-open .service-row__name { transform: translateX(var(--shift)); }
+.is-open .service-row__name::before { opacity: 1; transform: none; }
+/* El más gira hasta ser un menos mientras su círculo se llena desde el centro */
+.service-row__trigger i { position: relative; isolation: isolate; flex: none; width: 44px; height: 44px; transition: transform 160ms var(--ease-out); }
 .service-row__trigger i::before, .service-row__trigger i::after {
   content: "";
   position: absolute;
-  inset: 9px 0;
-  background: currentColor;
-  transition: transform 320ms var(--ease-out);
+  inset: 21px 13px;
+  border-radius: 1px;
+  background: linear-gradient(currentColor, currentColor);
+  transition: transform 520ms var(--ease-out);
 }
 .service-row__trigger i::after { transform: rotate(90deg); }
-.is-open .service-row__trigger i { color: var(--color-accent); }
-.is-open .service-row__trigger i::after { transform: rotate(0); }
-.service-row__panel { display: grid; grid-template-rows: 0fr; visibility: hidden; opacity: 0; transition: grid-template-rows 420ms var(--ease-out), opacity 240ms ease, visibility 0s 420ms; }
-.is-open .service-row__panel { grid-template-rows: 1fr; visibility: visible; opacity: 1; transition: grid-template-rows 420ms var(--ease-out), opacity 360ms ease 60ms; }
+.is-open .service-row__trigger i::before { transform: rotate(180deg); }
+.is-open .service-row__trigger i::after { transform: rotate(360deg); }
+.service-row__disc { position: absolute; z-index: -1; inset: 0; border-radius: 50%; background: var(--color-bg); transition: background-color 240ms ease; }
+.service-row__disc::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--color-accent); opacity: 0; transform: scale(0.5); transition: opacity 220ms ease, transform 460ms var(--ease-out); }
+.is-open .service-row__disc::after { opacity: 1; transform: none; }
+.service-row__trigger:active i { transform: scale(0.92); }
+/* Abrir y cerrar duran lo mismo: al cambiar de servicio la lista no da saltos */
+.service-row__panel { display: grid; grid-template-rows: 0fr; visibility: hidden; padding-left: var(--shift); transition: grid-template-rows 520ms var(--ease-out), visibility 0s 520ms; }
+.is-open .service-row__panel { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows 520ms var(--ease-out); }
+.service-row__panel :is(p, small) { opacity: 0; transform: translateY(14px); transition: opacity 160ms ease, transform 160ms ease; }
+.is-open .service-row__panel :is(p, small) { opacity: 1; transform: none; transition: opacity 380ms ease 90ms, transform 560ms var(--ease-out) 90ms; }
+.is-open .service-row__panel small { transition-delay: 160ms; }
 .service-row__panel > div { min-height: 0; overflow: hidden; }
 .service-row__panel p { max-width: 32em; font-weight: 300; }
 .service-row__panel small { display: block; max-width: 40em; padding: 12px 0 20px; color: var(--color-text-soft); font-size: 15px; font-weight: 400; }
@@ -658,6 +696,9 @@ main, .site-footer { position: relative; z-index: 1; }
   .archive__card :is(img, video) { transition: transform 900ms var(--ease-out); }
   .archive__card:hover :is(img, video) { transform: scale(1.035); }
   .service-row__trigger:hover { color: var(--color-text); }
+  .service-row__trigger:hover .service-row__name { transform: translateX(var(--shift)); }
+  .service-row__trigger:hover .service-row__name::before { opacity: 1; transform: none; }
+  .service-row:not(.is-open) .service-row__trigger:hover .service-row__disc { background: var(--color-line); }
   .filter-btn:hover { color: var(--color-text); }
   .filter-btn[aria-pressed="true"]:hover { color: var(--color-accent-strong); }
   .project-card:hover .project-card__media :is(img, video) { transform: scale(1.03); }
@@ -751,7 +792,7 @@ main, .site-footer { position: relative; z-index: 1; }
   .line:nth-child(4) > span { animation-delay: 210ms; }
   .line:nth-child(5) > span { animation-delay: 280ms; }
   .show { animation: settle 800ms var(--ease-out) 160ms both; }
-  .show-tabs { animation: fade 600ms ease 420ms both; }
+  .show-bar { animation: fade 600ms ease 420ms both; }
   .crafts__track { animation: crafts 46s linear infinite; }
   .crafts:hover .crafts__track, .is-paused .crafts__track { animation-play-state: paused; }
   .hero__intro { animation: settle 760ms var(--ease-out) 300ms both; }
@@ -797,7 +838,9 @@ main, .site-footer { position: relative; z-index: 1; }
   .show-tabs { display: flex; gap: 14px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; scroll-padding-inline: var(--pad); }
   .show-tabs::-webkit-scrollbar { display: none; }
   .show-tab { flex: 0 0 158px; scroll-snap-align: start; }
-  .show-pause { order: -1; flex: none; }
+  .show-bar { flex-direction: column; gap: 14px; padding-inline: 0; }
+  .show-tabs { align-self: stretch; flex: none; padding-inline: var(--pad); }
+  .show-controls { align-self: center; }
 
   .stage, .split > .stage { max-width: 300px; margin-inline: auto; }
   .stage--cover, .hero__halo { max-width: none; }
@@ -816,6 +859,8 @@ main, .site-footer { position: relative; z-index: 1; }
 
   .services__shots { position: static; max-width: none; }
   .shot img { aspect-ratio: 1; }
+  .service-row { --shift: 0px; }
+  .service-row__name::before { display: none; }
   .method__stage { max-width: none; }
   .steps { grid-template-columns: minmax(0, 1fr); gap: 22px; }
   .steps li { display: grid; grid-template-columns: 34px minmax(0, 1fr); }

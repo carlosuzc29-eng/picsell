@@ -340,6 +340,8 @@
     revealNodes.forEach(node => revealObserver.observe(node));
   }
 
+  const loadSound = () => import(new URL('assets/js/sound.js', siteRoot).href);
+
   /* Portada: las piezas de cada cliente rotan; el selector muestra cuánto falta */
   const show = qs('[data-show]');
   if (show) {
@@ -356,18 +358,31 @@
     let hovering = false;
     let paused = reducedMotion;
 
-    const syncVideo = () => sets.forEach((set, index) => {
-      const video = qs('video', set);
-      if (index === current && onScreen && !paused) video.play().catch(() => {});
-      else video.pause();
-    });
+    let sound = null;
+    const syncVideo = () => {
+      const running = onScreen && !paused;
+      sets.forEach((set, index) => {
+        const video = qs('video', set);
+        if (index === current && running) {
+          video.play().catch(() => {});
+          sound?.speak(show, video);
+        } else if (!running || !set.classList.contains('is-leaving')) {
+          video.pause(); // la que sale sigue en marcha mientras se desliza
+        }
+      });
+      if (!running) sound?.quiet(show);
+    };
     const select = index => {
       if (index !== current) {
         const old = sets[current];
         sets.forEach(set => set.classList.toggle('is-leaving', set === old));
         current = index;
-        const video = qs('video', sets[current]);
-        if (video.readyState) video.currentTime = 0;
+        window.setTimeout(() => {
+          if (sets[current] === old) return;
+          const video = qs('video', old);
+          video.pause();
+          if (video.readyState) video.currentTime = 0;
+        }, 1240);
       }
       elapsed = 0;
       sets.forEach((set, i) => { set.classList.toggle('is-active', i === current); set.inert = i !== current; });
@@ -392,8 +407,11 @@
       previous = now;
       if (!paused && onScreen) {
         if (!hovering) elapsed += step;
-        bars[current].style.transform = `scaleX(${Math.min(elapsed / SHOW_TIME, 1)})`;
-        if (elapsed >= SHOW_TIME) select((current + 1) % sets.length);
+        // Con sonido, cada cliente se queda hasta que su clip termina.
+        const length = sound?.soundOn() ? qs('video', sets[current]).duration * 1000 - 1200 : 0;
+        const time = Math.max(SHOW_TIME, length || 0);
+        bars[current].style.transform = `scaleX(${Math.min(elapsed / time, 1)})`;
+        if (elapsed >= time) select((current + 1) % sets.length);
         window.requestAnimationFrame(tick);
       } else {
         previous = 0;
@@ -417,6 +435,13 @@
       if (onScreen) wake();
     }, { threshold: 0.15 }).observe(show);
     setPaused(paused);
+    if (!reducedMotion) {
+      loadSound().then(module => {
+        sound = module;
+        pauseButton.before(sound.createSoundButton('show-pause', () => { if (paused) { setPaused(false); wake(); } }));
+        syncVideo();
+      }).catch(() => {});
+    }
   }
 
   /* Clientes: cada panel se apila sobre el anterior, que retrocede.
@@ -531,8 +556,14 @@
   if (window.matchMedia('(hover: hover) and (pointer: fine)').matches && !reducedMotion) {
     qsa('[data-hover-video]').forEach(video => {
       const card = video.closest('a') || video;
-      card.addEventListener('pointerenter', () => video.play().catch(() => {}));
-      card.addEventListener('pointerleave', () => video.pause());
+      card.addEventListener('pointerenter', () => {
+        video.play().catch(() => {});
+        loadSound().then(sound => { if (!video.paused) sound.speak(card, video); }).catch(() => {});
+      });
+      card.addEventListener('pointerleave', () => {
+        video.pause();
+        loadSound().then(sound => sound.quiet(card)).catch(() => {});
+      });
     });
   }
 
