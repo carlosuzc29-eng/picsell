@@ -27,6 +27,7 @@
 
   const root = document.documentElement;
   const stages = [...document.querySelectorAll('.stage[data-shape]')];
+  const covers = [...document.querySelectorAll('.services-section')];
   const canvas = document.createElement('canvas');
   canvas.className = 'constellation';
   canvas.setAttribute('aria-hidden', 'true');
@@ -751,6 +752,9 @@
     const lookY = pointer.target ? (pointer.ty / height - 0.5) : 0;
     tilt.x = lerp(tilt.x, lookX * 0.35, ease(3));
     tilt.y = lerp(tilt.y, lookY * 0.22, ease(3));
+
+    // Una sección opaca que llena la ventana la tapa entera: no hay nada que pintar.
+    if (!still && covers.some(cover => { const box = cover.getBoundingClientRect(); return box.top <= 0 && box.bottom >= height; })) { request(); return; }
 
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.uniform2f(locate.uView, width, height);

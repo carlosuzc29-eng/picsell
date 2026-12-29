@@ -4,16 +4,26 @@
  * Va en <head> para cubrir la página desde el primer instante. Espera de verdad a la
  * tipografía, la constelación, las primeras imágenes y el primer video, con un tope: si la
  * conexión es mala, la página se abre igual y lo demás termina de llegar después.
- * Sale una vez por visita; al pasar de una página a otra ya no hace falta.
+ * Sale al llegar y al recargar; al pasar de una página a otra ya no hace falta.
+ *
+ * El llenado son dos `transform` (styles.css): los mueve el compositor, así que no se traba
+ * aunque la página esté ocupada arrancando. Aquí solo se decide cuándo termina.
  */
 (() => {
   'use strict';
 
-  const SHORTEST = 1200;
+  const reloading = performance.getEntriesByType('navigation')[0]?.type === 'reload';
+  const SHORTEST = reloading ? 700 : 1100; // al recargar casi todo está ya guardado
   const LONGEST = 7000;
   const root = document.documentElement;
+  // Dónde iba el lector: en la página de un cliente el contenido llega después y el
+  // navegador, al recargar, no puede volver solo a ese punto.
+  const PLACE = 'picsell-lugar';
+  window.addEventListener('pagehide', () => {
+    try { window.sessionStorage.setItem(PLACE, JSON.stringify([window.location.href, window.scrollY])); } catch (_) {}
+  });
   try {
-    if (window.sessionStorage.getItem('picsell-cargada')) return;
+    if (window.sessionStorage.getItem('picsell-cargada') && !reloading) return;
     window.sessionStorage.setItem('picsell-cargada', '1');
   } catch (_) { return; } // sin memoria de sesión saldría en cada página
 
@@ -62,29 +72,40 @@
       if (!reduced) tasks.push(appear('.case-hero__cover video').then(([node]) => video(node)));
     }
 
-    let done = 0;
-    let open = false;
-    tasks.forEach(task => Promise.resolve(task).catch(() => {}).then(() => { done += 1; }));
     const finished = Promise.all(tasks.map(task => Promise.resolve(task).catch(() => {})));
-
-    // El logo persigue el avance real, sin saltos ni pausas largas.
-    let shown = 0;
-    let last = performance.now();
-    const paint = now => {
-      const elapsed = Math.min(now - last, 60);
-      last = now;
-      const goal = open ? 1 : Math.min(0.94, 0.12 + 0.8 * (done / tasks.length) * Math.min(1, (now - began) / SHORTEST));
-      shown += (goal - shown) * (1 - Math.exp(-elapsed / (open ? 90 : 220)));
-      fill.style.clipPath = `inset(0 ${(100 - shown * 100).toFixed(2)}% 0 0)`;
-      if (shown < 0.995) window.requestAnimationFrame(paint);
-      else leave();
-    };
-    window.requestAnimationFrame(paint);
-
-    await Promise.race([Promise.all([finished, wait(SHORTEST)]), wait(Math.max(0, LONGEST - (performance.now() - began)))]);
-    open = true;
-    window.setTimeout(leave, 1200); // por si la pestaña está en segundo plano
+    const left = time => wait(Math.max(0, time - (performance.now() - began)));
+    await Promise.race([Promise.all([finished, left(SHORTEST)]), left(LONGEST)]);
+    await Promise.race([Promise.all([complete(fill), calm()]), wait(1200)]);
+    if (reloading) restore();
+    leave();
   };
+
+  const restore = () => {
+    const [page, top] = JSON.parse(window.sessionStorage.getItem(PLACE) || '[]');
+    if (page === window.location.href && Math.abs(top - window.scrollY) > 2) window.scrollTo({ top, behavior: 'instant' });
+  };
+
+  /** Lleva el logo desde donde vaya hasta lleno. */
+  const complete = fill => {
+    const logo = fill.firstElementChild;
+    const at = new DOMMatrixReadOnly(getComputedStyle(fill).transform).e;
+    const timing = { duration: 360, easing: 'cubic-bezier(0.3, 0, 0.2, 1)', fill: 'forwards' };
+    logo.animate([{ transform: `translateX(${-at}px)` }, { transform: 'none' }], timing);
+    return fill.animate([{ transform: `translateX(${at}px)` }, { transform: 'none' }], timing).finished;
+  };
+
+  /** Espera a que la página respire (cuatro cuadros seguidos a tiempo) para abrir sin tirones. */
+  const calm = () => new Promise(resolve => {
+    let steady = 0;
+    let last = performance.now();
+    const check = now => {
+      steady = now - last < 24 ? steady + 1 : 0;
+      last = now;
+      if (steady >= 4) resolve();
+      else window.requestAnimationFrame(check);
+    };
+    window.requestAnimationFrame(check);
+  });
 
   let gone = false;
   const leave = () => {

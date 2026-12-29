@@ -232,6 +232,15 @@
   qsa('video[data-poster]').filter(video => !video.closest('[data-show-set]'))
     .forEach(video => near.observe(video.closest('.archive__viewport') || video));
 
+  const clientList = qs('.clients');
+  if (clientList) {
+    new IntersectionObserver((entries, observer) => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      clientList.classList.add('is-near');
+      observer.disconnect();
+    }, { rootMargin: '20% 0px' }).observe(clientList);
+  }
+
   /* Videos de portada: cargan y se reproducen solo mientras están en pantalla */
   const videoObserver = 'IntersectionObserver' in window && !reducedMotion
     ? new IntersectionObserver(entries => entries.forEach(({ target, isIntersecting }) => {
@@ -378,7 +387,8 @@
       qsa('img, video', next).forEach(node => { if (node.tagName === 'IMG') node.loading = 'eager'; reveal(node); });
       if (!paused) qs('video', next).preload = 'auto';
     };
-    window.addEventListener('picsell:open', () => preloadNext(), { once: true });
+    // Un segundo después de abrir: descargar justo entonces le quita fluidez a la entrada.
+    window.addEventListener('picsell:open', () => window.setTimeout(preloadNext, 1000), { once: true });
     // Y el resto, con calma, por si alguien salta directo a otro cliente.
     const settle = () => window.setTimeout(() => sets.forEach(set => qsa('[data-src], [data-poster]', set).forEach(reveal)), 3500);
     if (document.documentElement.classList.contains('is-loading')) window.addEventListener('picsell:open', settle, { once: true });
@@ -486,19 +496,16 @@
     }, { rootMargin: '100% 0px' }).observe(clients[0].item.parentElement);
   }
 
-  /* Archivo: cada reel se reproduce al pasar el cursor */
-  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches && !reducedMotion) {
-    qsa('[data-hover-video]').forEach(video => {
-      const card = video.closest('a') || video;
-      card.addEventListener('pointerenter', () => {
-        video.play().catch(() => {});
-        loadSound().then(sound => { if (!video.paused) sound.speak(card, video); }).catch(() => {});
-      });
-      card.addEventListener('pointerleave', () => {
-        video.pause();
-        loadSound().then(sound => sound.quiet(card)).catch(() => {});
-      });
-    });
+  /* Archivo: la cinta con todas las piezas se arma al acercarse */
+  const archive = qs('.archive__viewport');
+  if (archive) {
+    new IntersectionObserver((entries, observer) => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      observer.disconnect();
+      import(new URL('assets/js/archive.js', siteRoot).href)
+        .then(module => module.startArchive({ viewport: archive, root: siteRoot, reducedMotion, loadSound }))
+        .catch(error => console.error('No se pudo armar el archivo', error));
+    }, { rootMargin: '100% 0px' }).observe(archive);
   }
 
   /* Showreel modal */
@@ -768,6 +775,19 @@
   /* Servicios: un panel abierto a la vez, con una pieza real al lado */
   const serviceRows = qsa('.service-row');
   const serviceShots = qsa('[data-service-shot]');
+  // Detrás de la lista, un dibujo animado por servicio: se prepara al acercarse.
+  let showScene = () => {};
+  const serviceList = qs('.services__list');
+  if (serviceList) {
+    new IntersectionObserver((entries, observer) => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      observer.disconnect();
+      import(new URL('assets/js/service-scenes.js', siteRoot).href).then(module => {
+        showScene = module.createServiceScenes(serviceList);
+        showScene(serviceRows.findIndex(row => row.classList.contains('is-open')));
+      }).catch(error => console.error('No se pudieron cargar las escenas', error));
+    }, { rootMargin: '10% 0px' }).observe(serviceList);
+  }
   serviceRows.forEach((row, index) => {
     qs('.service-row__trigger', row).addEventListener('click', () => {
       const open = !row.classList.contains('is-open');
@@ -776,6 +796,7 @@
         other.classList.toggle('is-open', active);
         qs('.service-row__trigger', other).setAttribute('aria-expanded', String(active));
       });
+      showScene(open ? index : -1);
       if (open) {
         serviceShots.forEach((shot, i) => {
           shot.classList.toggle('is-leaving', shot.classList.contains('is-active') && i !== index);
@@ -784,63 +805,6 @@
       }
     });
   });
-
-  /* Archivo: arrastre con inercia en escritorio; en táctil manda el scroll nativo */
-  const archive = qs('.archive__viewport');
-  if (archive) {
-    let startX = 0;
-    let startScroll = 0;
-    let lastX = 0;
-    let lastTime = 0;
-    let speed = 0;
-    let glide = 0;
-    let pressed = false;
-    let moved = false;
-    archive.addEventListener('dragstart', event => event.preventDefault());
-    archive.addEventListener('pointerdown', event => {
-      if (event.pointerType !== 'mouse' || event.button !== 0) return;
-      window.cancelAnimationFrame(glide);
-      pressed = true;
-      moved = false;
-      speed = 0;
-      startX = lastX = event.clientX;
-      lastTime = event.timeStamp;
-      startScroll = archive.scrollLeft;
-    });
-    window.addEventListener('pointermove', event => {
-      if (!pressed) return;
-      const distance = event.clientX - startX;
-      if (Math.abs(distance) > 5 && !moved) { moved = true; archive.classList.add('is-dragging'); }
-      if (!moved) return;
-      archive.scrollLeft = startScroll - distance;
-      const elapsed = Math.max(event.timeStamp - lastTime, 1);
-      speed = speed * 0.6 + ((lastX - event.clientX) / elapsed) * 0.4;
-      lastX = event.clientX;
-      lastTime = event.timeStamp;
-    });
-    const release = event => {
-      if (!pressed) return;
-      pressed = false;
-      archive.classList.remove('is-dragging');
-      if (!moved || reducedMotion || event.timeStamp - lastTime > 80) return;
-      let previous = performance.now();
-      const step = now => {
-        const elapsed = Math.min(now - previous, 32);
-        previous = now;
-        archive.scrollLeft += speed * elapsed;
-        speed *= Math.exp(-elapsed / 325);
-        if (Math.abs(speed) > 0.02) glide = window.requestAnimationFrame(step);
-      };
-      glide = window.requestAnimationFrame(step);
-    };
-    window.addEventListener('pointerup', release);
-    window.addEventListener('pointercancel', release);
-    // Soltar tras arrastrar no debe abrir el enlace.
-    archive.addEventListener('click', event => {
-      if (moved) { event.preventDefault(); moved = false; }
-    }, true);
-    archive.addEventListener('wheel', () => window.cancelAnimationFrame(glide), { passive: true });
-  }
 
   /* Global keyboard behavior */
   document.addEventListener('keydown', event => {

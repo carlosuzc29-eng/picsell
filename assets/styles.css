@@ -155,10 +155,19 @@ h2:focus-visible { outline: none; }
 .preloader__logo { position: relative; display: block; width: clamp(150px, 15vw, 200px); }
 .preloader__logo img { width: 100%; height: auto; }
 .preloader__logo > img { opacity: 0.14; filter: grayscale(1); }
-.preloader__fill { position: absolute; inset: 0; clip-path: inset(0 100% 0 0); }
-/* Al abrir, la cortina sube y las animaciones de entrada empiezan desde cero */
-.is-loaded .preloader { pointer-events: none; transform: translateY(-101%); transition: transform 850ms var(--ease-in-out); }
-.is-loaded .preloader__logo { opacity: 0; transition: opacity 220ms ease; }
+/* Una ventana que entra y el logo dentro, a la inversa: parece que se llena sin moverse */
+.preloader__fill { position: absolute; inset: 0; overflow: hidden; transform: translateX(-100%); will-change: transform; }
+.preloader__fill img { transform: translateX(100%); will-change: transform; }
+:is(.is-loading, .is-loaded) .preloader { will-change: opacity; }
+.is-loading .preloader__logo { animation: preloader-in 320ms ease both; }
+.is-loading .preloader__fill, .is-loading .preloader__fill img { animation: preloader-fill 3.200s cubic-bezier(0.12, 0.6, 0.3, 1) both; }
+.is-loading .preloader__fill img { animation-name: preloader-hold; }
+@keyframes preloader-in { from { opacity: 0; } }
+@keyframes preloader-fill { from { transform: translateX(-100%); } to { transform: translateX(-10%); } }
+@keyframes preloader-hold { from { transform: translateX(100%); } to { transform: translateX(10%); } }
+/* Al abrir se disuelve mientras las animaciones de entrada empiezan desde cero */
+.is-loaded .preloader { pointer-events: none; opacity: 0; transition: opacity 520ms ease 60ms; }
+.is-loaded .preloader__logo { opacity: 0; transform: translateY(-14px); transition: opacity 260ms ease, transform 420ms var(--ease-out); }
 .is-loading body :is(.line > span, .show, .show-bar, .hero__intro, .crafts__track) { animation-play-state: paused; }
 
 /* 03. Constelación ------------------------------------------------------- */
@@ -467,6 +476,10 @@ main, .site-footer { position: relative; z-index: 1; }
    el color del texto; Burger House y Milkarf conservan los suyos. */
 .client-logo { display: block; background: currentColor; -webkit-mask: var(--logo) 0 0 / contain no-repeat; mask: var(--logo) 0 0 / contain no-repeat; }
 .client-logo[hidden] { display: none; }
+/* En la portada se piden al acercarse a los clientes (main.js) */
+@media (scripting: enabled) {
+  .clients:not(.is-near) .client-logo { background: none; -webkit-mask: none; mask: none; }
+}
 .client-logo--la-guajira-food { --logo: url("img/clientes/la-guajira-food.webp"); --logo-w: 240px; --logo-ratio: 800 / 770; }
 .client-logo--moffyns { --logo: url("img/clientes/moffyns.webp"); --logo-w: 240px; --logo-ratio: 640 / 451; }
 .client-logo--impreco { --logo: url("img/clientes/impreco.webp"); --logo-w: 270px; --logo-ratio: 640 / 194; }
@@ -583,6 +596,28 @@ main, .site-footer { position: relative; z-index: 1; }
 .steps h3 { margin-bottom: 10px; font-size: var(--text-heading-xs); line-height: 1.15; letter-spacing: -0.02em; }
 .steps p { color: var(--color-text-soft); font-size: 17px; font-weight: 300; }
 
+/* Escenas de los servicios (service-scenes.js): el dibujo que flota detrás de la lista.
+   Tintes claros y opacos, para que el texto de encima se lea siempre igual de bien. */
+.services__list { position: relative; }
+.service-row { position: relative; z-index: 1; }
+.service-scenes { --tint-line: #dde4ec; --tint-fill: #eff2f7; --tint-accent: #ffc3a6; --tint-accent-fill: #ffd8c5; position: absolute; z-index: 0; top: 50%; right: 60px; width: min(100% - 60px, 620px); aspect-ratio: 600 / 480; transform: translateY(-50%); pointer-events: none; }
+.scene { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; opacity: 0; visibility: hidden; transform: scale(0.96); transition: opacity 260ms ease, transform 260ms ease, visibility 0s 260ms; }
+.scene.is-active { opacity: 1; visibility: visible; transform: none; transition: opacity 500ms ease 80ms, transform 900ms var(--ease-out) 80ms; }
+.scene :is(.ln, .ac, .dash) { fill: none; stroke: var(--tint-line); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.scene .ac { stroke: var(--tint-accent); stroke-width: 5; }
+.scene .dash { stroke-width: 2; stroke-dasharray: 2 10; }
+.scene .fp { fill: var(--tint-fill); }
+.scene .fa { fill: var(--tint-accent-fill); }
+.scene .fw { fill: var(--color-surface); }
+.scene :is(.pop, .sc-ping, .sc-beat, .sc-rise, .sc-type, .sc-rec, .sc-sway, .sc-turn, .sc-person, .sc-dot, .sc-wave) { transform-box: fill-box; transform-origin: 50% 50%; }
+.sc-person { fill: var(--tint-fill); }
+.sc-bar { transform-box: fill-box; transform-origin: 50% 100%; }
+.sc-clap { transform-origin: 160px 172px; }
+.sc-ping { opacity: 0; }
+.sc-shout { transform-origin: 60px 240px; }
+.sc-walker, .sc-pen, .sc-arrow { transform-origin: 0 0; offset-anchor: 0 0; offset-distance: 100%; }
+.sc-pen { offset-rotate: 0deg; }
+
 /* Archivo */
 .archive { padding-bottom: calc(var(--section) * 0.6); }
 #estudio, #instagram-feed { padding-block: calc(var(--section) * 0.6); }
@@ -595,6 +630,15 @@ main, .site-footer { position: relative; z-index: 1; }
 .archive__card img { aspect-ratio: 4 / 5; }
 .archive__name { position: absolute; left: 14px; bottom: 14px; padding: 7px 14px; border-radius: 100px; color: var(--color-text); background: var(--color-surface); font-size: var(--text-label); font-weight: 500; line-height: 1.3; }
 .is-dragging .archive__card { pointer-events: none; }
+/* La cinta en marcha (archive.js): va de borde a borde y la mueve un transform */
+.archive__viewport.is-rotating { overflow: hidden; touch-action: pan-y; }
+.is-rotating .archive__rail { position: relative; padding-inline: 0; will-change: transform; }
+.archive__card[style] > :is(img, video) { width: 100%; aspect-ratio: auto; }
+.archive__card[style] > video { position: absolute; inset: 0; opacity: 0; }
+.archive__card[style] > video.is-on { opacity: 1; }
+.archive__pause { position: relative; z-index: 1; margin: 0 max(var(--pad), calc((100vw - 1280px) / 2)) 20px auto; }
+.archive:not(.is-still) .show-pause__bars, .archive.is-still .show-pause__play { display: block; }
+.archive:not(.is-still) .show-pause__play, .archive.is-still .show-pause__bars { display: none; }
 
 /* Estudio */
 .split > div > .display-md + div { margin-top: 36px; }
@@ -859,6 +903,27 @@ main, .site-footer { position: relative; z-index: 1; }
 /* 13. Movimiento --------------------------------------------------------- */
 @keyframes rise { from { transform: translateY(108%); } }
 @keyframes settle { from { opacity: 0; transform: translateY(18px); } }
+@keyframes sc-float { 50% { translate: 0 -14px; } }
+@keyframes sc-draw { from { stroke-dashoffset: 1; opacity: 0; } 12% { opacity: 1; } to { stroke-dashoffset: 0; } }
+@keyframes sc-pop { from { opacity: 0; transform: scale(0.5); } }
+@keyframes sc-ping { from { opacity: 0.9; transform: scale(0.3); } to { opacity: 0; transform: scale(2.8); } }
+@keyframes sc-beat { 50% { transform: scale(1.18); } }
+/* Trazo que se dibuja, se queda y se retira para volver a empezar */
+@keyframes sc-trace { 0% { stroke-dashoffset: 1; opacity: 0; } 4% { opacity: 1; } 48% { stroke-dashoffset: 0; } 90% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes sc-travel { 0% { offset-distance: 0%; opacity: 0; } 4% { opacity: 1; } 48% { offset-distance: 100%; } 90% { offset-distance: 100%; opacity: 1; } 100% { offset-distance: 100%; opacity: 0; } }
+@keyframes sc-feed { 0%, 18% { transform: none; } 32%, 50% { transform: translateY(-176px); } 64%, 88% { transform: translateY(-352px); } 100% { transform: none; } }
+@keyframes sc-rise { 0% { opacity: 0; transform: translateY(20px) scale(0.5); } 18% { opacity: 1; } 65% { opacity: 1; } 100% { opacity: 0; transform: translateY(-230px) rotate(14deg); } }
+@keyframes sc-sway { 50% { transform: translateY(-12px) rotate(4deg); } }
+@keyframes sc-turn { to { transform: rotate(360deg); } }
+@keyframes sc-type { 0%, 60%, 100% { transform: none; } 30% { transform: translateY(-8px); } }
+@keyframes sc-rec { 50% { opacity: 0.2; } }
+@keyframes sc-clap { 0%, 62%, 100% { transform: rotate(0deg); } 40%, 54% { transform: rotate(-20deg); } }
+@keyframes sc-head { to { transform: translateX(460px); } }
+@keyframes sc-shout { 0%, 22%, 100% { transform: none; } 8% { transform: rotate(-4deg) scale(1.03); } }
+@keyframes sc-wave { 0% { opacity: 0; transform: translateX(-16px) scale(0.86); } 22%, 40% { opacity: 1; transform: none; } 70%, 100% { opacity: 0; transform: translateX(12px); } }
+@keyframes sc-person { 0%, 8% { fill: var(--tint-fill); transform: none; } 16% { fill: var(--tint-accent-fill); transform: scale(1.12); } 26%, 78% { fill: var(--tint-accent-fill); transform: none; } 96%, 100% { fill: var(--tint-fill); } }
+@keyframes sc-bar { 0% { opacity: 0; transform: scaleY(0); } 4% { opacity: 1; } 26% { transform: scaleY(1.05); } 32%, 84% { opacity: 1; transform: none; } 93%, 100% { opacity: 0; transform: none; } }
+@keyframes sc-dot { 0% { opacity: 0; transform: scale(0); } 8%, 72% { opacity: 1; transform: none; } 80%, 100% { opacity: 0; } }
 @keyframes crafts { to { transform: translateX(-50%); } }
 @keyframes unveil { from { clip-path: inset(100% 0 0 round var(--radius)); } }
 @keyframes fade { from { opacity: 0; } }
@@ -871,6 +936,27 @@ main, .site-footer { position: relative; z-index: 1; }
   .line:nth-child(5) > span { animation-delay: 280ms; }
   .show { animation: settle 800ms var(--ease-out) 160ms both; }
   .show-bar { animation: fade 600ms ease 420ms both; }
+  .service-scenes { animation: sc-float 8s ease-in-out infinite; }
+  .is-active .draw { stroke-dasharray: 1; animation: sc-draw 1.300s var(--ease-out) var(--d, 0s) both; }
+  .is-active .pop { animation: sc-pop 620ms var(--ease-out) var(--d, 0s) backwards; }
+  .is-active .sc-ping { animation: sc-ping 3.600s ease-out var(--d, 0s) infinite backwards; }
+  .is-active .sc-beat { animation: sc-beat 1.800s ease-in-out infinite; }
+  .is-active :is(.sc-route, .sc-stroke, .sc-climb) { stroke-dasharray: 1; animation: sc-trace 6.500s ease-in-out infinite both; }
+  .is-active :is(.sc-walker, .sc-pen, .sc-arrow) { animation: sc-travel 6.500s ease-in-out infinite both; }
+  .is-active .sc-feed { animation: sc-feed 9s var(--ease-in-out) infinite; }
+  .is-active .sc-rise { animation: sc-rise 4.600s ease-out var(--d, 0s) infinite backwards; }
+  .is-active .sc-sway { animation: sc-sway 6s ease-in-out var(--d, 0s) infinite; }
+  .is-active .sc-turn { animation: sc-turn 26s linear infinite; }
+  .is-active .sc-type { animation: sc-type 1.500s ease-in-out var(--d, 0s) infinite; }
+  .is-active .sc-rec { animation: sc-rec 1.500s ease-in-out infinite; }
+  .is-active .sc-clap { animation: sc-clap 4s var(--ease-in-out) infinite; }
+  .is-active .sc-head { animation: sc-head 7s linear infinite; }
+  .is-active .sc-shout { animation: sc-shout 3.600s ease-in-out infinite; }
+  .is-active .sc-wave { animation: sc-wave 3.600s ease-out var(--d, 0s) infinite backwards; }
+  .is-active .sc-person { animation: sc-person 7.200s ease-in-out var(--d, 0s) infinite backwards; }
+  .is-active .sc-bar { animation: sc-bar 6.500s ease-out var(--d, 0s) infinite backwards; }
+  .is-active .sc-dot { animation: sc-dot 6.500s var(--ease-out) var(--d, 0s) infinite backwards; }
+  .service-scenes.is-resting, .is-resting * { animation-play-state: paused !important; }
   .crafts__track { animation: crafts 46s linear infinite; }
   .crafts:hover .crafts__track, .is-paused .crafts__track { animation-play-state: paused; }
   .hero__intro { animation: settle 760ms var(--ease-out) 300ms both; }
@@ -940,6 +1026,7 @@ main, .site-footer { position: relative; z-index: 1; }
   .services__shots { position: static; max-width: none; }
   .shot img { aspect-ratio: 1; }
   .service-row { --shift: 0px; }
+  .service-scenes { right: 48px; width: calc(100% - 48px); }
   .service-row__name::before { display: none; }
   .method__stage { max-width: none; }
   .steps { grid-template-columns: minmax(0, 1fr); gap: 22px; }
