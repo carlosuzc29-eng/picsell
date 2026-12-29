@@ -14,6 +14,9 @@
  *   data-tint    color #rrggbb que tiñe parte de la figura (cliente activo)
  *   data-focus   grupo resaltado (paso del método, servicio abierto…)
  *
+ * En la página de un cliente (client-theme.js) flotan además sus dibujos, y la figura
+ * `drawing` forma el principal.
+ *
  * No depende de librerías. Se detiene cuando la pestaña no está visible, baja
  * la densidad si el equipo no llega a 60 fps y, con "reducir movimiento",
  * dibuja las figuras quietas.
@@ -35,7 +38,10 @@
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   const small = window.matchMedia('(max-width: 860px)').matches;
   const COUNT = small ? 2600 : 6400;
-  const AMBIENT = small ? 34 : 84;
+  // En la página de un cliente flotan sus dibujos (client-theme.js) y casi no hay triángulos sueltos.
+  const drawings = window.PICSELL_DRAWINGS || null;
+  const DRIFTERS = small ? 12 : 24;
+  const AMBIENT = drawings ? (small ? 10 : 24) : (small ? 34 : 84);
   const GROUPS = 6;
 
   /* ---------------------------------------------------------------- Azar */
@@ -64,6 +70,18 @@
 
   /* ------------------------------------------------------------- Figuras */
   // Cada figura devuelve [x, y, z, grupo] en un cubo de -1 a 1; y hacia arriba.
+
+  let inked = null;
+  const trace = (pen, [body, strokes], width, fill) => {
+    const shape = new Path2D(body);
+    pen.fillStyle = `rgba(255, 255, 255, ${fill})`;
+    pen.fill(shape);
+    pen.strokeStyle = '#fff';
+    pen.lineWidth = width;
+    pen.lineJoin = pen.lineCap = 'round';
+    pen.stroke(shape);
+    if (strokes) pen.stroke(new Path2D(strokes));
+  };
 
   const SHAPES = {
     /** Halo: tres órbitas inclinadas que rodean las piezas de la portada. */
@@ -245,6 +263,29 @@
       return [x * inset - 0.12 + between(-0.012, 0.012), y * inset + between(-0.012, 0.012), z, -1];
     },
 
+    /** El dibujo principal del cliente, en dos capas para que tenga cuerpo al girar. */
+    drawing() {
+      if (!drawings) return SHAPES.play();
+      if (!inked) {
+        const side = 256;
+        const pen = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+        pen.canvas.width = pen.canvas.height = side;
+        pen.scale(side / 64, side / 64);
+        trace(pen, drawings[0], 1.5, 0.16);
+        const { data } = pen.getImageData(0, 0, side, side);
+        inked = [];
+        for (let i = 0; i < side * side; i += 1) {
+          // El relleno queda como un polvo suelto dentro del contorno.
+          if (data[i * 4 + 3] > 128 || (data[i * 4 + 3] > 8 && rnd() < 0.05)) inked.push(i);
+        }
+        inked.side = side;
+      }
+      const at = inked[Math.floor(rnd() * inked.length)];
+      const x = ((at % inked.side) + rnd()) / inked.side * 2 - 1;
+      const y = 1 - (Math.floor(at / inked.side) + rnd()) / inked.side * 2;
+      return [x * 1.1, y * 1.1, (rnd() < 0.5 ? -0.1 : 0.1) + between(-0.015, 0.015), -1];
+    },
+
     /** Campo amplio y tenue, para las secciones donde manda el contenido. */
     field() {
       return [between(-2.4, 2.4), between(-1.5, 1.5), between(-1, 1), -1];
@@ -384,6 +425,57 @@
     return hex ? [16, 8, 0].map(shift => ((parseInt(hex[1], 16) >> shift) & 255) / 255) : null;
   };
 
+  // Dibujos sueltos: suben despacio, se mecen y se apartan del cursor.
+  const DRIFT_VERTEX = `
+    precision highp float;
+    attribute vec4 aPlace;   // x, y, profundidad, azar
+    attribute vec2 aKind;    // dibujo, color
+    uniform vec2 uView;
+    uniform float uTime;
+    uniform float uIntro;
+    uniform float uDpr;
+    uniform float uScroll;
+    uniform float uSize;
+    uniform vec3 uPointer;
+    uniform vec3 uColors[4];
+    varying vec4 vColor;
+    varying vec3 vTurn;      // coseno, seno, dibujo
+    void main() {
+      float depth = aPlace.z;
+      vec2 p = aPlace.xy;
+      p.x += sin(uTime * 0.16 + aPlace.w * 6.28) * 0.014;
+      p.y = fract(p.y - uTime * 0.006 * (0.5 + depth) - uScroll * 0.22 * (0.4 + depth));
+      vec2 screen = p * uView;
+      float size = mix(30.0, 62.0, depth) * uSize;
+      vec2 away = screen - uPointer.xy;
+      float d = length(away);
+      float push = uPointer.z * (1.0 - smoothstep(0.0, 170.0, d));
+      screen += away / max(d, 1.0) * push * push * 46.0;
+      float turn = 0.3 * sin(uTime * (0.22 + aPlace.w * 0.2) + aPlace.w * 20.0) + push * 0.4;
+      vTurn = vec3(cos(turn), sin(turn), aKind.x);
+      vec3 color = uColors[0];
+      if (aKind.y > 2.5) color = uColors[3]; else if (aKind.y > 1.5) color = uColors[2]; else if (aKind.y > 0.5) color = uColors[1];
+      // Más tenues hacia el centro, donde está el texto.
+      float side = smoothstep(0.12, 0.5, abs(p.x - 0.5));
+      float alpha = mix(0.2, 0.5, side) * mix(0.75, 1.0, depth);
+      vColor = vec4(color, alpha * smoothstep(0.0, 0.1, p.y) * smoothstep(1.0, 0.9, p.y) * uIntro);
+      gl_Position = vec4(screen / uView * vec2(2.0, -2.0) + vec2(-1.0, 1.0), 0.0, 1.0);
+      gl_PointSize = size * 1.4 * uDpr; // el margen evita cortes al girar
+    }`;
+
+  const DRIFT_FRAGMENT = `
+    precision mediump float;
+    uniform sampler2D uSheet;
+    varying vec4 vColor;
+    varying vec3 vTurn;
+    void main() {
+      vec2 p = (gl_PointCoord - 0.5) * 1.4;
+      p = vec2(vTurn.x * p.x + vTurn.y * p.y, vTurn.x * p.y - vTurn.y * p.x) + 0.5;
+      if (p.x < 0.0 || p.x > 1.0 || p.y < 0.0 || p.y > 1.0) discard;
+      float a = texture2D(uSheet, vec2((p.x + floor(vTurn.z + 0.5)) * 0.25, p.y)).a * vColor.a;
+      gl_FragColor = vec4(vColor.rgb * a, a);
+    }`;
+
   const compile = (type, source) => {
     const shader = gl.createShader(type);
     gl.shaderSource(shader, source);
@@ -405,6 +497,73 @@
   const [MAIN, SOFT, DEEP, SPARK] = [['--particle-1', '#ff6b24'], ['--particle-2', '#ff9f6e'], ['--particle-3', '#10243a'], ['--particle-4', '#2d5580']]
     .map(([name, fallback]) => token(name, fallback));
   const PALETTE = [MAIN, MAIN, MAIN, MAIN, MAIN, SOFT, SOFT, SOFT, DEEP, SPARK];
+
+  let drifters = null;
+  const setupDrifters = () => {
+    const CELL = 128;
+    const pen = document.createElement('canvas').getContext('2d');
+    pen.canvas.width = CELL * 4;
+    pen.canvas.height = CELL;
+    drawings.slice(0, 4).forEach((drawing, index) => {
+      pen.setTransform(CELL / 64, 0, 0, CELL / 64, CELL * index, 0);
+      trace(pen, drawing, 2.2, 0.16);
+    });
+    const link = gl.createProgram();
+    gl.attachShader(link, compile(gl.VERTEX_SHADER, DRIFT_VERTEX));
+    gl.attachShader(link, compile(gl.FRAGMENT_SHADER, DRIFT_FRAGMENT));
+    // Comparte los dos primeros atributos con el programa principal.
+    gl.bindAttribLocation(link, 0, 'aPlace');
+    gl.bindAttribLocation(link, 1, 'aKind');
+    gl.linkProgram(link);
+    if (!gl.getProgramParameter(link, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(link));
+    gl.useProgram(link);
+    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, pen.canvas);
+    gl.generateMipmap(gl.TEXTURE_2D);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    const at = {};
+    ['uView', 'uTime', 'uIntro', 'uDpr', 'uScroll', 'uSize', 'uPointer', 'uColors'].forEach(name => { at[name] = gl.getUniformLocation(link, name); });
+    gl.uniform3fv(at.uColors, [MAIN, SOFT, DEEP, SPARK].flat());
+
+    // Repartidos en una retícula movida, para que no se amontonen.
+    const cols = small ? 3 : 6;
+    const rows = DRIFTERS / cols;
+    const place = new Float32Array(DRIFTERS * 4);
+    const kind = new Float32Array(DRIFTERS * 2);
+    for (let i = 0; i < DRIFTERS; i += 1) {
+      const col = i % cols;
+      const row = Math.floor(i / cols);
+      place.set([(col + between(0.15, 0.85)) / cols, (row + (col % 2) * 0.5 + between(0.15, 0.6)) / rows, rnd(), rnd()], i * 4);
+      kind.set([(i + row * 2) % 4, Math.floor(rnd() * 4)], i * 2);
+    }
+    const [placeBuffer, kindBuffer] = [place, kind].map(data => {
+      const buffer = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+      gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+      return buffer;
+    });
+    drifters = { link, at, placeBuffer, kindBuffer };
+  };
+
+  const drawDrifters = () => {
+    const { link, at, placeBuffer, kindBuffer } = drifters;
+    gl.useProgram(link);
+    gl.uniform2f(at.uView, width, height);
+    gl.uniform1f(at.uTime, clock);
+    gl.uniform1f(at.uIntro, intro);
+    gl.uniform1f(at.uDpr, dpr);
+    gl.uniform1f(at.uScroll, window.scrollY / height);
+    gl.uniform1f(at.uSize, small ? 0.8 : 1);
+    gl.uniform3f(at.uPointer, pointer.x, pointer.y, pointer.force);
+    gl.bindBuffer(gl.ARRAY_BUFFER, placeBuffer);
+    gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 0, 0);
+    gl.bindBuffer(gl.ARRAY_BUFFER, kindBuffer);
+    gl.vertexAttribPointer(1, 2, gl.FLOAT, false, 0, 0);
+    gl.drawArrays(gl.POINTS, 0, DRIFTERS);
+    gl.useProgram(program);
+  };
 
   const setup = () => {
     program = gl.createProgram();
@@ -437,6 +596,10 @@
     colorBuffer = upload(colors);
     ambientBuffer = upload(new Float32Array(COUNT * 4).map(rnd));
     Object.keys(buffers).forEach(name => delete buffers[name]);
+    if (drawings) {
+      setupDrifters();
+      gl.useProgram(program);
+    }
   };
 
   const bind = (name, buffer, size) => {
@@ -606,6 +769,8 @@
       bind('aTo', shapeBuffer(view.to), 4);
       gl.drawArrays(gl.POINTS, 0, Math.floor(COUNT * quality));
     }
+
+    if (drifters) drawDrifters();
 
     // Si durante un segundo largo no se llega a ~45 fps, se aligera la escena.
     if (!still && quality > 0.4) {

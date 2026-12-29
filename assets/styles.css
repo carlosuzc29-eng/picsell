@@ -65,6 +65,16 @@
 .brand--paolafisiofit { --brand: #d8c8f8; --on-brand: #2a1152; --bar: #a27cf0; }
 .brand--will-auto-service { --brand: #0a4b86; --on-brand: #ffffff; --bar: #1190cc; }
 
+/* Página de cada cliente: el fondo apenas se tiñe y el color fuerte queda para el panel
+   de piezas y los botones. Los dibujos que flotan están en assets/js/client-theme.js. */
+.theme--burger-house { --color-bg: #fcf6f4; --color-text: #2b1013; --color-text-soft: #5c3b3e; --color-text-muted: #7a5a5c; --color-line: #eedbd8; --color-accent: #c8102e; --color-accent-strong: #a80c25; --color-on-accent: #ffffff; --particle-1: #c8102e; --particle-2: #e58a96; --particle-3: #6b2f1c; --particle-4: #eba42f; }
+.theme--la-guajira-food { --color-bg: #f8f8f0; --color-text: #0b3d2a; --color-text-soft: #38594a; --color-text-muted: #56705f; --color-line: #dde4d3; --color-accent: #0b3d2a; --color-accent-strong: #0f5c3e; --color-on-accent: #fff3d6; --particle-1: #d99a06; --particle-2: #e8c25a; --particle-3: #0b3d2a; --particle-4: #5f8f5a; }
+.theme--moffyns { --color-bg: #fcf8f1; --color-text: #3f0b15; --color-text-soft: #673c40; --color-text-muted: #7d585a; --color-line: #ecdfcb; --color-accent: #7d0f22; --color-accent-strong: #7d0f22; --color-on-accent: #fff4e2; --particle-1: #b7793a; --particle-2: #d9b083; --particle-3: #64091a; --particle-4: #a8505c; }
+.theme--milkarf { --color-bg: #fafbf2; --color-text: #2c0f63; --color-text-soft: #53407c; --color-text-muted: #6b5b8f; --color-line: #e3e8cd; --color-accent: #5a2bb0; --color-accent-strong: #5a22b5; --color-on-accent: #ffffff; --particle-1: #8aa812; --particle-2: #b8c95a; --particle-3: #5a2bb0; --particle-4: #a78bd6; }
+.theme--impreco { --color-bg: #f7f5fd; --color-text: #1f1248; --color-text-soft: #4b4072; --color-text-muted: #665c89; --color-line: #dfd9f1; --color-accent: #4b2bb3; --color-accent-strong: #4b2bb3; --color-on-accent: #ffffff; --particle-1: #4b2bb3; --particle-2: #a795e0; --particle-3: #1f1248; --particle-4: #eba42f; }
+.theme--paolafisiofit { --color-bg: #fbf8ff; --color-text: #2a1152; --color-text-soft: #57427a; --color-text-muted: #6f5c90; --color-line: #e7def7; --color-accent: #6b3fc0; --color-accent-strong: #6335b8; --color-on-accent: #ffffff; --particle-1: #8f66dc; --particle-2: #c3abf0; --particle-3: #5a2a8a; --particle-4: #d98ab8; }
+.theme--will-auto-service { --color-bg: #f4f8fb; --color-text: #0a2c4e; --color-text-soft: #3d5a76; --color-text-muted: #58718a; --color-line: #d5e2ed; --color-accent: #0a4b86; --color-accent-strong: #0a4b86; --color-on-accent: #ffffff; --particle-1: #1190cc; --particle-2: #7fc4e6; --particle-3: #0a4b86; --particle-4: #7f97ad; }
+
 /* 02. Base --------------------------------------------------------------- */
 *, *::before, *::after { box-sizing: border-box; }
 
@@ -652,6 +662,9 @@ main, .site-footer { position: relative; z-index: 1; }
 .case-hero__cover--rotator .rotator-btn { background: var(--on-brand); color: var(--brand); }
 .case-hero__cover:not(.case-hero__cover--rotator) img { width: 100%; height: 100%; object-fit: cover; animation: fade 700ms ease both; }
 .case-meta { display: grid; grid-template-columns: minmax(0, 1.25fr) repeat(2, minmax(0, 0.5fr)); gap: 12px var(--gap); margin-top: 32px; color: var(--color-text-soft); font-size: 15px; font-weight: 300; }
+
+.case-work .lead { margin-top: 24px; }
+.case-work__stage { max-width: 400px; }
 
 .case-gallery { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 56px; }
 .case-gallery::after { content: ""; flex: 100 0 0; }

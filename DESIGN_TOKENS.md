@@ -30,6 +30,11 @@ Cada cliente aporta su color con una clase `.brand--<cliente>`, que define `--br
 `--on-brand` (texto) y `--bar` (progreso del selector de portada). Para un cliente nuevo:
 añade su clase, su portada `assets/img/cover-<cliente>.jpg` y sus piezas (`npm run showcase -- <cliente>`).
 
+### Página de cada cliente
+`.theme--<cliente>` (styles.css) cambia todos los colores de su página: fondo casi blanco con un matiz de la marca
+y color fuerte solo en el panel de piezas y los botones. `assets/js/client-theme.js` guarda sus cuatro dibujos de línea:
+flotan en el fondo y el primero se forma con partículas en «Qué hicimos».
+
 ## Tamaños
 - Titular de portada 40–76 px, de sección 35–62 px, texto 18 px (17 en móvil), mínimo 14 px.
 - Un panel de cliente cabe siempre entero en pantalla (`--panel-h`) y deja asomar el siguiente.
