@@ -9,6 +9,7 @@
  * Atributos de cada .stage:
  *   data-shape   figura (ver SHAPES)
  *   data-alpha   intensidad, 0–1 (por defecto 1)
+ *   data-alpha-small  intensidad en móvil, si debe ser otra
  *   data-size    escala dentro del elemento (por defecto 1)
  *   data-fit     "width" o "height" para medir solo por ese lado
  *   data-tint    color #rrggbb que tiñe parte de la figura (cliente activo)
@@ -643,7 +644,7 @@
       cy,
       scale: reach / 2 * (Number(data.size) || 1),
       tint: parseTint(data.tint),
-      alpha: data.alpha === undefined ? 1 : Number(data.alpha),
+      alpha: Number((small && data.alphaSmall) || data.alpha || 1),
       focus: data.focus === undefined || data.focus === '' ? -1 : Number(data.focus)
     };
   };
@@ -715,7 +716,8 @@
     const raw = last ? now - last : 16;
     last = now;
     if (!still) clock += dt;
-    intro = still ? 1 : Math.min(1, intro + dt / 2.1);
+    // La entrada espera a que se levante la pantalla de carga.
+    intro = still ? 1 : root.classList.contains('is-loading') ? 0 : Math.min(1, intro + dt / 2.1);
 
     const target = compose();
     const ease = rate => (still ? 1 : 1 - Math.exp(-dt * rate));
@@ -831,7 +833,11 @@
     const idle = window.requestIdleCallback || (callback => window.setTimeout(callback, 60));
     const prepare = () => {
       const name = pending.shift();
-      if (!name) return;
+      if (!name) { // todo listo: la pantalla de carga puede abrirse
+        window.PICSELL_CONSTELLATION = true;
+        window.dispatchEvent(new Event('picsell:constellation'));
+        return;
+      }
       shapeBuffer(name);
       idle(prepare);
     };

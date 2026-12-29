@@ -23,6 +23,9 @@
 <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon"/>
 <link href="site.webmanifest" rel="manifest"/>
 <link as="font" crossorigin="" href="assets/fonts/inter-latin.woff2" rel="preload" type="font/woff2"/>
+<link as="script" href="assets/js/constellation.js" rel="preload"/>
+<link as="script" href="assets/main.js" rel="preload"/>
+<script src="assets/js/preloader.js"></script>
 <link href="assets/styles.css" rel="stylesheet"/>
 <link href="https://carlosuzc29-eng.github.io/picsell/" rel="canonical"/>
 <script type="application/ld+json">
@@ -51,6 +54,7 @@
 </script>
 </head>
 <body class="home-page" data-page="index.html">
+<div class="preloader" role="status"><span class="sr-only">Cargando Picsell</span><span aria-hidden="true" class="preloader__logo"><img alt="" height="71" src="assets/img/logo-picsell.svg" width="180"/><span class="preloader__fill"><img alt="" height="71" src="assets/img/logo-picsell.svg" width="180"/></span></span></div>
 <noscript><div class="noscript-banner">Activa JavaScript para utilizar las interacciones de este sitio.</div></noscript>
 <a class="skip-link" href="#contenido">Saltar al contenido</a>
 <header class="site-header">
@@ -79,7 +83,7 @@
 <section aria-labelledby="hero-title" class="hero">
 <div class="container hero__grid">
 <div class="hero__copy">
-<div aria-hidden="true" class="stage hero__halo" data-alpha="0.75" data-hero-stage="" data-shape="halo" data-size="1" data-tint="#e01b37"></div>
+<div aria-hidden="true" class="stage hero__halo" data-alpha="0.46" data-alpha-small="0.3" data-hero-stage="" data-shape="halo" data-size="1" data-tint="#e01b37"></div>
 <h1 class="hero__title" id="hero-title">
 <span class="line"><span>Hacemos que</span></span>
 <span class="line"><span>tu marca sea</span></span>
@@ -102,33 +106,33 @@
 <span class="sr-only">Ver el proyecto de Burger House</span>
 </a>
 <a class="pieces show__set brand--la-guajira-food" data-show-set="" href="proyectos/detalle.html?slug=la-guajira-food" inert="">
-<span class="pieces__main"><video aria-label="Reel de La Guajira Food: cachapas con queso en la plancha" data-show-video="" loop="" muted="" playsinline="" poster="assets/showcase/la-guajira-food/video-01.jpg" preload="none"><source src="assets/showcase/la-guajira-food/video-01.mp4" type="video/mp4"/></video></span>
-<span class="pieces__side"><span class="slot"><img alt="Diseño de La Guajira Food: una cachapa con queso de mano" decoding="async" height="800" loading="lazy" src="assets/showcase/la-guajira-food/pieza-01.jpg" width="640"/></span><span class="slot"><img alt="Diseño de La Guajira Food con tres de sus cachapas" decoding="async" height="800" loading="lazy" src="assets/showcase/la-guajira-food/pieza-03.jpg" width="640"/></span></span>
+<span class="pieces__main"><video aria-label="Reel de La Guajira Food: cachapas con queso en la plancha" data-show-video="" loop="" muted="" playsinline="" data-poster="assets/showcase/la-guajira-food/video-01.jpg" preload="none"><source src="assets/showcase/la-guajira-food/video-01.mp4" type="video/mp4"/></video></span>
+<span class="pieces__side"><span class="slot"><img alt="Diseño de La Guajira Food: una cachapa con queso de mano" decoding="async" height="800" loading="lazy" data-src="assets/showcase/la-guajira-food/pieza-01.jpg" width="640"/></span><span class="slot"><img alt="Diseño de La Guajira Food con tres de sus cachapas" decoding="async" height="800" loading="lazy" data-src="assets/showcase/la-guajira-food/pieza-03.jpg" width="640"/></span></span>
 <span class="sr-only">Ver el proyecto de La Guajira Food</span>
 </a>
 <a class="pieces show__set brand--moffyns" data-show-set="" href="proyectos/detalle.html?slug=moffyns" inert="">
-<span class="pieces__main"><video aria-label="Reel de Moffyns: pan de jamón recién cortado" data-show-video="" loop="" muted="" playsinline="" poster="assets/showcase/moffyns/video-01.jpg" preload="none"><source src="assets/showcase/moffyns/video-01.mp4" type="video/mp4"/></video></span>
-<span class="pieces__side"><span class="slot"><img alt="Diseño de Moffyns para su plato navideño" decoding="async" height="800" loading="lazy" src="assets/showcase/moffyns/pieza-01.jpg" width="640"/></span><span class="slot"><img alt="Diseño de Moffyns para Halloween" decoding="async" height="800" loading="lazy" src="assets/showcase/moffyns/pieza-05.jpg" width="640"/></span></span>
+<span class="pieces__main"><video aria-label="Reel de Moffyns: pan de jamón recién cortado" data-show-video="" loop="" muted="" playsinline="" data-poster="assets/showcase/moffyns/video-01.jpg" preload="none"><source src="assets/showcase/moffyns/video-01.mp4" type="video/mp4"/></video></span>
+<span class="pieces__side"><span class="slot"><img alt="Diseño de Moffyns para su plato navideño" decoding="async" height="800" loading="lazy" data-src="assets/showcase/moffyns/pieza-01.jpg" width="640"/></span><span class="slot"><img alt="Diseño de Moffyns para Halloween" decoding="async" height="800" loading="lazy" data-src="assets/showcase/moffyns/pieza-05.jpg" width="640"/></span></span>
 <span class="sr-only">Ver el proyecto de Moffyns</span>
 </a>
 <a class="pieces show__set brand--milkarf" data-show-set="" href="proyectos/detalle.html?slug=milkarf" inert="">
-<span class="pieces__main"><video aria-label="Reel de Milkarf: perro disfrazado de león" data-show-video="" loop="" muted="" playsinline="" poster="assets/showcase/milkarf/video-01.jpg" preload="none"><source src="assets/showcase/milkarf/video-01.mp4" type="video/mp4"/></video></span>
-<span class="pieces__side"><span class="slot"><img alt="Diseño de Milkarf: un perro en la cena navideña" decoding="async" height="800" loading="lazy" src="assets/showcase/milkarf/pieza-01.jpg" width="640"/></span><span class="slot"><img alt="Reel animado de Milkarf con sus dos fórmulas" decoding="async" height="800" loading="lazy" src="assets/showcase/milkarf/pieza-04.jpg" width="640"/></span></span>
+<span class="pieces__main"><video aria-label="Reel de Milkarf: perro disfrazado de león" data-show-video="" loop="" muted="" playsinline="" data-poster="assets/showcase/milkarf/video-01.jpg" preload="none"><source src="assets/showcase/milkarf/video-01.mp4" type="video/mp4"/></video></span>
+<span class="pieces__side"><span class="slot"><img alt="Diseño de Milkarf: un perro en la cena navideña" decoding="async" height="800" loading="lazy" data-src="assets/showcase/milkarf/pieza-01.jpg" width="640"/></span><span class="slot"><img alt="Reel animado de Milkarf con sus dos fórmulas" decoding="async" height="800" loading="lazy" data-src="assets/showcase/milkarf/pieza-04.jpg" width="640"/></span></span>
 <span class="sr-only">Ver el proyecto de Milkarf</span>
 </a>
 <a class="pieces show__set brand--impreco" data-show-set="" href="proyectos/detalle.html?slug=impreco" inert="">
-<span class="pieces__main"><video aria-label="Reel de Impreco: bolsa impresa para Ariseb" data-show-video="" loop="" muted="" playsinline="" poster="assets/showcase/impreco/video-01.jpg" preload="none"><source src="assets/showcase/impreco/video-01.mp4" type="video/mp4"/></video></span>
-<span class="pieces__side"><span class="slot"><img alt="Carrusel de Impreco con cajas de varias marcas" decoding="async" height="800" loading="lazy" src="assets/showcase/impreco/pieza-03.jpg" width="640"/></span><span class="slot"><img alt="Animación de Impreco con empaques para comida" decoding="async" height="800" loading="lazy" src="assets/showcase/impreco/pieza-04.jpg" width="640"/></span></span>
+<span class="pieces__main"><video aria-label="Reel de Impreco: bolsa impresa para Ariseb" data-show-video="" loop="" muted="" playsinline="" data-poster="assets/showcase/impreco/video-01.jpg" preload="none"><source src="assets/showcase/impreco/video-01.mp4" type="video/mp4"/></video></span>
+<span class="pieces__side"><span class="slot"><img alt="Carrusel de Impreco con cajas de varias marcas" decoding="async" height="800" loading="lazy" data-src="assets/showcase/impreco/pieza-03.jpg" width="640"/></span><span class="slot"><img alt="Animación de Impreco con empaques para comida" decoding="async" height="800" loading="lazy" data-src="assets/showcase/impreco/pieza-04.jpg" width="640"/></span></span>
 <span class="sr-only">Ver el proyecto de Impreco</span>
 </a>
 <a class="pieces show__set brand--paolafisiofit" data-show-set="" href="proyectos/detalle.html?slug=paolafisiofit" inert="">
-<span class="pieces__main"><video aria-label="Reel de Paolafisiofit sobre dolor muscular" data-show-video="" loop="" muted="" playsinline="" poster="assets/showcase/paolafisiofit/video-01.jpg" preload="none"><source src="assets/showcase/paolafisiofit/video-01.mp4" type="video/mp4"/></video></span>
-<span class="pieces__side"><span class="slot"><img alt="Reel de humor de Paolafisiofit" decoding="async" height="800" loading="lazy" src="assets/showcase/paolafisiofit/pieza-02.jpg" width="640"/></span><span class="slot"><img alt="Reel de Paolafisiofit sobre entrenamiento" decoding="async" height="800" loading="lazy" src="assets/showcase/paolafisiofit/pieza-03.jpg" width="640"/></span></span>
+<span class="pieces__main"><video aria-label="Reel de Paolafisiofit sobre dolor muscular" data-show-video="" loop="" muted="" playsinline="" data-poster="assets/showcase/paolafisiofit/video-01.jpg" preload="none"><source src="assets/showcase/paolafisiofit/video-01.mp4" type="video/mp4"/></video></span>
+<span class="pieces__side"><span class="slot"><img alt="Reel de humor de Paolafisiofit" decoding="async" height="800" loading="lazy" data-src="assets/showcase/paolafisiofit/pieza-02.jpg" width="640"/></span><span class="slot"><img alt="Reel de Paolafisiofit sobre entrenamiento" decoding="async" height="800" loading="lazy" data-src="assets/showcase/paolafisiofit/pieza-03.jpg" width="640"/></span></span>
 <span class="sr-only">Ver el proyecto de Paolafisiofit</span>
 </a>
 <a class="pieces show__set brand--will-auto-service" data-show-set="" href="proyectos/detalle.html?slug=will-auto-service" inert="">
-<span class="pieces__main"><video aria-label="Reel de Will Autoservice: revisión de un motor" data-show-video="" loop="" muted="" playsinline="" poster="assets/showcase/will-auto-service/video-01.jpg" preload="none"><source src="assets/showcase/will-auto-service/video-01.mp4" type="video/mp4"/></video></span>
-<span class="pieces__side"><span class="slot"><img alt="Diseño de Will Autoservice con el equipo del taller" decoding="async" height="800" loading="lazy" src="assets/showcase/will-auto-service/pieza-01.jpg" width="640"/></span><span class="slot"><img alt="Anuncio de descuentos de Will Autoservice" decoding="async" height="800" loading="lazy" src="assets/showcase/will-auto-service/pieza-03.jpg" width="640"/></span></span>
+<span class="pieces__main"><video aria-label="Reel de Will Autoservice: revisión de un motor" data-show-video="" loop="" muted="" playsinline="" data-poster="assets/showcase/will-auto-service/video-01.jpg" preload="none"><source src="assets/showcase/will-auto-service/video-01.mp4" type="video/mp4"/></video></span>
+<span class="pieces__side"><span class="slot"><img alt="Diseño de Will Autoservice con el equipo del taller" decoding="async" height="800" loading="lazy" data-src="assets/showcase/will-auto-service/pieza-01.jpg" width="640"/></span><span class="slot"><img alt="Anuncio de descuentos de Will Autoservice" decoding="async" height="800" loading="lazy" data-src="assets/showcase/will-auto-service/pieza-03.jpg" width="640"/></span></span>
 <span class="sr-only">Ver el proyecto de Will Autoservice</span>
 </a>
 </div>
@@ -167,7 +171,7 @@
 <div class="client__actions"><a class="btn client__link" href="proyectos/detalle.html?slug=burger-house">Ver proyecto<span class="sr-only"> de Burger House</span></a></div>
 </div>
 <div class="pieces client__pieces">
-<span class="pieces__main"><video aria-label="Reel de Burger House: salsa sobre un postre" data-lazy-video="" loop="" muted="" playsinline="" poster="assets/showcase/burger-house/video-01.jpg" preload="none"><source src="assets/showcase/burger-house/video-01.mp4" type="video/mp4"/></video></span>
+<span class="pieces__main"><video aria-label="Reel de Burger House: salsa sobre un postre" data-lazy-video="" loop="" muted="" playsinline="" data-poster="assets/showcase/burger-house/video-01.jpg" preload="none"><source src="assets/showcase/burger-house/video-01.mp4" type="video/mp4"/></video></span>
 <span class="pieces__side"><span class="slot"><img alt="Anuncio de Burger House con su gorra y camiseta" decoding="async" height="800" loading="lazy" src="assets/showcase/burger-house/pieza-03.jpg" width="640"/></span><span class="slot"><img alt="Reel de Burger House: pan a la plancha" decoding="async" height="800" loading="lazy" src="assets/showcase/burger-house/pieza-05.jpg" width="640"/></span></span>
 </div>
 </article>
@@ -182,7 +186,7 @@
 <div class="client__actions"><a class="btn client__link" href="proyectos/detalle.html?slug=la-guajira-food">Ver proyecto<span class="sr-only"> de La Guajira Food</span></a></div>
 </div>
 <div class="pieces client__pieces">
-<span class="pieces__main"><video aria-label="Reel de La Guajira Food: cachapas con queso en la plancha" data-lazy-video="" loop="" muted="" playsinline="" poster="assets/showcase/la-guajira-food/video-01.jpg" preload="none"><source src="assets/showcase/la-guajira-food/video-01.mp4" type="video/mp4"/></video></span>
+<span class="pieces__main"><video aria-label="Reel de La Guajira Food: cachapas con queso en la plancha" data-lazy-video="" loop="" muted="" playsinline="" data-poster="assets/showcase/la-guajira-food/video-01.jpg" preload="none"><source src="assets/showcase/la-guajira-food/video-01.mp4" type="video/mp4"/></video></span>
 <span class="pieces__side"><span class="slot"><img alt="Diseño de La Guajira Food: una cachapa con queso de mano" decoding="async" height="800" loading="lazy" src="assets/showcase/la-guajira-food/pieza-01.jpg" width="640"/></span><span class="slot"><img alt="Diseño de La Guajira Food con tres de sus cachapas" decoding="async" height="800" loading="lazy" src="assets/showcase/la-guajira-food/pieza-03.jpg" width="640"/></span></span>
 </div>
 </article>
@@ -197,7 +201,7 @@
 <div class="client__actions"><a class="btn client__link" href="proyectos/detalle.html?slug=moffyns">Ver proyecto<span class="sr-only"> de Moffyns</span></a></div>
 </div>
 <div class="pieces client__pieces">
-<span class="pieces__main"><video aria-label="Reel de Moffyns: pan de jamón recién cortado" data-lazy-video="" loop="" muted="" playsinline="" poster="assets/showcase/moffyns/video-01.jpg" preload="none"><source src="assets/showcase/moffyns/video-01.mp4" type="video/mp4"/></video></span>
+<span class="pieces__main"><video aria-label="Reel de Moffyns: pan de jamón recién cortado" data-lazy-video="" loop="" muted="" playsinline="" data-poster="assets/showcase/moffyns/video-01.jpg" preload="none"><source src="assets/showcase/moffyns/video-01.mp4" type="video/mp4"/></video></span>
 <span class="pieces__side"><span class="slot"><img alt="Diseño de Moffyns para su plato navideño" decoding="async" height="800" loading="lazy" src="assets/showcase/moffyns/pieza-01.jpg" width="640"/></span><span class="slot"><img alt="Diseño de Moffyns para Halloween" decoding="async" height="800" loading="lazy" src="assets/showcase/moffyns/pieza-05.jpg" width="640"/></span></span>
 </div>
 </article>
@@ -212,7 +216,7 @@
 <div class="client__actions"><a class="btn client__link" href="proyectos/detalle.html?slug=milkarf">Ver proyecto<span class="sr-only"> de Milkarf</span></a></div>
 </div>
 <div class="pieces client__pieces">
-<span class="pieces__main"><video aria-label="Reel de Milkarf: perro disfrazado de león" data-lazy-video="" loop="" muted="" playsinline="" poster="assets/showcase/milkarf/video-01.jpg" preload="none"><source src="assets/showcase/milkarf/video-01.mp4" type="video/mp4"/></video></span>
+<span class="pieces__main"><video aria-label="Reel de Milkarf: perro disfrazado de león" data-lazy-video="" loop="" muted="" playsinline="" data-poster="assets/showcase/milkarf/video-01.jpg" preload="none"><source src="assets/showcase/milkarf/video-01.mp4" type="video/mp4"/></video></span>
 <span class="pieces__side"><span class="slot"><img alt="Diseño de Milkarf: un perro en la cena navideña" decoding="async" height="800" loading="lazy" src="assets/showcase/milkarf/pieza-01.jpg" width="640"/></span><span class="slot"><img alt="Reel animado de Milkarf con sus dos fórmulas" decoding="async" height="800" loading="lazy" src="assets/showcase/milkarf/pieza-04.jpg" width="640"/></span></span>
 </div>
 </article>
@@ -227,7 +231,7 @@
 <div class="client__actions"><a class="btn client__link" href="proyectos/detalle.html?slug=impreco">Ver proyecto<span class="sr-only"> de Impreco</span></a></div>
 </div>
 <div class="pieces client__pieces">
-<span class="pieces__main"><video aria-label="Reel de Impreco: bolsa impresa para Ariseb" data-lazy-video="" loop="" muted="" playsinline="" poster="assets/showcase/impreco/video-01.jpg" preload="none"><source src="assets/showcase/impreco/video-01.mp4" type="video/mp4"/></video></span>
+<span class="pieces__main"><video aria-label="Reel de Impreco: bolsa impresa para Ariseb" data-lazy-video="" loop="" muted="" playsinline="" data-poster="assets/showcase/impreco/video-01.jpg" preload="none"><source src="assets/showcase/impreco/video-01.mp4" type="video/mp4"/></video></span>
 <span class="pieces__side"><span class="slot"><img alt="Carrusel de Impreco con cajas de varias marcas" decoding="async" height="800" loading="lazy" src="assets/showcase/impreco/pieza-03.jpg" width="640"/></span><span class="slot"><img alt="Animación de Impreco con empaques para comida" decoding="async" height="800" loading="lazy" src="assets/showcase/impreco/pieza-04.jpg" width="640"/></span></span>
 </div>
 </article>
@@ -242,7 +246,7 @@
 <div class="client__actions"><a class="btn client__link" href="proyectos/detalle.html?slug=paolafisiofit">Ver proyecto<span class="sr-only"> de Paolafisiofit</span></a></div>
 </div>
 <div class="pieces client__pieces">
-<span class="pieces__main"><video aria-label="Reel de Paolafisiofit sobre dolor muscular" data-lazy-video="" loop="" muted="" playsinline="" poster="assets/showcase/paolafisiofit/video-01.jpg" preload="none"><source src="assets/showcase/paolafisiofit/video-01.mp4" type="video/mp4"/></video></span>
+<span class="pieces__main"><video aria-label="Reel de Paolafisiofit sobre dolor muscular" data-lazy-video="" loop="" muted="" playsinline="" data-poster="assets/showcase/paolafisiofit/video-01.jpg" preload="none"><source src="assets/showcase/paolafisiofit/video-01.mp4" type="video/mp4"/></video></span>
 <span class="pieces__side"><span class="slot"><img alt="Reel de humor de Paolafisiofit" decoding="async" height="800" loading="lazy" src="assets/showcase/paolafisiofit/pieza-02.jpg" width="640"/></span><span class="slot"><img alt="Reel de Paolafisiofit sobre entrenamiento" decoding="async" height="800" loading="lazy" src="assets/showcase/paolafisiofit/pieza-03.jpg" width="640"/></span></span>
 </div>
 </article>
@@ -257,7 +261,7 @@
 <div class="client__actions"><a class="btn client__link" href="proyectos/detalle.html?slug=will-auto-service">Ver proyecto<span class="sr-only"> de Will Autoservice</span></a></div>
 </div>
 <div class="pieces client__pieces">
-<span class="pieces__main"><video aria-label="Reel de Will Autoservice: revisión de un motor" data-lazy-video="" loop="" muted="" playsinline="" poster="assets/showcase/will-auto-service/video-01.jpg" preload="none"><source src="assets/showcase/will-auto-service/video-01.mp4" type="video/mp4"/></video></span>
+<span class="pieces__main"><video aria-label="Reel de Will Autoservice: revisión de un motor" data-lazy-video="" loop="" muted="" playsinline="" data-poster="assets/showcase/will-auto-service/video-01.jpg" preload="none"><source src="assets/showcase/will-auto-service/video-01.mp4" type="video/mp4"/></video></span>
 <span class="pieces__side"><span class="slot"><img alt="Diseño de Will Autoservice con el equipo del taller" decoding="async" height="800" loading="lazy" src="assets/showcase/will-auto-service/pieza-01.jpg" width="640"/></span><span class="slot"><img alt="Anuncio de descuentos de Will Autoservice" decoding="async" height="800" loading="lazy" src="assets/showcase/will-auto-service/pieza-03.jpg" width="640"/></span></span>
 </div>
 </article>
@@ -357,18 +361,18 @@
 </div>
 <div aria-label="Piezas publicadas" class="archive__viewport" role="region" tabindex="0">
 <div class="archive__rail">
-<a class="archive__card" href="proyectos/detalle.html?slug=milkarf"><video aria-label="Reel para Milkarf" data-hover-video="" loop="" muted="" playsinline="" poster="assets/media/milkarf/milkarf-reel-02_poster.jpg" preload="none"><source src="assets/media/milkarf/milkarf-reel-02_opt.mp4" type="video/mp4"/></video><span class="archive__name">Milkarf</span></a>
+<a class="archive__card" href="proyectos/detalle.html?slug=milkarf"><video aria-label="Reel para Milkarf" data-hover-video="" loop="" muted="" playsinline="" data-poster="assets/media/milkarf/milkarf-reel-02_poster.jpg" preload="none"><source src="assets/media/milkarf/milkarf-reel-02_opt.mp4" type="video/mp4"/></video><span class="archive__name">Milkarf</span></a>
 <a class="archive__card" href="proyectos/detalle.html?slug=la-guajira-food"><img alt="Diseño para La Guajira Food" decoding="async" loading="lazy" src="assets/media/la-guajira-food/la-guajira-food-diseno-04.jpg"/><span class="archive__name">La Guajira Food</span></a>
 <a class="archive__card" href="proyectos/detalle.html?slug=will-auto-service"><img alt="Diseño para Will Autoservice" decoding="async" loading="lazy" src="assets/media/will-auto-service/will-auto-service-diseno-01.jpg"/><span class="archive__name">Will Autoservice</span></a>
-<a class="archive__card" href="proyectos/detalle.html?slug=burger-house"><video aria-label="Reel para Burger House" data-hover-video="" loop="" muted="" playsinline="" poster="assets/media/burger-house/bh-reel-03_poster.jpg" preload="none"><source src="assets/media/burger-house/bh-reel-03_opt.mp4" type="video/mp4"/></video><span class="archive__name">Burger House</span></a>
+<a class="archive__card" href="proyectos/detalle.html?slug=burger-house"><video aria-label="Reel para Burger House" data-hover-video="" loop="" muted="" playsinline="" data-poster="assets/media/burger-house/bh-reel-03_poster.jpg" preload="none"><source src="assets/media/burger-house/bh-reel-03_opt.mp4" type="video/mp4"/></video><span class="archive__name">Burger House</span></a>
 <a class="archive__card" href="proyectos/detalle.html?slug=milkarf"><img alt="Diseño para Milkarf" decoding="async" loading="lazy" src="assets/media/milkarf/milkarf-diseno-04.jpg"/><span class="archive__name">Milkarf</span></a>
-<a class="archive__card" href="proyectos/detalle.html?slug=moffyns"><video aria-label="Reel para Moffyns" data-hover-video="" loop="" muted="" playsinline="" poster="assets/media/moffyns/moffyns-reel-03_poster.jpg" preload="none"><source src="assets/media/moffyns/moffyns-reel-03_opt.mp4" type="video/mp4"/></video><span class="archive__name">Moffyns</span></a>
+<a class="archive__card" href="proyectos/detalle.html?slug=moffyns"><video aria-label="Reel para Moffyns" data-hover-video="" loop="" muted="" playsinline="" data-poster="assets/media/moffyns/moffyns-reel-03_poster.jpg" preload="none"><source src="assets/media/moffyns/moffyns-reel-03_opt.mp4" type="video/mp4"/></video><span class="archive__name">Moffyns</span></a>
 <a class="archive__card" href="proyectos/detalle.html?slug=impreco"><img alt="Diseño para Impreco" decoding="async" loading="lazy" src="assets/media/impreco/impreco-diseno-01.jpg"/><span class="archive__name">Impreco</span></a>
-<a class="archive__card" href="proyectos/detalle.html?slug=paolafisiofit"><video aria-label="Reel para Paolafisiofit" data-hover-video="" loop="" muted="" playsinline="" poster="assets/media/paolafisiofit/paolafisiofit-reel-02_poster.jpg" preload="none"><source src="assets/media/paolafisiofit/paolafisiofit-reel-02_opt.mp4" type="video/mp4"/></video><span class="archive__name">Paolafisiofit</span></a>
+<a class="archive__card" href="proyectos/detalle.html?slug=paolafisiofit"><video aria-label="Reel para Paolafisiofit" data-hover-video="" loop="" muted="" playsinline="" data-poster="assets/media/paolafisiofit/paolafisiofit-reel-02_poster.jpg" preload="none"><source src="assets/media/paolafisiofit/paolafisiofit-reel-02_opt.mp4" type="video/mp4"/></video><span class="archive__name">Paolafisiofit</span></a>
 <a class="archive__card" href="proyectos/detalle.html?slug=moffyns"><img alt="Diseño para Moffyns" decoding="async" loading="lazy" src="assets/media/moffyns/moffyns-diseno-02.jpg"/><span class="archive__name">Moffyns</span></a>
-<a class="archive__card" href="proyectos/detalle.html?slug=will-auto-service"><video aria-label="Reel para Will Autoservice" data-hover-video="" loop="" muted="" playsinline="" poster="assets/media/will-auto-service/will-auto-service-reel-03_poster.jpg" preload="none"><source src="assets/media/will-auto-service/will-auto-service-reel-03_opt.mp4" type="video/mp4"/></video><span class="archive__name">Will Autoservice</span></a>
+<a class="archive__card" href="proyectos/detalle.html?slug=will-auto-service"><video aria-label="Reel para Will Autoservice" data-hover-video="" loop="" muted="" playsinline="" data-poster="assets/media/will-auto-service/will-auto-service-reel-03_poster.jpg" preload="none"><source src="assets/media/will-auto-service/will-auto-service-reel-03_opt.mp4" type="video/mp4"/></video><span class="archive__name">Will Autoservice</span></a>
 <a class="archive__card" href="proyectos/detalle.html?slug=burger-house"><img alt="Diseño para Burger House" decoding="async" loading="lazy" src="assets/media/burger-house/bh-poster-01.jpg"/><span class="archive__name">Burger House</span></a>
-<a class="archive__card" href="proyectos/detalle.html?slug=impreco"><video aria-label="Reel para Impreco" data-hover-video="" loop="" muted="" playsinline="" poster="assets/media/impreco/impreco-reel-02_poster.jpg" preload="none"><source src="assets/media/impreco/impreco-reel-02_opt.mp4" type="video/mp4"/></video><span class="archive__name">Impreco</span></a>
+<a class="archive__card" href="proyectos/detalle.html?slug=impreco"><video aria-label="Reel para Impreco" data-hover-video="" loop="" muted="" playsinline="" data-poster="assets/media/impreco/impreco-reel-02_poster.jpg" preload="none"><source src="assets/media/impreco/impreco-reel-02_opt.mp4" type="video/mp4"/></video><span class="archive__name">Impreco</span></a>
 <a class="archive__card" href="proyectos/detalle.html?slug=milkarf"><img alt="Diseño para Milkarf" decoding="async" loading="lazy" src="assets/media/milkarf/milkarf-diseno-06.jpg"/><span class="archive__name">Milkarf</span></a>
 </div>
 </div>

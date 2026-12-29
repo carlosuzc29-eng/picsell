@@ -42,6 +42,7 @@ flotan en el fondo y el primero se forma con partículas en «Qué hicimos».
 
 ## Movimiento
 - Entradas de 500–650 ms.
+- Pantalla de carga (`assets/js/preloader.js`): en el inicio y en las páginas de cliente, una vez por visita. Dura entre 1,2 y 7 s según lo que tarde en llegar lo que se mueve.
 - Portada: rota un cliente cada 6 s, con botón de pausa.
 - Los cambios de pieza solo mueven `transform`, con la curva `--ease-glide`: nada de `clip-path` en rotaciones.
 - El scroll es siempre el del navegador: nada lo intercepta y ningún bloque se queda fijo a mitad de camino.

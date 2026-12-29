@@ -216,6 +216,22 @@
     callback();
   };
 
+  /* Lo que no se ve al abrir espera su turno: data-src y data-poster pasan a ser reales
+     al acercarse, para no quitarle ancho de banda a lo primero. */
+  const reveal = node => {
+    if (node.dataset.src) { node.src = node.dataset.src; delete node.dataset.src; }
+    if (node.dataset.poster) { node.poster = node.dataset.poster; delete node.dataset.poster; }
+  };
+  const near = new IntersectionObserver(entries => entries.forEach(({ target, isIntersecting }) => {
+    if (!isIntersecting) return;
+    reveal(target);
+    qsa('[data-poster]', target).forEach(reveal);
+    near.unobserve(target);
+  }), { rootMargin: '120% 100%' });
+  // El carrusel recorta lo que queda a los lados: se observa entero.
+  qsa('video[data-poster]').filter(video => !video.closest('[data-show-set]'))
+    .forEach(video => near.observe(video.closest('.archive__viewport') || video));
+
   /* Videos de portada: cargan y se reproducen solo mientras están en pantalla */
   const videoObserver = 'IntersectionObserver' in window && !reducedMotion
     ? new IntersectionObserver(entries => entries.forEach(({ target, isIntersecting }) => {
@@ -347,16 +363,26 @@
         }, 1240);
       }
       elapsed = 0;
+      qsa('[data-src], [data-poster]', sets[current]).forEach(reveal);
       sets.forEach((set, i) => { set.classList.toggle('is-active', i === current); set.inert = i !== current; });
       tabs.forEach((tab, i) => tab.setAttribute('aria-pressed', String(i === current)));
       bars.forEach((bar, i) => { bar.style.transform = `scaleX(${i === current && paused ? 1 : 0})`; });
       if (halo) halo.dataset.tint = tabs[current].dataset.tint;
       syncVideo();
-      // La siguiente entra ya cargada.
+      preloadNext();
+    };
+    // La siguiente entra ya cargada, sin competir con la primera mientras se abre la página.
+    const preloadNext = () => {
+      if (document.documentElement.classList.contains('is-loading')) return;
       const next = sets[(current + 1) % sets.length];
-      qsa('img', next).forEach(img => { img.loading = 'eager'; });
+      qsa('img, video', next).forEach(node => { if (node.tagName === 'IMG') node.loading = 'eager'; reveal(node); });
       if (!paused) qs('video', next).preload = 'auto';
     };
+    window.addEventListener('picsell:open', () => preloadNext(), { once: true });
+    // Y el resto, con calma, por si alguien salta directo a otro cliente.
+    const settle = () => window.setTimeout(() => sets.forEach(set => qsa('[data-src], [data-poster]', set).forEach(reveal)), 3500);
+    if (document.documentElement.classList.contains('is-loading')) window.addEventListener('picsell:open', settle, { once: true });
+    else settle();
     const setPaused = value => {
       paused = value;
       pauseButton.classList.toggle('is-paused', paused);
@@ -368,7 +394,7 @@
       const step = previous ? Math.min(now - previous, 100) : 0;
       previous = now;
       if (!paused && onScreen) {
-        if (!hovering) elapsed += step;
+        if (!hovering && !document.documentElement.classList.contains('is-loading')) elapsed += step;
         // Con sonido, cada cliente se queda hasta que su clip termina.
         const length = sound?.soundOn() ? qs('video', sets[current]).duration * 1000 - 1200 : 0;
         const time = Math.max(SHOW_TIME, length || 0);
