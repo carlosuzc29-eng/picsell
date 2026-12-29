@@ -401,8 +401,8 @@
   // Los colores salen de :root en styles.css, para cambiarlos en un solo sitio.
   const css = getComputedStyle(root);
   const token = (name, fallback) => parseTint(css.getPropertyValue(name).trim()) || parseTint(fallback);
-  const BACKGROUND = token('--color-bg', '#f3f1fa');
-  const [MAIN, SOFT, DEEP, SPARK] = [['--particle-1', '#6a3df0'], ['--particle-2', '#a08be8'], ['--particle-3', '#1b1430'], ['--particle-4', '#f0a11a']]
+  const BACKGROUND = token('--color-bg', '#f5f6f8');
+  const [MAIN, SOFT, DEEP, SPARK] = [['--particle-1', '#ff6b24'], ['--particle-2', '#ff9f6e'], ['--particle-3', '#10243a'], ['--particle-4', '#2d5580']]
     .map(([name, fallback]) => token(name, fallback));
   const PALETTE = [MAIN, MAIN, MAIN, MAIN, MAIN, SOFT, SOFT, SOFT, DEEP, SPARK];
 

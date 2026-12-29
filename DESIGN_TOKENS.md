@@ -2,25 +2,26 @@
 
 Los valores viven en `:root`, al inicio de `assets/styles.css`.
 
-Paleta **provisional**, a la espera de la definitiva de la marca. Para cambiarla basta con ese bloque
+Paleta oficial de **Picsell** (`kit_picsell`: Naranja `#FF6B24` y Azul Marino `#10243A`). Para ajustarla basta con ese bloque
 (y el `theme-color` de los HTML y `site.webmanifest`): la constelación lee de ahí sus colores.
 
 | Uso | Token | Valor |
 | --- | --- | --- |
-| Fondo | `--color-bg` | `#f3f1fa` |
+| Fondo | `--color-bg` | `#f5f6f8` |
 | Bloques y etiquetas claras | `--color-surface` | `#ffffff` |
-| Texto y titulares | `--color-text` | `#1b1430` |
-| Texto secundario | `--color-text-soft` / `--color-text-muted` | `#4a4360` / `#655e7a` |
-| Líneas de progreso | `--color-line` | `#d8d2e8` |
-| Acción | `--color-accent` | `#6a3df0` |
-| Etiquetas, énfasis y hover | `--color-accent-strong` | `#5427d6` |
-| Partículas | `--particle-1` … `--particle-4` | violeta, lila, tinta, ámbar |
+| Texto y titulares (Marino Picsell) | `--color-text` | `#10243a` |
+| Texto secundario | `--color-text-soft` / `--color-text-muted` | `#3a4f66` / `#586c82` |
+| Líneas de progreso | `--color-line` | `#d4dce6` |
+| Acción (Naranja Picsell) | `--color-accent` | `#ff6b24` |
+| Etiquetas y énfasis sobre claro | `--color-accent-strong` | `#c8470a` |
+| Texto sobre naranja | `--color-on-accent` | `#10243a` |
+| Partículas | `--particle-1` … `--particle-4` | naranja, naranja claro, marino, acero |
 
 ## Reglas
 - Titulares en peso 400 con tracking de -0.04em: la jerarquía la da el tamaño, no la negrita.
 - Texto en peso 300.
 - Primero el trabajo: cada sección enseña piezas reales de clientes, no ilustraciones.
-- Una sola píldora violeta por vista. Como fondo, el violeta solo aparece en la franja de funciones.
+- Una sola píldora naranja por vista. Como fondo, el naranja solo aparece en la franja de funciones.
 - Sin sombras ni degradados. Los bloques de color son paneles de marca, no tarjetas decorativas.
 - Textos directos: qué es el cliente, qué se hizo y qué función lo hizo. Sin metáforas.
 

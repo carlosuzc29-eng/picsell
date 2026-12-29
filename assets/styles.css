@@ -1,8 +1,9 @@
 /* ==========================================================================
    PICSELL — sistema visual "Constelación"
    El trabajo de los clientes es la imagen: cada uno aparece con su color.
-   Picsell pone un fondo claro, la tipografía grande, un violeta para la acción y la
-   constelación de triángulos (assets/js/constellation.js). Ver DESIGN_TOKENS.md.
+   Picsell pone un fondo claro, la tipografía grande, su naranja (#FF6B24) y
+   azul marino (#10243A) oficiales y la constelación de triángulos
+   (assets/js/constellation.js). Ver DESIGN_TOKENS.md.
    ========================================================================== */
 
 @font-face {
@@ -15,21 +16,21 @@
 
 /* 01. Tokens ------------------------------------------------------------- */
 :root {
-  /* Paleta provisional. Al llegar la de la marca basta con cambiar este bloque:
-     la constelación también lee de aquí sus colores (--particle-*). */
-  --color-bg: #f3f1fa;
+  /* Paleta oficial Picsell (kit_picsell: Naranja #FF6B24 y Marino #10243A).
+     La constelación también lee de aquí sus colores (--particle-*). */
+  --color-bg: #f5f6f8;
   --color-surface: #ffffff;
-  --color-text: #1b1430;
-  --color-text-soft: #4a4360;
-  --color-text-muted: #655e7a;
-  --color-line: #d8d2e8;
-  --color-accent: #6a3df0;
-  --color-accent-strong: #5427d6;
-  --color-on-accent: #ffffff;
-  --particle-1: #6a3df0;
-  --particle-2: #a08be8;
-  --particle-3: #1b1430;
-  --particle-4: #f0a11a;
+  --color-text: #10243a;
+  --color-text-soft: #3a4f66;
+  --color-text-muted: #586c82;
+  --color-line: #d4dce6;
+  --color-accent: #ff6b24;
+  --color-accent-strong: #c8470a;
+  --color-on-accent: #10243a;
+  --particle-1: #ff6b24;
+  --particle-2: #ff9f6e;
+  --particle-3: #10243a;
+  --particle-4: #2d5580;
 
   /* PP Neue Montreal es de pago: si se compra, basta con añadir su @font-face. */
   --font: "PPNeueMontreal", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -127,7 +128,7 @@ h2:focus-visible { outline: none; }
   left: 14px;
   padding: 12px 20px;
   border-radius: var(--radius);
-  color: var(--color-on-accent);
+  color: var(--color-surface);
   background: var(--color-text);
   font-size: var(--text-label);
   font-weight: 600;
@@ -222,7 +223,7 @@ main, .site-footer { position: relative; z-index: 1; }
 .text-link { background-size: 100% 1px; background-position-x: 0; }
 
 @media (hover: hover) and (pointer: fine) {
-  .btn--primary:hover { background: var(--color-accent-strong); }
+  .btn--primary:hover { color: var(--color-surface); background: var(--color-text); }
   .btn--ghost:hover, .nav-link:hover, .footer-links a:hover, .btn-back:hover { background-size: 100% 1px; background-position-x: 0; }
   .text-link:hover { color: var(--color-accent-strong); }
 }
@@ -267,11 +268,14 @@ main, .site-footer { position: relative; z-index: 1; }
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-size: 21px;
-  font-weight: 400;
-  letter-spacing: -0.03em;
 }
-.brand__mark { width: 24px; height: 24px; transition: transform 700ms var(--ease-out); }
+.brand__logo {
+  display: block;
+  height: 32px;
+  width: auto;
+  transition: opacity 200ms ease, transform 260ms var(--ease-out);
+}
+.footer-brand .brand__logo { height: 36px; }
 
 .nav-links { display: flex; align-items: center; gap: 36px; }
 .nav-link {
@@ -283,7 +287,7 @@ main, .site-footer { position: relative; z-index: 1; }
   text-transform: uppercase;
 }
 .nav-link[aria-current="page"] { color: var(--color-text); }
-/* Una sola píldora violeta a la vista: arriba manda la de la portada */
+/* Una sola píldora naranja a la vista: arriba manda la de la portada */
 .home-page .site-header:not(.is-scrolled) .nav-cta { color: var(--color-text); background: transparent; }
 
 .nav-toggle {
@@ -331,7 +335,7 @@ main, .site-footer { position: relative; z-index: 1; }
 
 @media (hover: hover) and (pointer: fine) {
   .nav-link:hover { color: var(--color-text); }
-  .brand:hover .brand__mark { transform: rotate(120deg); }
+  .brand:hover .brand__logo { opacity: 0.86; transform: translateY(-1px); }
 }
 
 /* 08. Portada ------------------------------------------------------------ */
@@ -624,9 +628,9 @@ main, .site-footer { position: relative; z-index: 1; }
   width: 100%;
   border: 0;
   background: none;
-  color: var(--color-on-accent);
+  color: var(--color-surface);
 }
-.media-frame__play-btn svg { box-sizing: content-box; padding: 21px; border-radius: 50%; background: rgb(27 20 48 / 0.72); transition: transform 200ms var(--ease-out), background-color 200ms ease; }
+.media-frame__play-btn svg { box-sizing: content-box; padding: 21px; border-radius: 50%; background: rgb(16 36 58 / 0.78); transition: transform 200ms var(--ease-out), background-color 200ms ease, color 200ms ease; }
 .media-frame__play-btn:active svg { transform: scale(0.95); }
 .media-frame__play-btn:focus-visible { outline-offset: -6px; border-radius: var(--radius); }
 .is-playing .media-frame__play-btn { display: none; }
@@ -658,7 +662,7 @@ main, .site-footer { position: relative; z-index: 1; }
   .filter-btn[aria-pressed="true"]:hover { color: var(--color-accent-strong); }
   .project-card:hover .project-card__media :is(img, video) { transform: scale(1.03); }
   .page-nav__link:hover .page-nav__title { color: var(--color-accent-strong); }
-  .media-frame__play-btn:hover svg { background: var(--color-accent); transform: scale(1.06); }
+  .media-frame__play-btn:hover svg { color: var(--color-on-accent); background: var(--color-accent); transform: scale(1.06); }
 }
 
 /* 11. Formulario --------------------------------------------------------- */
@@ -667,7 +671,7 @@ main, .site-footer { position: relative; z-index: 1; }
 .form-aside .lead { margin-top: 28px; }
 .form-aside__stage { max-width: min(340px, 36vh); margin-top: 24px; }
 .form-progress { display: flex; gap: 12px; margin-top: 32px; }
-.form-progress__bar { width: 8px; height: 8px; border-radius: 50%; background: #b9b1cf; transition: background-color 300ms ease; }
+.form-progress__bar { width: 8px; height: 8px; border-radius: 50%; background: #b5c1ce; transition: background-color 300ms ease; }
 .form-progress__bar.is-active { background: var(--color-accent); }
 
 .form-step { display: none; }
@@ -676,7 +680,7 @@ main, .site-footer { position: relative; z-index: 1; }
 .option-card { position: relative; }
 .option-card input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; cursor: pointer; }
 .option-card label { display: flex; align-items: center; gap: 18px; min-height: 54px; color: var(--color-text-muted); font-size: var(--text-heading-xs); font-weight: 400; line-height: 1.2; letter-spacing: -0.02em; transition: color 200ms ease; }
-.option-card label::before { content: ""; flex: none; width: 12px; height: 12px; border-radius: 50%; background: #b9b1cf; transition: background-color 200ms ease, transform 260ms var(--ease-out); }
+.option-card label::before { content: ""; flex: none; width: 12px; height: 12px; border-radius: 50%; background: #b5c1ce; transition: background-color 200ms ease, transform 260ms var(--ease-out); }
 .option-card input:checked + label { color: var(--color-text); }
 .option-card input:checked + label::before { background: var(--color-accent); transform: scale(1.35); }
 .option-card input:focus-visible + label { outline: 2px solid var(--color-accent-strong); outline-offset: 4px; border-radius: 6px; }
@@ -719,7 +723,7 @@ main, .site-footer { position: relative; z-index: 1; }
   width: 52px;
   height: 52px;
   border-radius: 50%;
-  color: var(--color-on-accent);
+  color: var(--color-surface);
   background: var(--color-text);
   opacity: 0;
   visibility: hidden;
