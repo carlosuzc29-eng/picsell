@@ -659,7 +659,7 @@
 
   /* Page Navigation & Back Button (`initPageNavigation`) */
   const initPageNavigation = () => {
-    qsa('.btn-back').forEach(link => link.addEventListener('click', event => {
+    qsa('.btn-back:not([data-direct])').forEach(link => link.addEventListener('click', event => {
       let sameSite = false;
       try { sameSite = new URL(document.referrer).origin === window.location.origin; } catch (_) {}
       if (!sameSite || window.history.length < 2) return; // sigue el enlace normal
@@ -684,19 +684,13 @@
         const nextProject = activeProjects[nextIndex];
 
         navContainer.innerHTML = `
-          <nav aria-label="Navegación entre proyectos" class="page-navigation">
-            <a href="${prefix}${prevProject.slug}" class="page-nav__link page-nav__link--prev">
-              <span class="page-nav__label">Proyecto anterior</span>
-              <span class="page-nav__title">
-                ${prevProject.name}
-              </span>
-            </a>
-            <a href="${prefix}${nextProject.slug}" class="page-nav__link page-nav__link--next">
-              <span class="page-nav__label">Siguiente proyecto</span>
-              <span class="page-nav__title">
-                ${nextProject.name}
-              </span>
-            </a>
+          <nav aria-label="Más proyectos" class="page-navigation page-navigation--projects">
+            ${[[prevProject, 'prev', 'Proyecto anterior'], [nextProject, 'next', 'Siguiente proyecto']].map(([project, side, label]) => `
+            <a href="${prefix}${project.slug}" class="page-nav__link page-nav__link--${side}">
+              <span class="page-nav__media"><img alt="" decoding="async" height="1100" loading="lazy" src="${prefix}${project.cover}" width="1600"></span>
+              <span class="page-nav__label">${label}</span>
+              <span class="page-nav__title">${project.name}</span>
+            </a>`).join('')}
           </nav>
         `;
       }
@@ -743,6 +737,18 @@
   };
   initPageNavigation();
 
+  /* Barra para saltar de un proyecto a otro: en cada caso y sobre los paneles de la portada */
+  if (document.body.classList.contains('case-page') || clients.length) {
+    import(new URL('assets/js/project-switcher.js', siteRoot).href)
+      .then(module => module.startSwitcher({
+        projects: projects.filter(project => project.active !== false),
+        prefix: getPrefix(),
+        panels: clients.map(client => client.item),
+        reducedMotion
+      }))
+      .catch(error => console.error('No se pudo cargar el selector de proyectos', error));
+  }
+
   /* Floating WhatsApp Button (`initFloatingWhatsApp`) */
   const initFloatingWhatsApp = () => {
     const floatingBtn = qs('.floating-whatsapp');
@@ -775,36 +781,25 @@
   /* Servicios: un panel abierto a la vez, con una pieza real al lado */
   const serviceRows = qsa('.service-row');
   const serviceShots = qsa('[data-service-shot]');
-  // Detrás de la lista, un dibujo animado por servicio: se prepara al acercarse.
-  let showScene = () => {};
-  const serviceList = qs('.services__list');
-  if (serviceList) {
-    new IntersectionObserver((entries, observer) => {
-      if (!entries.some(entry => entry.isIntersecting)) return;
-      observer.disconnect();
-      import(new URL('assets/js/service-scenes.js', siteRoot).href).then(module => {
-        showScene = module.createServiceScenes(serviceList);
-        showScene(serviceRows.findIndex(row => row.classList.contains('is-open')));
-      }).catch(error => console.error('No se pudieron cargar las escenas', error));
-    }, { rootMargin: '10% 0px' }).observe(serviceList);
-  }
-  serviceRows.forEach((row, index) => {
-    qs('.service-row__trigger', row).addEventListener('click', () => {
-      const open = !row.classList.contains('is-open');
-      serviceRows.forEach(other => {
-        const active = open && other === row;
-        other.classList.toggle('is-open', active);
-        qs('.service-row__trigger', other).setAttribute('aria-expanded', String(active));
-      });
-      showScene(open ? index : -1);
-      if (open) {
-        serviceShots.forEach((shot, i) => {
-          shot.classList.toggle('is-leaving', shot.classList.contains('is-active') && i !== index);
-          shot.classList.toggle('is-active', i === index);
-        });
-      }
+  // Detrás de la lista, la constelación forma la figura del servicio abierto (SCENES en constellation.js).
+  const serviceStage = qs('.services__stage');
+  const openService = index => {
+    serviceRows.forEach((row, i) => {
+      row.classList.toggle('is-open', i === index);
+      qs('.service-row__trigger', row).setAttribute('aria-expanded', String(i === index));
     });
+    if (index < 0) return;
+    if (serviceStage) serviceStage.dataset.shape = serviceRows[index].dataset.scene;
+    serviceShots.forEach((shot, i) => {
+      shot.classList.toggle('is-leaving', shot.classList.contains('is-active') && i !== index);
+      shot.classList.toggle('is-active', i === index);
+    });
+  };
+  serviceRows.forEach((row, index) => {
+    qs('.service-row__trigger', row).addEventListener('click', () => openService(row.classList.contains('is-open') ? -1 : index));
   });
+  // La franja de la portada lleva directo a cada servicio.
+  qsa('[data-open-service]').forEach(link => link.addEventListener('click', () => openService(Number(link.dataset.openService))));
 
   /* Global keyboard behavior */
   document.addEventListener('keydown', event => {

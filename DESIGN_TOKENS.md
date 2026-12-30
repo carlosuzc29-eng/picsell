@@ -35,6 +35,10 @@ añade su clase, su portada `assets/img/cover-<cliente>.jpg` y sus piezas (`npm 
 y color fuerte solo en el panel de piezas y los botones. `assets/js/client-theme.js` guarda sus cuatro dibujos de línea:
 flotan en el fondo y el primero se forma con partículas en «Qué hicimos».
 
+### Pasar de un proyecto a otro
+`assets/js/project-switcher.js` pone una barra fija abajo: anterior, lista de los siete y siguiente. En las páginas de cliente
+cambia de caso (también con ← →); en el inicio recorre los paneles. Se alimenta de `projects` en `assets/main.js`.
+
 ## Tamaños
 - Titular de portada 40–76 px, de sección 35–62 px, texto 18 px (17 en móvil), mínimo 14 px.
 - Un panel de cliente cabe siempre entero en pantalla (`--panel-h`).
@@ -58,6 +62,11 @@ Inter (`assets/fonts`, licencia abierta) sustituye a PP Neue Montreal, que es de
 Con la licencia, basta con añadir su `@font-face` como `PPNeueMontreal`: ya es la primera opción.
 
 ## Constelación (`assets/js/constellation.js`)
+La partícula es un **píxel**, por el nombre de la marca y por el píxel de seguimiento que mide los anuncios en una web:
+- Cuadrado de esquinas apenas redondeadas, siempre derecho (no gira): lleno, en marco o en marco con un punto dentro.
+- Son pequeños (3–6 px) y las figuras se forman con trazos sueltos, como polvo: nunca sobre una cuadrícula rígida.
+- Los píxeles sueltos se conectan en ángulo recto con una señal que los recorre, y también con el cursor: es la visita que registran.
+
 Cada `<div aria-hidden="true" class="stage" data-shape="…"></div>` es un sitio donde se forma una figura;
 las partículas viajan de una a la siguiente con el scroll.
 
@@ -67,8 +76,12 @@ las partículas viajan de una a la siguiente con el scroll.
 | `wave` | el orden | método |
 | `rings` | pensar y ejecutar | estudio |
 | `aperture` | seis láminas, seis servicios | servicios |
+| `estrategia`, `redes`, `contenido`, `diseno`, `anuncios`, `analisis` | un dibujo con movimiento por servicio (`SCENES`) | servicios, en el inicio y en su página |
 | `noise` | algo perdido | 404 |
-| `play` | la acción; es también el símbolo | cierres |
+| `marca` | la «p» del logotipo en píxeles, algunos en marcha | cierres |
 | `field` | polvo tenue tras el contenido | con `class="stage stage--cover"` |
 
-Opciones: `data-alpha`, `data-size`, `data-fit`, `data-focus`, `data-tint` (explicadas al inicio del archivo).
+Si cambia el `data-shape` de un sitio a la vista, los píxeles viajan ahí mismo a la figura nueva: así funciona la lista de servicios.
+No dibujar escenas aparte en SVG: toda animación de fondo se forma con estas partículas.
+
+Opciones: `data-alpha`, `data-shapes`, `data-veil`, `data-size`, `data-fit`, `data-focus`, `data-tint` (explicadas al inicio del archivo).
